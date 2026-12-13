@@ -2402,25 +2402,27 @@ function filtrarFilaPorPrioridade(prioridade, botaoClicado) {
 }
 let cardComunicadoOriginal = null;
 let marcadorComunicado = null;
-
 function localizarCardComunicado() {
   if (cardComunicadoOriginal) return cardComunicadoOriginal;
-  const titulo = Array.from(document.querySelectorAll('h1, h2, h3, h4, strong, div'))
-    .find((el) => el.children.length === 0 && el.textContent.trim() === 'Publicar Comunicado');
-  if (!titulo) return null;
+  const raiz = document.getElementById('coordenacao-page') || document.body;
+  const candidatos = Array.from(raiz.querySelectorAll('div, section, aside')).filter((el) => {
+    if (el.id === 'modal-comunicado-mobile' || el.id === 'modal-comunicado-corpo') return false;
+    if (el.closest('#modal-comunicado-mobile')) return false;
+    const texto = (el.textContent || '').replace(/\s+/g, ' ');
+    return (
+      texto.includes('Publicar Comunicado') &&
+      texto.includes('Enviar Comunicado') &&
+      texto.includes('Demandas Coletivas')
+    );
+  });
 
-  let atual = titulo.parentElement;
-  while (atual && atual !== document.body) {
-    if (atual.textContent.includes('Enviar Comunicado') && atual.textContent.includes('Demandas Coletivas')) {
-      cardComunicadoOriginal = atual;
-      return atual;
-    }
-    atual = atual.parentElement;
-  }
-  return null;
+  if (!candidatos.length) return null;
+  // Pega o bloco mais interno que contém exatamente o card inteiro
+  cardComunicadoOriginal = candidatos[candidatos.length - 1];
+  return cardComunicadoOriginal;
 }
 
-function sincronizarCardComunicadoMobile() {
+  function sincronizarCardComunicadoMobile() {
   const card = localizarCardComunicado();
   const corpoModal = document.getElementById('modal-comunicado-corpo');
   if (!card || !corpoModal) return;
@@ -2439,6 +2441,7 @@ function sincronizarCardComunicadoMobile() {
     fecharModalComunicadoMobile();
   }
 }
+
 
 function abrirModalComunicadoMobile() {
   sincronizarCardComunicadoMobile();
