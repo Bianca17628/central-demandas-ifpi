@@ -1148,4 +1148,80 @@ footer,
     margin: 8px 0 0 0 !important;
   }
 
+  /* Barra superior no mesmo verde do rodapé com textos e ícones brancos */
+  header.topbar {
+    background: #14532d !important;
+    color: #ffffff !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.14) !important;
+    padding: 12px 14px !important;
+    gap: 10px !important;
+  }
+
+  /* Título e ícone de chapéu em branco */
+  header.topbar .header-logo,
+  header.topbar .header-logo span,
+  header.topbar .header-logo svg {
+    color: #ffffff !important;
+    stroke: currentColor !important;
+  }
+
+  /* Linha de baixo: links à esquerda, sininho e sair à direita */
+  header.topbar > div:last-child,
+  header.topbar > nav {
+    width: 100% !important;
+    margin-left: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 6px !important;
+  }
+
+  /* Página Inicial e Área do Aluno alinhados à esquerda em branco */
+  header.topbar a,
+  header.topbar button:not(:has(#badge-qtd-avisos)):not(:last-of-type) {
+    color: rgba(255, 255, 255, 0.9) !important;
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    border-radius: 8px !important;
+    padding: 6px 10px !important;
+    font-weight: 600 !important;
+  }
+
+  header.topbar a.active,
+  header.topbar button.active:not(:has(#badge-qtd-avisos)):not(:last-of-type) {
+    background: rgba(255, 255, 255, 0.18) !important;
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.28) !important;
+  }
+
+  /* Empurra o sininho para a direita mantendo o botão de sair ao lado */
+  header.topbar button:has(#badge-qtd-avisos) {
+    margin-left: auto !important;
+    background: rgba(255, 255, 255, 0.14) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.24) !important;
+    border-radius: 8px !important;
+  }
+
+  header.topbar button:has(#badge-qtd-avisos) svg {
+    color: #ffffff !important;
+    stroke: currentColor !important;
+  }
+
+  /* Botão de sair no canto direito com contraste limpo sobre o fundo verde */
+  header.topbar button:not(:has(#badge-qtd-avisos)):last-of-type {
+    margin-left: 0 !important;
+    background: rgba(239, 68, 68, 0.22) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(254, 202, 202, 0.45) !important;
+    border-radius: 8px !important;
+  }
+
+  header.topbar button:not(:has(#badge-qtd-avisos)):last-of-type svg {
+    color: #ffffff !important;
+    stroke: currentColor !important;
+  }
+
+
 }
