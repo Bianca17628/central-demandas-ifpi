@@ -488,7 +488,7 @@
               <input type="text" id="input-protocolo" placeholder="Ex: PROT-20261119-1234">
               <span style="font-size: 0.75rem; color: #6b7280; margin-top: 4px; display: block;">Digite o protocolo gerado ao enviar a solicitação</span>
             </div>
-            <button type="button" onclick="buscarProtocolo()" style="align-self: flex-start; margin-top: 24px; height: 42px; padding: 0 1.6rem; background: #164e33; color: #ffffff; border: none; border-radius: 8px; font-weight: 600; font-size: 0.9rem; cursor: pointer;">Buscar</button>
+            <button type="button" onclick="window.origemProtocolo = 'aluno'; buscarProtocolo()"style="align-self: flex-start; margin-top: 24px; height: 42px; padding: 0 1.6rem; background: #164e33; color: #ffffff; border: none; border-radius: 8px; font-weight: 600; font-size: 0.9rem; cursor: pointer;">Buscar</button>
 
           </div>
  
@@ -677,7 +677,7 @@
                   <td><span class="badge-prio alta">• Alta</span></td>
                   <td><span class="badge-st andamento">Em Andamento</span></td>
                   <td>
-                    <button class="btn-tb-abrir" onclick="abrirAbaAluno('acompanhar')">Abrir</button>
+                    <button class="btn-tb-abrir" onclick= "window.origemProtocolo = 'coord'; "abrirAbaAluno('acompanhar')">Abrir</button>
                     <button class="btn-tb-resp" onclick="alert('Responder solicitação #2026-015')">Responder</button>
                   </td>
                 </tr>
@@ -1308,19 +1308,8 @@
         
         const acoesAluno = document.getElementById('acoes-aluno');
         const acoesCoord = document.getElementById('acoes-coordenacao');
-        const painelCoord = document.querySelector('#coord-page, #secao-coordenacao, #painel-coordenacao, #aba-coordenacao');
-        const barraCoord = Array.from(document.querySelectorAll('header.topbar a, header.topbar button'))
-          .find((el) => /coordena/i.test(el.textContent) && el.classList.contains('active'));
-        const secaoAcomp = document.getElementById('secao-acompanhar');
-        const veioDaFila = Boolean(
-          barraCoord ||
-          (painelCoord && painelCoord.offsetParent !== null && !painelCoord.classList.contains('hidden')) ||
-          (secaoAcomp && secaoAcomp.classList.contains('hidden')) ||
-          window.usuarioLogado?.tipo?.toLowerCase?.().includes('coord') ||
-          window.usuarioLogado?.perfil?.toLowerCase?.().includes('coord') ||
-          dados.modo_coordenacao === true ||
-          dados.eh_coordenacao === true
-        );
+        const veioDaFila = window.origemProtocolo === 'coord';
+        
 
         if (acoesAluno) {
           acoesAluno.classList.toggle('hidden', veioDaFila);
