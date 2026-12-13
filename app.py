@@ -938,7 +938,7 @@ def pagina_nova_senha(token):
     <html lang="pt-BR">
     <head>
       <meta charset="UTF-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
       <title>Nova Senha — Central de Demandas IFPI</title> 
        <style>
           * {{ box-sizing: border-box; }}
@@ -1042,6 +1042,13 @@ def pagina_nova_senha(token):
       </form>
 
       <script>
+        window.addEventListener('pageshow', () => {{
+          const meta = document.querySelector('meta[name="viewport"]');
+            if (meta) {{
+            meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no');
+          }}
+      }});
+
         async function salvarSenhaLink(e) {{
           e.preventDefault();
           const s1 = document.getElementById('s1').value;
