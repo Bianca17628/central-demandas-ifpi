@@ -1070,6 +1070,59 @@ footer,
     flex-shrink: 0 !important;
     display: inline-block !important;
   }
+  /* Esconde a barra superior enquanto a tela de login estiver visível */
+  .hidden,
+  header.topbar.hidden,
+  body:has(#login-page.active) header.topbar {
+    display: none !important;
+  }
+
+  /* Restaura o botão quadrado de sair ao lado do sininho */
+  header.topbar button:not(:has(#badge-qtd-avisos)):last-of-type {
+    width: 36px !important;
+    min-width: 36px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    padding: 0 !important;
+    border-radius: 8px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 0 !important;
+  }
+
+  header.topbar button:not(:has(#badge-qtd-avisos)):last-of-type svg {
+    display: block !important;
+    width: 18px !important;
+    height: 18px !important;
+    min-width: 18px !important;
+    min-height: 18px !important;
+  }
+
+  /* Organiza o card e o campo de busca da aba Acompanhar */
+  #secao-acompanhar {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 16px !important;
+    padding: 18px 16px !important;
+    margin: 12px 10px !important;
+    width: auto !important;
+    box-sizing: border-box !important;
+  }
+
+  #secao-acompanhar input,
+  #input-protocolo {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    margin-bottom: 6px !important;
+  }
+
+  #secao-acompanhar button[onclick*="buscarProtocolo"],
+  #secao-acompanhar button[onclick*="carregarEAbrirModalSolicitacoes"] {
+    width: 100% !important;
+    margin: 8px 0 0 0 !important;
+  }
 
 
 }
