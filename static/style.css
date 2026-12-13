@@ -1076,46 +1076,70 @@ footer,
   body:has(#login-page.active) header.topbar {
     display: none !important;
   }
+  /* Encosta sininho e botão de sair/voltar na borda direita da topbar */
+  header.topbar {
+    position: relative !important;
+    padding-right: 12px !important;
+  }
 
-  /* Restaura o botão quadrado de sair ao lado do sininho */
+  header.topbar > div:last-child,
+  header.topbar > nav {
+    margin-left: auto !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+
+  /* Mantém o botão de sair/voltar visível com texto e ícone */
   header.topbar button:not(:has(#badge-qtd-avisos)):last-of-type {
-    width: 36px !important;
+    width: auto !important;
     min-width: 36px !important;
     height: 36px !important;
-    min-height: 36px !important;
-    padding: 0 !important;
+    padding: 0 10px !important;
+    font-size: 0.8rem !important;
+    color: #b91c1c !important;
+    background: #fef2f2 !important;
+    border: 1px solid #fecaca !important;
     border-radius: 8px !important;
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
-    font-size: 0 !important;
+    gap: 4px !important;
   }
 
-  header.topbar button:not(:has(#badge-qtd-avisos)):last-of-type svg {
-    display: block !important;
-    width: 18px !important;
-    height: 18px !important;
-    min-width: 18px !important;
-    min-height: 18px !important;
-  }
-
-  /* Organiza o card e o campo de busca da aba Acompanhar */
+  /* Alinha rótulo, input, legenda e botões da aba Acompanhar na mesma linha vertical */
   #secao-acompanhar {
     background: #ffffff !important;
     border: 1px solid #e2e8f0 !important;
     border-radius: 16px !important;
     padding: 18px 16px !important;
-    margin: 12px 10px !important;
-    width: auto !important;
+    margin: 12px !important;
+    width: calc(100% - 24px) !important;
     box-sizing: border-box !important;
+  }
+
+  #secao-acompanhar > div,
+  #secao-acompanhar .form-group,
+  #secao-acompanhar .input-icon-wrapper,
+  #secao-acompanhar label,
+  #secao-acompanhar small,
+  #secao-acompanhar p {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    text-align: left !important;
   }
 
   #secao-acompanhar input,
   #input-protocolo {
     width: 100% !important;
     max-width: 100% !important;
+    margin: 6px 0 !important;
     box-sizing: border-box !important;
-    margin-bottom: 6px !important;
   }
 
   #secao-acompanhar button[onclick*="buscarProtocolo"],
@@ -1123,6 +1147,5 @@ footer,
     width: 100% !important;
     margin: 8px 0 0 0 !important;
   }
-
 
 }
