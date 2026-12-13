@@ -940,26 +940,107 @@ def pagina_nova_senha(token):
       <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <title>Nova Senha — Central de Demandas IFPI</title> 
-      <style>
+       <style>
           * {{ box-sizing: border-box; }}
-          body {{ margin: 0; padding: 16px; min-height: 100vh; display: flex; align-items: center; justify-content: center; }}
-          form, .card, body > div {{ width: 100%; max-width: 420px; }}
-          input, button {{ font-size: 16px; }}
-      </style>
-
-
+          html, body {{
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100dvh;
+            font-family: Arial, sans-serif;
+            background: #f8fafc;
+            -webkit-text-size-adjust: 100%;
+          }}
+          body {{
+            display: flex;
+            flex-direction: column;
+          }}
+          .topo-reset {{
+            background: #14532d;
+            color: #ffffff;
+            padding: 28px 20px 36px;
+          }}
+          .topo-reset h1 {{
+            margin: 0 0 6px;
+            font-size: 1.5rem;
+          }}
+          .topo-reset p {{
+            margin: 0;
+            font-size: 0.92rem;
+            color: rgba(255, 255, 255, 0.88);
+            word-break: break-word;
+          }}
+          .card-reset {{
+            flex: 1;
+            width: 100%;
+            background: #ffffff;
+            margin-top: -16px;
+            border-radius: 20px 20px 0 0;
+            padding: 28px 20px 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+          }}
+          .card-reset label {{
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: -6px;
+          }}
+          .card-reset input {{
+            width: 100%;
+            padding: 15px 14px;
+            font-size: 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            background: #f8fafc;
+          }}
+          .card-reset button {{
+            margin-top: 8px;
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: 700;
+            background: #14532d;
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+          }}
+          @media (min-width: 769px) {{
+            body {{
+              align-items: center;
+              justify-content: center;
+              padding: 24px;
+            }}
+            .topo-reset {{
+              width: 100%;
+              max-width: 440px;
+              border-radius: 18px 18px 0 0;
+            }}
+            .card-reset {{
+              flex: none;
+              max-width: 440px;
+              border-radius: 0 0 18px 18px;
+              box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+            }}
+          }}
+        </style>
     </head>
-    <body style="font-family: Arial, sans-serif; background: #f8fafc; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; padding: 16px;">
-      <div style="background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 28px; width: 100%; max-width: 400px; box-shadow: 0 10px 25px rgba(0,0,0,0.06);">
-        <h2 style="margin: 0 0 6px 0; color: #14532d;">Criar Nova Senha</h2>
-        <p style="margin: 0 0 18px 0; font-size: 13px; color: #64748b;">Conta: <strong>{email}</strong></p>
-        <form onsubmit="salvarSenhaLink(event)" style="display: flex; flex-direction: column; gap: 12px;">
-          <input type="password" id="s1" required minlength="6" placeholder="Nova senha (mínimo 6 caracteres)" style="padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px;">
-          <input type="password" id="s2" required minlength="6" placeholder="Confirme a nova senha" style="padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px;">
-          <button type="submit" style="background: #14532d; color: #fff; border: none; padding: 11px; border-radius: 8px; font-weight: bold; cursor: pointer;">Salvar Nova Senha</button>
-        </form>
-        <p id="msg" style="margin-top: 14px; font-size: 13px; font-weight: bold;"></p>
+    <body>
+      <div class="topo-reset">
+        <h1>Criar Nova Senha</h1>
+        <p>Conta: <strong>{email}</strong></p>
       </div>
+      <form class="card-reset" onsubmit="salvarSenhaLink(event)">
+        <label for="s1">Nova senha</label>
+        <input type="password" id="s1" required minlength="6" placeholder="Mínimo 6 caracteres" autocomplete="new-password">
+        <label for="s2">Confirme a nova senha</label>
+        <input type="password" id="s2" required minlength="6" placeholder="Repita a nova senha" autocomplete="new-password">
+        <button type="submit">Salvar Nova Senha</button>
+        <p id="msg" style="margin: 6px 0 0; font-size: 0.92rem; font-weight: bold;"></p>
+      </form>
+
       <script>
         async function salvarSenhaLink(e) {{
           e.preventDefault();
