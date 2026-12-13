@@ -1307,37 +1307,31 @@
 
         
         const acoesAluno = document.getElementById('acoes-aluno');
-       const acoesCoord = document.getElementById('acoes-coordenacao');
+        const acoesCoord = document.getElementById('acoes-coordenacao');
+        const painelCoord = document.querySelector('#coord-page, #secao-coordenacao, #painel-coordenacao, #aba-coordenacao');
+        const barraCoord = Array.from(document.querySelectorAll('header.topbar a, header.topbar button'))
+          .find((el) => /coordena/i.test(el.textContent) && el.classList.contains('active'));
+        const secaoAcomp = document.getElementById('secao-acompanhar');
+        const veioDaFila = Boolean(
+          barraCoord ||
+          (painelCoord && painelCoord.offsetParent !== null && !painelCoord.classList.contains('hidden')) ||
+          (secaoAcomp && secaoAcomp.classList.contains('hidden')) ||
+          window.usuarioLogado?.tipo?.toLowerCase?.().includes('coord') ||
+          window.usuarioLogado?.perfil?.toLowerCase?.().includes('coord') ||
+          dados.modo_coordenacao === true ||
+          dados.eh_coordenacao === true
+        );
 
-       let usuarioAtual = {};
-     for (const store of [localStorage, sessionStorage]) {
-      for (let i = 0; i < store.length; i++) {
-        try {
-          const val = JSON.parse(store.getItem(store.key(i)) || '');
-            if (val && typeof val === 'object' && (val.matricula || val.perfil || val.tipo || val.id_usuario || val.role)) {
-             usuarioAtual = val;
-             break;
-            }
-          } catch (_) {}
+        if (acoesAluno) {
+          acoesAluno.classList.toggle('hidden', veioDaFila);
+          acoesAluno.style.setProperty('display', veioDaFila ? 'none' : 'flex', 'important');
         }
-    if (Object.keys(usuarioAtual).length) break;
-   }
 
-      const ehCoordenacao = JSON.stringify(usuarioAtual).toLowerCase().includes('coord');
-      const idAutor = dados.id_usuario ?? dados.usuario_id ?? dados.id_solicitante;
-      const idLogado = usuarioAtual.id_usuario ?? usuarioAtual.id;
-      const ehAutor = idAutor != null && idLogado != null ? String(idAutor) === String(idLogado) : !ehCoordenacao;
+        if (acoesCoord) {
+          acoesCoord.classList.toggle('hidden', !veioDaFila);
+          acoesCoord.style.setProperty('display', veioDaFila ? 'flex' : 'none', 'important');
+        }
 
-    if (acoesAluno) {
-       const mostrarAluno = !ehCoordenacao && ehAutor;
-       acoesAluno.classList.toggle('hidden', !mostrarAluno);
-       acoesAluno.style.setProperty('display', mostrarAluno ? 'flex' : 'none', 'important');
-     }
-
-   if (acoesCoord) {
-     acoesCoord.classList.toggle('hidden', !ehCoordenacao);
-     acoesCoord.style.setProperty('display', ehCoordenacao ? 'flex' : 'none', 'important');
-    }
 
 
 
