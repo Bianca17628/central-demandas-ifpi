@@ -1893,7 +1893,7 @@
 
       listaCoordenadoresCache.forEach(c => {
         const avatarHtml = c.foto_perfil
-          ? `<img src="${c.foto_perfil}" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid #16a34a; flex-shrink: 0;">`
+          ? `<img src="${c.foto_perfil}" onerror="this.outerHTML='<div style=\\'width:48px;height:48px;border-radius:50%;background:#166534;color:#fff;font-weight:700;font-size:1.1rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;\\'>${c.nome.charAt(0).toUpperCase()}</div>'" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid #16a34a; flex-shrink: 0;">`
           : `<div style="width: 48px; height: 48px; border-radius: 50%; background: #166534; color: #fff; font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">${c.nome.charAt(0).toUpperCase()}</div>`;
 
         container.innerHTML += `

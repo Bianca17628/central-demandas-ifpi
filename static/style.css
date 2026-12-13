@@ -788,4 +788,89 @@ footer,
     max-width: 94% !important;
     max-height: 88vh !important;
   }
+  /* Remove o efeito de camada dupla (fundo dentro de fundo) apenas no celular */
+  #aluno-page,
+  #aluno-page .main-content,
+  #aluno-page .form-container,
+  #secao-acompanhar,
+  #secao-nova {
+    background: #f8fafc !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+
+  /* Mantém apenas um card limpo por seção */
+  #resultado-protocolo {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 14px !important;
+    box-shadow: none !important;
+    padding: 14px !important;
+  }
+
+  /* Selo "Recebido" alinhado dentro do cabeçalho do protocolo */
+  div:has(> #res-status),
+  #resultado-protocolo > div:first-child > div {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 6px !important;
+    max-width: 100% !important;
+  }
+
+  #res-status {
+    position: static !important;
+    margin: 4px 0 0 0 !important;
+    align-self: flex-start !important;
+  }
+
+    /* Espaço interno da caixa onde ficam as mensagens */
+  div:has(> .chat-bubble),
+  #lista-mensagens {
+    padding: 12px 10px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Limita a largura e arredonda os quatro cantos de cada balão */
+  .chat-bubble {
+    max-width: 85% !important;
+    padding: 10px 14px !important;
+    border-radius: 14px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Botão verde de enviar mensagem travado dentro da caixa */
+  div:has(> input[placeholder*="mensagem"]),
+  div:has(> #input-mensagem) {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  div:has(> input[placeholder*="mensagem"]) > input,
+  div:has(> #input-mensagem) > input {
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+    width: 0 !important;
+  }
+
+  div:has(> input[placeholder*="mensagem"]) > button,
+  div:has(> #input-mensagem) > button {
+    flex: 0 0 42px !important;
+    width: 42px !important;
+    height: 42px !important;
+    margin: 0 !important;
+  }
+
+
 }

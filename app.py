@@ -9,6 +9,7 @@ import smtplib
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 from itsdangerous import URLSafeTimedSerializer, SignatureExpired, BadSignature
+import base64
 
 
 app = Flask(__name__)
@@ -167,11 +168,10 @@ def salvar_perfil_coordenador():
 
         caminho_foto = None
         if foto and foto.filename:
-            pasta_perfis = os.path.join('static', 'uploads', 'perfis')
-            os.makedirs(pasta_perfis, exist_ok=True)
-            nome_seguro = f"coord_{id_usuario}_{secure_filename(foto.filename)}"
-            foto.save(os.path.join(pasta_perfis, nome_seguro))
-            caminho_foto = f"/static/uploads/perfis/{nome_seguro}"
+            conteudo = foto.read()
+            tipo_mime = foto.mimetype or 'image/jpeg'
+            codificada = base64.b64encode(conteudo).decode('utf-8')
+            caminho_foto = f"data:{tipo_mime};base64,{codificada}"
 
         if caminho_foto:
             cursor.execute("""
