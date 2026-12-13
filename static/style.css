@@ -1545,9 +1545,12 @@ header.topbar button:not(:has(#badge-qtd-avisos)):last-of-type svg {
 /* Container dos 4 botões de filtro da Fila Inteligente */
 div:has(> button[onclick*="filtrarFilaPorPrioridade"]) {
   display: inline-flex !important;
-  flex-wrap: wrap !important;
+  flex-wrap: nowrap !important;
   align-items: center !important;
   gap: 6px !important;
+  background: transparent !important;
+  padding: 0 !important;
+  border: none !important;
 }
 
 /* Estilo limpo em pílula para Todas, Alta, Média e Baixa */
@@ -1562,6 +1565,7 @@ button[onclick*="filtrarFilaPorPrioridade"] {
   font-size: 0.8rem !important;
   font-weight: 600 !important;
   line-height: 1.2 !important;
+  white-space: nowrap !important;
   cursor: pointer !important;
   transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease !important;
 }
@@ -1572,4 +1576,33 @@ button[onclick*="filtrarFilaPorPrioridade"].active {
   color: #ffffff !important;
   border-color: #14532d !important;
 }
-  
+
+/* No celular, coloca o título em cima e os 4 botões lado a lado embaixo */
+@media (max-width: 768px) {
+  div:has(> div > button[onclick*="filtrarFilaPorPrioridade"]) {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+  }
+
+  div:has(> div > button[onclick*="filtrarFilaPorPrioridade"]) h2,
+  div:has(> div > button[onclick*="filtrarFilaPorPrioridade"]) h3 {
+    margin: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  div:has(> button[onclick*="filtrarFilaPorPrioridade"]) {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    gap: 6px !important;
+  }
+
+  button[onclick*="filtrarFilaPorPrioridade"] {
+    width: 100% !important;
+    padding: 7px 4px !important;
+    text-align: center !important;
+    justify-content: center !important;
+  }
+}
