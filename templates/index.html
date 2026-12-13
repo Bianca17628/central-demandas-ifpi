@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Central de Demandas — IFPI Campus Paulistana</title>
-  <link rel="stylesheet" href="/static/style.css?v=16">
+  <link rel="stylesheet" href="/static/style.css?v=17">
 
   
 
@@ -650,10 +650,10 @@
           <div class="coord-card-header">
             <h3>Fila Inteligente</h3>
             <div class="filter-pills">
-              <button class="pill-filter active" onclick="filtrarTabela('Todas', this)">Todas</button>
-              <button class="pill-filter" onclick="filtrarTabela('Alta', this)">Alta</button>
-              <button class="pill-filter" onclick="filtrarTabela('Média', this)">Média</button>
-              <button class="pill-filter" onclick="filtrarTabela('Baixa', this)">Baixa</button>
+              <button type="button" onclick="filtrarFilaPorPrioridade('Todas', this)">Todas</button>
+              <button type="button" onclick="filtrarFilaPorPrioridade('Alta', this)">Alta</button>
+              <button type="button" onclick="filtrarFilaPorPrioridade('Média', this)">Média</button>
+              <button type="button" onclick="filtrarFilaPorPrioridade('Baixa', this)">Baixa</button>
             </div>
           </div>
 
@@ -1305,16 +1305,21 @@
         const infoCurso = dados.turma ? `${dados.nome_curso} (${dados.turma})` : dados.nome_curso;
         document.getElementById('res-usuario').innerText = `Solicitante: ${dados.nome_usuario} · Curso: ${infoCurso}`;
 
-        // Mostra Editar/Excluir só para Aluno; Alterar Status só para Coordenação
-        const boxAluno = document.getElementById('acoes-aluno');
-        const boxCoord = document.getElementById('acoes-coordenacao');
-        if (perfilUsuarioLogado === 'coordenador') {
-          if (boxAluno) boxAluno.style.display = 'none';
-          if (boxCoord) boxCoord.style.display = 'flex';
-        } else {
-          if (boxAluno) boxAluno.style.display = 'flex';
-          if (boxCoord) boxCoord.style.display = 'none';
-        }
+        const acoesAluno = document.getElementById('acoes-aluno');
+        if (acoesAluno) {
+               const usuarioAtual = JSON.parse(localStorage.getItem('usuario') || sessionStorage.getItem('usuario') || '{}');
+               const ehCoordenacao = String(usuarioAtual.tipo || usuarioAtual.perfil || usuarioAtual.role || '')
+                 .toLowerCase()
+                 .includes('coord');
+               const idAutor = dados.id_usuario ?? dados.usuario_id ?? dados.id_solicitante;
+               const idLogado = usuarioAtual.id_usuario ?? usuarioAtual.id;
+               const ehAutor = idAutor != null && idLogado != null ? String(idAutor) === String(idLogado) : !ehCoordenacao;
+
+               const podeEditar = !ehCoordenacao && ehAutor;
+               acoesAluno.classList.toggle('hidden', !podeEditar);
+               acoesAluno.style.display = podeEditar ? 'flex' : 'none';
+              }
+
 
         // Atualiza a Linha do Tempo com status e data/hora reais
         const containerTimeline = document.getElementById('timeline-etapas');
@@ -2360,6 +2365,34 @@
         if (btn) { btn.disabled = false; btn.innerText = 'Enviar Link de Redefinição'; }
       }
     }
+
+    function normalizarTextoFiltro(texto) {
+  return String(texto || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z]/gi, '')
+    .toLowerCase();
+}
+
+function filtrarFilaPorPrioridade(prioridade, botaoClicado) {
+  const alvo = normalizarTextoFiltro(prioridade);
+
+  if (botaoClicado && botaoClicado.parentElement) {
+    botaoClicado.parentElement.querySelectorAll('button').forEach((b) => {
+      b.classList.remove('active');
+    });
+    botaoClicado.classList.add('active');
+  }
+
+  document.querySelectorAll('table tbody tr').forEach((linha) => {
+    const celulaPrioridade = linha.querySelector('td:nth-child(4)') || linha;
+    const textoLinha = normalizarTextoFiltro(celulaPrioridade.textContent);
+    const mostrar = alvo === 'todas' || alvo === '' || textoLinha.includes(alvo);
+    linha.style.setProperty('display', mostrar ? '' : 'none', 'important');
+  });
+}
+
+
   </script>
 </body>
 </html>

@@ -568,7 +568,8 @@ footer,
 }
 
 /* Botão Excluir em vermelho suave discreto */
-#acoes-aluno {
+   
+#acoes-aluno:not(.hidden):not([style*="display: none"]):not([style*="display:none"]) {
   gap: 10px !important;
   margin-top: 14px !important;
 }
