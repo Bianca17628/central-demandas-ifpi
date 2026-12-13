@@ -2457,6 +2457,14 @@ function fecharModalComunicadoMobile() {
 window.addEventListener('DOMContentLoaded', sincronizarCardComunicadoMobile);
 window.addEventListener('resize', sincronizarCardComunicadoMobile);
 
+document.addEventListener('click', (event) => {
+  const botao = event.target.closest('button, a');
+  if (!botao) return;
+  if (!/criar aviso/i.test(botao.textContent || '')) return;
+  if (window.innerWidth <= 768) {
+    setTimeout(abrirModalComunicadoMobile, 150);
+  }
+});
 
   </script>
     <div id="modal-comunicado-mobile" class="modal-comunicado-mobile" onclick="if (event.target === this) fecharModalComunicadoMobile()">
