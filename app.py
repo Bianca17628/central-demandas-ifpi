@@ -33,9 +33,8 @@ def gerar_codigo_secreto():
         session['csrf_token'] = secrets.token_hex(16)
 
 
-# 1. Conexão com o banco central_demandas
 def conectar_banco():
-    return mysql.connector.connect(
+    conexao = mysql.connector.connect(
         host=os.environ.get("DB_HOST", "localhost"),
         port=int(os.environ.get("DB_PORT", 3306)),
         user=os.environ.get("DB_USER", "root"),
@@ -43,6 +42,11 @@ def conectar_banco():
         database=os.environ.get("DB_NAME", "central_demandas"),
         ssl_disabled=False,
     )
+    cursor_tz = conexao.cursor()
+    cursor_tz.execute("SET time_zone = '-03:00'")
+    cursor_tz.close()
+    return conexao
+
 
 
 # Garante que existe um usuário com senha criptografada (Hash) para login
