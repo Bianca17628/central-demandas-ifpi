@@ -37,7 +37,7 @@ body {
 .login-container { display: flex; width: 100%; min-height: 100vh; }
 .login-sidebar { flex: 1; background: linear-gradient(135deg, #0d3b26 0%, #176843 100%); color: white; padding: 3rem; display: flex; flex-direction: column; justify-content: space-between; }
 .login-sidebar .logo { font-weight: bold; font-size: 1.2rem; display: flex; align-items: center; gap: 10px; }
-.login-sidebar .logo { width:30xp; heigth; 30px; object-fit: contain; flex-shrink: 0;}
+.login-sidebar .logo { width: 30px; height: 30px; object-fit: contain; flex-shrink: 0;}
 .login-sidebar .hero-text h1 { font-size: 2.2rem; line-height: 1.2; margin-bottom: 1rem; }
 .login-sidebar .hero-text p { color: #a3b8ac; font-size: 0.95rem; max-width: 350px; }
 .login-sidebar .footer-info { font-size: 0.8rem; color: #799885; }
@@ -992,6 +992,51 @@ footer,
     border-radius: 16px !important;
     padding: 18px !important;
     box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+  }
+  /* Tela de login empilhada e sem cortar texto na faixa verde */
+  .login-container {
+    flex-direction: column !important;
+    min-height: 100vh !important;
+  }
+
+  .login-sidebar {
+    flex: none !important;
+    width: 100% !important;
+    padding: 24px 18px !important;
+    box-sizing: border-box !important;
+  }
+
+  .login-sidebar .hero-text h1 {
+    font-size: 1.55rem !important;
+    line-height: 1.25 !important;
+  }
+
+  .login-sidebar .hero-text p {
+    max-width: 100% !important;
+    font-size: 0.9rem !important;
+  }
+
+  .login-form-wrapper {
+    width: 100% !important;
+    padding: 24px 18px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Barra superior com logo e botões inteiros */
+  header.topbar {
+    padding: 10px 14px !important;
+    gap: 8px !important;
+  }
+
+  .header-logo {
+    gap: 8px !important;
+    font-size: 0.85rem !important;
+  }
+
+  .header-logo svg {
+    width: 22px !important;
+    height: 22px !important;
+    flex-shrink: 0 !important;
   }
 
 
