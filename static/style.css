@@ -987,6 +987,74 @@ footer,
     word-break: normal !important;
   }
 
+  /* Mantém a tela de login intacta no topo */
+  .login-sidebar {
+    margin-top: 0 !important;
+    padding-top: 24px !important;
+  }
+
+  /* Fila Inteligente: transforma cada linha da tabela em cartão no celular (sem depender de #coord-page) */
+  table,
+  table tbody {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+  }
+
+  table thead {
+    display: none !important;
+  }
+
+  table tbody tr {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 6px !important;
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 14px !important;
+    padding: 12px 14px !important;
+    margin-bottom: 10px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  table tbody td {
+    display: block !important;
+    width: 100% !important;
+    padding: 2px 0 !important;
+    border: none !important;
+    text-align: left !important;
+    overflow-wrap: anywhere !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Botão de abrir dentro de cada cartão da Fila Inteligente */
+  table tbody td:last-child button,
+  table tbody td:last-child a {
+    width: 100% !important;
+    margin-top: 6px !important;
+    padding: 10px 14px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Evita que Publicar Comunicado e Demandas Coletivas vazem pela borda direita */
+  main,
+  section,
+  form,
+  input,
+  textarea,
+  select {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+
   /* Devolve o destaque branco limpo aos cartões da Página Inicial no celular */
   #cards-aluno-home > div {
     background: #ffffff !important;
@@ -1360,106 +1428,4 @@ header.topbar button:not(:has(#badge-qtd-avisos)):last-of-type svg {
   border-radius: 999px !important;
   line-height: 1.25 !important;
 }
-  /* Área da Coordenação: evita qualquer bloco vazar pela direita */
-  #coord-page,
-  #coord-page > div,
-  #coord-page section,
-  #coord-page .card {
-    width: 100% !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-  }
-
-  /* Barra vermelha de alerta empilhada sem espremer título e data */
-  #coord-page [style*="background"][style*="dc2626"],
-  #coord-page [style*="background"][style*="b91c1c"],
-  #coord-page [style*="background"][style*="991b1b"],
-  #coord-page .alert-banner,
-  #coord-page .alerta-demandas {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    gap: 6px !important;
-    padding: 14px !important;
-    border-radius: 14px !important;
-  }
-
-  /* Dashboard 2x2 mais compacto e alinhado */
-  #coord-page .kpi-grid,
-  #coord-page .stats-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 10px !important;
-  }
-
-  #coord-page .kpi-card,
-  #coord-page .stat-card {
-    padding: 14px 10px !important;
-    border-radius: 14px !important;
-    text-align: center !important;
-  }
-
-  /* Cabeçalho e filtros da Fila Inteligente quebrando linha sem cortar */
-  div:has(> h2, > h3):has(button) {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    align-items: center !important;
-    gap: 8px !important;
-  }
-
-  /* Fila Inteligente: transforma cada linha da tabela em cartão no celular */
-  #coord-page table,
-  #coord-page tbody {
-    display: block !important;
-    width: 100% !important;
-    overflow: visible !important;
-  }
-
-  #coord-page thead {
-    display: none !important;
-  }
-
-  #coord-page tbody tr {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    gap: 6px !important;
-    background: #ffffff !important;
-    border: 1px solid #e2e8f0 !important;
-    border-radius: 14px !important;
-    padding: 12px 14px !important;
-    margin-bottom: 10px !important;
-    width: 100% !important;
-    box-sizing: border-box !important;
-  }
-
-  #coord-page tbody td {
-    display: block !important;
-    width: 100% !important;
-    padding: 2px 0 !important;
-    border: none !important;
-    text-align: left !important;
-    overflow-wrap: anywhere !important;
-  }
-
-  /* Botão de abrir dentro de cada cartão da Fila Inteligente com largura total */
-  #coord-page tbody td:last-child button,
-  #coord-page tbody td:last-child a {
-    width: 100% !important;
-    margin-top: 6px !important;
-    padding: 10px 14px !important;
-    justify-content: center !important;
-    text-align: center !important;
-    box-sizing: border-box !important;
-  }
-
-  /* Publicar Comunicado e Demandas Coletivas encaixados na borda */
-  #coord-page input,
-  #coord-page textarea,
-  #coord-page select,
-  #coord-page p,
-  #coord-page h2,
-  #coord-page h3 {
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-    overflow-wrap: break-word !important;
-  }
+  
