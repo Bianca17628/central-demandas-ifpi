@@ -947,6 +947,8 @@ def pagina_nova_senha(token):
             padding: 0;
             width: 100%;
             min-height: 100dvh;
+            max-width: 100vw;
+            overflow-x: hidden;
             font-family: Arial, sans-serif;
             background: #f8fafc;
             -webkit-text-size-adjust: 100%;
@@ -1042,12 +1044,17 @@ def pagina_nova_senha(token):
       </form>
 
       <script>
-        window.addEventListener('pageshow', () => {{
-          const meta = document.querySelector('meta[name="viewport"]');
-            if (meta) {{
-            meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no');
-          }}
-      }});
+              function ajustarEscalaMobile() {{
+        const meta = document.querySelector('meta[name="viewport"]');
+        if (!meta) return;
+        meta.setAttribute('content', 'width=device-width, initial-scale=1.0001');
+        requestAnimationFrame(() => {{
+          meta.setAttribute('content', 'width=device-width, initial-scale=1.0');
+        }});
+      }}
+      window.addEventListener('DOMContentLoaded', () => setTimeout(ajustarEscalaMobile, 60));
+      window.addEventListener('load', () => setTimeout(ajustarEscalaMobile, 180));
+
 
         async function salvarSenhaLink(e) {{
           e.preventDefault();
