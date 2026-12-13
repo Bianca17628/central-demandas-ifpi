@@ -629,7 +629,7 @@ footer,
 }
 
 /* =========================================================
-   RESPONSIVIDADE — CELULAR E TELAS MENORES (ATÉ 768px)
+   RESPONSIVIDADE — CELULAR (ÁREA DO ALUNO)
    ========================================================= */
 @media (max-width: 768px) {
   html, body {
@@ -641,13 +641,22 @@ footer,
     box-sizing: border-box;
   }
 
-  /* Evita zoom automático no iPhone/Android ao tocar em campos */
+  /* Evita zoom automático no celular sem achatar textarea */
   input, select, textarea {
     font-size: 16px !important;
     max-width: 100%;
   }
 
-  /* Containers principais ocupando a largura útil com respiro lateral */
+  textarea,
+  #descricao,
+  #nova-descricao {
+    width: 100% !important;
+    min-height: 115px !important;
+    line-height: 1.45 !important;
+    resize: vertical !important;
+  }
+
+  /* Containers principais da Área do Aluno */
   #aluno-page .main-content,
   #aluno-page .form-container,
   #secao-acompanhar,
@@ -659,50 +668,121 @@ footer,
     padding-right: 14px !important;
   }
 
-  /* Cabeçalhos e barras de ações quebram linha em vez de vazar */
-  header,
-  .header,
-  #acoes-aluno,
-  #acoes-coordenacao,
-  .chat-input-box {
+  /* Definição de Prioridade: pergunta à esquerda e Sim/Não inteiro à direita */
+  .priority-item,
+  .prioridade-item,
+  .toggle-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+  }
+
+  .priority-item > *:last-child,
+  .prioridade-item > *:last-child,
+  .toggle-group {
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  /* Botões Buscar e Minhas Solicitações Registradas com largura total */
+  #secao-acompanhar button[onclick*="buscarProtocolo"],
+  #secao-acompanhar button[onclick*="carregarEAbrirModalSolicitacoes"] {
+    width: 100% !important;
+    justify-content: center !important;
+    text-align: center !important;
+    padding: 11px 16px !important;
+  }
+
+  /* Cabeçalho do resultado do protocolo sem quebrar código nem selos */
+  #resultado-protocolo > div:first-child {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+  }
+
+  #res-protocolo,
+  #res-status,
+  #res-prioridade {
+    white-space: nowrap !important;
+  }
+
+  #resultado-protocolo p,
+  #resultado-protocolo div {
+    overflow-wrap: anywhere;
+  }
+
+  /* Botões Editar e Excluir */
+  #acoes-aluno {
+    display: flex !important;
     flex-wrap: wrap !important;
     gap: 8px !important;
   }
 
-  /* Botões Editar / Excluir lado a lado ou empilhados com conforto */
-  #acoes-aluno button,
-  #acoes-coordenacao button {
-    flex: 1 1 140px;
-    justify-content: center;
+  #acoes-aluno button {
+    width: 100% !important;
+    justify-content: center !important;
   }
 
-  /* Cards em grade viram 1 coluna no celular */
-  #cards-aluno-home {
-    grid-template-columns: 1fr !important;
-  }
-
-  /* Linha do tempo em coluna no celular para não espremer datas */
+  /* Linha do tempo alinhada à esquerda (bolinha + texto lado a lado) */
   #timeline-etapas {
+    display: flex !important;
     flex-direction: column !important;
-    align-items: flex-start !important;
+    align-items: stretch !important;
     gap: 12px !important;
   }
 
-  /* Balões de chat não ultrapassam a borda da tela */
+  #timeline-etapas > div {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    text-align: left !important;
+    gap: 12px !important;
+  }
+
+  /* Caixa de envio do chat: mantém o botão verde dentro da borda */
+  .chat-input-box {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .chat-input-box input,
+  #input-mensagem {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    width: auto !important;
+  }
+
+  .chat-input-box button {
+    flex: 0 0 42px !important;
+    width: 42px !important;
+    height: 42px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
   .chat-bubble {
     max-width: 88% !important;
     word-break: break-word;
   }
 
-  /* Tabelas rolam horizontalmente dentro do próprio bloco */
-  table {
-    display: block;
-    width: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
+  /* Linha de anexos sem quebrar o link "Abrir / Baixar" em coluna estreita */
+  #lista-anexos > div,
+  .anexo-item {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
   }
 
-  /* Modais sempre cabem na altura e largura da tela do celular */
+  /* Modais sempre cabem na tela */
   [id^="modal-"] > div {
     width: 94% !important;
     max-width: 94% !important;
