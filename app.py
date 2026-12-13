@@ -10,6 +10,10 @@ from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 from itsdangerous import URLSafeTimedSerializer, SignatureExpired, BadSignature
 import base64
+from datetime import datetime, timedelta, timezone
+
+FUSO_BR = timezone(timedelta(hours=-3))
+
 
 
 app = Flask(__name__)
@@ -679,7 +683,12 @@ def criar_mensagem():
     try:
         conexao = conectar_banco()
         cursor = conexao.cursor()
-        cursor.execute("INSERT INTO mensagens (conteudo, id_usuario, id_solicitacao) VALUES (%s, %s, %s)", (conteudo, id_usuario, id_solicitacao))
+        agora_br = datetime.now(FUSO_BR).strftime('%Y-%m-%d %H:%M:%S')
+        cursor.execute("""
+            INSERT INTO mensagens (id_solicitacao, id_usuario, conteudo, data_envio)
+            VALUES (%s, %s, %s, %s)
+        """, (id_solicitacao, id_usuario, conteudo, agora_br))
+
         conexao.commit()
         cursor.close()
         conexao.close()
@@ -930,7 +939,15 @@ def pagina_nova_senha(token):
     <head>
       <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>Nova Senha — Central de Demandas IFPI</title>
+      <title>Nova Senha — Central de Demandas IFPI</title> 
+      <style>
+          * {{ box-sizing: border-box; }}
+          body {{ margin: 0; padding: 16px; min-height: 100vh; display: flex; align-items: center; justify-content: center; }}
+          form, .card, body > div {{ width: 100%; max-width: 420px; }}
+          input, button {{ font-size: 16px; }}
+      </style>
+
+
     </head>
     <body style="font-family: Arial, sans-serif; background: #f8fafc; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; padding: 16px;">
       <div style="background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 28px; width: 100%; max-width: 400px; box-shadow: 0 10px 25px rgba(0,0,0,0.06);">
