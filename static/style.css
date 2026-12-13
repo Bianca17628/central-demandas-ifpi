@@ -1606,3 +1606,69 @@ button[onclick*="filtrarFilaPorPrioridade"].active {
     justify-content: center !important;
   }
 }
+/* Botão e modal de Comunicados exclusivos para celular */
+.btn-comunicado-mobile,
+.modal-comunicado-mobile {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .btn-comunicado-mobile {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #14532d !important;
+    color: #ffffff !important;
+    border: 1px solid #14532d !important;
+    border-radius: 10px !important;
+    padding: 8px 12px !important;
+    font-size: 0.82rem !important;
+    font-weight: 600 !important;
+    white-space: nowrap !important;
+    cursor: pointer !important;
+  }
+
+  .modal-comunicado-mobile.aberto {
+    display: flex !important;
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 9999 !important;
+    background: rgba(15, 23, 42, 0.55) !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 12px !important;
+  }
+
+  .modal-comunicado-conteudo {
+    width: 100% !important;
+    max-width: 96vw !important;
+    max-height: 88vh !important;
+    overflow-y: auto !important;
+    background: #ffffff !important;
+    border-radius: 16px !important;
+    padding: 14px !important;
+    box-sizing: border-box !important;
+  }
+
+  .modal-comunicado-topo {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding-bottom: 10px !important;
+    margin-bottom: 10px !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    font-weight: 700 !important;
+    color: #0f172a !important;
+  }
+
+  .modal-comunicado-topo button {
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 8px !important;
+    border: 1px solid #cbd5e1 !important;
+    background: #f8fafc !important;
+    color: #334155 !important;
+    font-size: 1rem !important;
+    cursor: pointer !important;
+  }
+}

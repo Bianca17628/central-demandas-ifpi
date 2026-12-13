@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Central de Demandas — IFPI Campus Paulistana</title>
-  <link rel="stylesheet" href="/static/style.css?v=20">
+  <link rel="stylesheet" href="/static/style.css?v=21">
 
   
 
@@ -618,8 +618,13 @@
           <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
           <circle cx="12" cy="7" r="4"/>
         </svg>
-        Editar Perfil
+        Editar Perfil 
       </button>
+      <button type="button" class="btn-comunicado-mobile" onclick="abrirModalComunicadoMobile()">
+       Comunicados e Coletivas
+     </button>
+
+      
     </div>
 
 
@@ -2395,8 +2400,72 @@ function filtrarFilaPorPrioridade(prioridade, botaoClicado) {
     linha.style.setProperty('display', mostrar ? '' : 'none', 'important');
   });
 }
+let cardComunicadoOriginal = null;
+let marcadorComunicado = null;
+
+function localizarCardComunicado() {
+  if (cardComunicadoOriginal) return cardComunicadoOriginal;
+  const titulo = Array.from(document.querySelectorAll('h1, h2, h3, h4, strong, div'))
+    .find((el) => el.children.length === 0 && el.textContent.trim() === 'Publicar Comunicado');
+  if (!titulo) return null;
+
+  let atual = titulo.parentElement;
+  while (atual && atual !== document.body) {
+    if (atual.textContent.includes('Enviar Comunicado') && atual.textContent.includes('Demandas Coletivas')) {
+      cardComunicadoOriginal = atual;
+      return atual;
+    }
+    atual = atual.parentElement;
+  }
+  return null;
+}
+
+function sincronizarCardComunicadoMobile() {
+  const card = localizarCardComunicado();
+  const corpoModal = document.getElementById('modal-comunicado-corpo');
+  if (!card || !corpoModal) return;
+
+  if (!marcadorComunicado && card.parentNode) {
+    marcadorComunicado = document.createComment('posicao-original-comunicado');
+    card.parentNode.insertBefore(marcadorComunicado, card);
+  }
+
+  if (window.innerWidth <= 768) {
+    if (card.parentElement !== corpoModal) {
+      corpoModal.appendChild(card);
+    }
+  } else if (marcadorComunicado && marcadorComunicado.parentNode && card.parentElement === corpoModal) {
+    marcadorComunicado.parentNode.insertBefore(card, marcadorComunicado.nextSibling);
+    fecharModalComunicadoMobile();
+  }
+}
+
+function abrirModalComunicadoMobile() {
+  sincronizarCardComunicadoMobile();
+  const modal = document.getElementById('modal-comunicado-mobile');
+  if (modal) modal.classList.add('aberto');
+}
+
+function fecharModalComunicadoMobile() {
+  const modal = document.getElementById('modal-comunicado-mobile');
+  if (modal) modal.classList.remove('aberto');
+}
+
+window.addEventListener('DOMContentLoaded', sincronizarCardComunicadoMobile);
+window.addEventListener('resize', sincronizarCardComunicadoMobile);
 
 
   </script>
+    <div id="modal-comunicado-mobile" class="modal-comunicado-mobile" onclick="if (event.target === this) fecharModalComunicadoMobile()">
+    <div class="modal-comunicado-conteudo">
+      <div class="modal-comunicado-topo">
+        <span>Comunicados e Demandas</span>
+        <button type="button" onclick="fecharModalComunicadoMobile()" aria-label="Fechar">✕</button>
+      </div>
+      <div id="modal-comunicado-corpo"></div>
+    </div>
+  </div>
+</body>
+
 </body>
 </html>
