@@ -1,0 +1,2355 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Central de Demandas — IFPI Campus Paulistana</title>
+  <link rel="stylesheet" href="/static/style.css">
+  
+
+
+</head>
+<body>
+
+  <header id="global-header" class="topbar hidden">
+    <div class="header-logo">
+     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#164e33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px; vertical-align: middle;">
+      <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+      <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+    </svg>
+
+
+      <span>IFPI Central de Demandas da Coordenação</span>
+    </div>
+    <div class="nav-links">
+      <button id="nav-home" class="active" onclick="navegarPara('dashboard-page')">Página Inicial</button>
+      <button id="nav-aluno" onclick="abrirAbaAluno('nova')">Área do Aluno</button>
+      <button id="nav-coord" onclick="navegarPara('coordenacao-page')">Painel da Coordenação</button>
+      <div style="position: relative; display: inline-block;">
+        <button type="button" onclick="abrirModalAvisosTopo()" title="Comunicados da Coordenação" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px 10px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; color: #334155; position: relative;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <span id="badge-qtd-avisos" style="display: none; position: absolute; top: -5px; right: -5px; background: #dc2626; color: #ffffff; font-size: 0.68rem; font-weight: 700; min-width: 18px; height: 18px; border-radius: 999px; align-items: center; justify-content: center; padding: 0 4px;">0</span>
+        </button>
+      </div>
+
+      
+      
+
+      <button onclick="fazerLogout()" class="btn-logout">🚪</button>
+    </div>
+  </header>
+
+  <div id="login-page" class="page active">
+    <div class="login-container">
+      <div class="login-sidebar">
+        <div class="logo">
+        <span style="display: inline-flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.12); padding: 8px; border-radius: 8px; margin-right: 12px;">
+         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+          <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+        </svg>
+      </span>
+
+
+          IFPI Campus Paulistana
+        </div>
+        <div class="hero-text">
+          <h1>Demandas acadêmicas em um só lugar.</h1>
+          <p>Uma comunicação mais simples, transparente e eficiente entre estudantes e coordenação.</p>
+        </div>
+        <div class="footer-info">Instituto Federal do Piauí</div>
+      </div>
+
+      <div class="login-form-wrapper">
+          <div class="login-card">
+          <h2 id="titulo-auth">Central de Demandas</h2>
+          <p id="subtitulo-auth" class="subtitle">Entre com seus dados para continuar</p>
+
+          <!-- Formulário de Login -->
+          <form id="form-login" onsubmit="fazerLogin(event)">
+            <div id="login-erro" class="hidden" style="background: #fee2e2; color: #b91c1c; padding: 0.6rem; border-radius: 6px; font-size: 0.8rem; margin-bottom: 1rem; text-align: center; font-weight: 500;">
+              Matrícula ou senha incorretas! Acesso restrito.
+            </div>
+
+            <div class="form-group">
+              <label for="matricula">Matrícula</label>
+              <div class="input-icon-wrapper">
+                <span class="icon">👤</span>
+                <input type="text" id="matricula" placeholder="Digite sua matrícula">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="senha">Senha</label>
+              <div class="input-icon-wrapper">
+                <span class="icon">🔒</span>
+                <input type="password" id="senha" placeholder="Digite sua senha">
+              </div>
+            </div>
+
+            <div style="text-align: right; margin: -4px 0 12px 0;">
+              <a href="#" onclick="event.preventDefault(); abrirModalRedefinirSenha();" style="font-size: 0.82rem; color: #14532d; font-weight: 600; text-decoration: none;">
+                 Esqueci minha senha / Alterar senha
+                
+              </a>
+           </div>
+
+
+            <button type="submit" class="btn-submit">Entrar</button>
+
+            <div style="text-align: center; margin-top: 1.2rem; font-size: 0.85rem;">
+              Primeiro acesso? <a href="#" onclick="alternarTelaAuth('cadastro'); return false;" style="color: #15803d; font-weight: 600;">Criar minha senha</a>
+            </div>
+          </form>
+
+          <!-- Formulário de Cadastro de Novo Usuário -->
+          <form id="form-cadastro" class="hidden" onsubmit="fazerCadastroUsuario(event)">
+            <div id="cadastro-msg" class="hidden" style="padding: 0.6rem; border-radius: 6px; font-size: 0.8rem; margin-bottom: 1rem; text-align: center; font-weight: 500;"></div>
+
+            <div class="form-group">
+              <label for="cad-nome">Nome Completo</label>
+              <div class="input-icon-wrapper">
+                <span class="icon">📝</span>
+                <input type="text" id="cad-nome" placeholder="Digite seu nome completo">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="cad-matricula">Matrícula</label>
+              <div class="input-icon-wrapper">
+                <span class="icon">👤</span>
+                <input type="text" id="cad-matricula" placeholder="Ex: 2025120IIPI0047">
+              </div>
+            </div>
+
+          <div class="form-group">
+            <label for="cad-email">E-mail Institucional</label>
+            <div class="input-icon-wrapper">
+              <span class="icon">✉️</span>
+              <input type="email" id="cad-email" placeholder="seu.email@aluno.ifpi.edu.br" required>
+            </div>
+          </div>
+
+
+            <div class="form-group">
+              <label for="cad-senha">Crie sua Senha</label>
+              <div class="input-icon-wrapper">
+                <span class="icon">🔒</span>
+                <input type="password" id="cad-senha" placeholder="Escolha uma senha pessoal">
+              </div>
+            </div>
+            <p style="color: #6b7280; font-size: 0.78rem; margin-bottom: 1rem;">ℹ️ O perfil (Estudante ou Coordenação) é identificado automaticamente pelo padrão da sua matrícula SUAP.</p>
+
+
+            <button type="submit" class="btn-submit">Cadastrar e Salvar Senha</button>
+
+            <div style="text-align: center; margin-top: 1.2rem; font-size: 0.85rem;">
+              Já tem cadastro? <a href="#" onclick="alternarTelaAuth('login'); return false;" style="color: #15803d; font-weight: 600;">Voltar para o Login</a>
+            </div>
+          </form>
+        </div>
+
+
+          <form onsubmit="fazerLogin(event)">
+            <div id="login-erro" class="hidden" style="background: #fee2e2; color: #b91c1c; padding: 0.6rem; border-radius: 6px; font-size: 0.8rem; margin-bottom: 1rem; text-align: center; font-weight: 500;">
+              Matrícula ou senha incorretas! Acesso restrito.
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </body>
+
+  <div id="dashboard-page" class="page">
+      <main class="main-content" style="max-width: 100%; padding-top: 0;">
+      <div class="hero-chique">
+        <div class="badge-campus-chique">
+          <span style="width: 8px; height: 8px; background: #16a34a; border-radius: 50%; display: inline-block;"></span>
+          Sistema Ativo — IFPI Campus Paulistana
+        </div>
+        <h1>Central de Demandas<br><span>da Coordenação</span></h1>
+        <p>Registre, acompanhe e resolva suas demandas acadêmicas de forma transparente, organizada e eficiente.</p>
+      </div>
+
+        
+      <div id="cards-aluno-home" class="cards-grid cards-grid-chique">
+        <!-- Card 1: Nova Solicitação -->
+        <div class="action-card card-acao-chique" onclick="navegarPara('aluno-page', 'nova')">
+          <div>
+            <div class="icone-box" style="background: #dcfce7; color: #16a34a;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="3"/>
+                <line x1="12" y1="8" x2="12" y2="16"/>
+                <line x1="8" y1="12" x2="16" y2="12"/>
+              </svg>
+            </div>
+            <h3>Nova Solicitação</h3>
+            <p>Registre um problema, solicitação coletiva ou dúvida diretamente para a coordenação do seu curso.</p>
+          </div>
+          <a href="#" onclick="event.stopPropagation(); navegarPara('aluno-page', 'nova')" class="btn-card-primario">Abrir formulário →</a>
+        </div>
+
+        <!-- Card 2: Acompanhar Solicitação -->
+        <div class="action-card card-acao-chique" onclick="navegarPara('aluno-page', 'acompanhar')">
+          <div>
+            <div class="icone-box" style="background: #eff6ff; color: #2563eb;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+            </div>
+            <h3>Acompanhar Solicitação</h3>
+            <p>Consulte o andamento em tempo real e converse com a coordenação usando o código de protocolo.</p>
+          </div>
+          <a href="#" onclick="event.stopPropagation(); navegarPara('aluno-page', 'acompanhar')" class="btn-card-secundario">Buscar protocolo →</a>
+        </div>
+
+        <!-- Card 3: Painel da Coordenação (visível apenas para coordenadores, igual ao original) -->
+        <div class="action-card card-acao-chique" onclick="navegarPara('coordenacao-page')">
+          <div>
+            <div class="icone-box" style="background: #fef3c7; color: #d97706;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20V10"/>
+                <path d="M18 20V4"/>
+                <path d="M6 20v-4"/>
+              </svg>
+            </div>
+            <h3>Painel da Coordenação</h3>
+            <p>Acesse métricas, fila inteligente e gerencie as demandas do seu curso.</p>
+          </div>
+          <a href="#" onclick="event.stopPropagation(); navegarPara('coordenacao-page')" class="btn-card-secundario">Acessar painel →</a>
+        </div>
+      </div>
+
+            <!-- Atalhos Exclusivos da Coordenação (oculto para alunos) -->
+      <div id="atalhos-coord-home" style="display: none; max-width: 880px; margin: 12px auto 32px auto; padding: 0 20px;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
+          
+          <div class="card-acao-chique" onclick="navegarPara('coordenacao-page')">
+            <div>
+              <div class="icone-box" style="background: #dcfce7; color: #16a34a;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                </svg>
+              </div>
+              <h3>Fila de Demandas</h3>
+              <p>Gerencie, responda e atualize o status das solicitações enviadas pelos alunos do seu curso.</p>
+            </div>
+            <span class="btn-card-primario">Abrir fila →</span>
+          </div>
+
+          <div class="card-acao-chique" onclick="navegarPara('coordenacao-page'); setTimeout(() => document.getElementById('aviso-titulo')?.focus(), 200);">
+            <div>
+              <div class="icone-box" style="background: #fef3c7; color: #d97706;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                </svg>
+              </div>
+              <h3>Publicar Comunicado</h3>
+              <p>Envie avisos gerais sobre prazos, horários e matrículas direto para a tela dos estudantes.</p>
+            </div>
+            <span class="btn-card-secundario">Criar aviso →</span>
+          </div>
+
+          <div class="card-acao-chique" onclick="abrirModalPerfilCoord()">
+            <div>
+              <div class="icone-box" style="background: #eff6ff; color: #2563eb;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                </svg>
+              </div>
+              <h3>Meu Perfil e Curso</h3>
+              <p>Atualize sua foto de exibição, cargo e o curso vinculado ao seu atendimento.</p>
+            </div>
+            <span class="btn-card-secundario">Editar perfil →</span>
+          </div>
+
+        </div>
+      </div>
+
+
+
+            <!-- Mantido oculto apenas para compatibilidade com o JS -->
+      <div class="stats-bar" style="display: none;">
+        <div class="stat-item"><div class="number">0</div></div>
+        <div class="stat-item"><div class="number">0</div></div>
+        <div class="stat-item"><div class="number">0</div></div>
+        <div class="stat-item"><div class="number">0</div></div>
+      </div>
+
+      <!-- Faixa Elegante de Orientação ao Estudante -->
+      <div id="guia-aluno-home" style="max-width: 880px; margin: 26px auto 40px auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 24px 28px; box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.04);">
+        <div style="font-size: 0.82rem; font-weight: 700; color: #166534; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 16px; text-align: center;">
+          Como funciona o atendimento digital
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; text-align: left;">
+          <div style="display: flex; align-items: flex-start; gap: 12px;">
+            <span style="width: 28px; height: 28px; border-radius: 50%; background: #dcfce7; color: #166534; font-weight: 800; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</span>
+            <div>
+              <div style="font-weight: 700; color: #0f172a; font-size: 0.92rem; margin-bottom: 3px;">Registre sua demanda</div>
+              <div style="font-size: 0.82rem; color: #64748b; line-height: 1.4;">Escolha a categoria, anexe documentos se precisar e direcione ao coordenador do seu curso.</div>
+            </div>
+          </div>
+
+          <div style="display: flex; align-items: flex-start; gap: 12px;">
+            <span style="width: 28px; height: 28px; border-radius: 50%; background: #dcfce7; color: #166534; font-weight: 800; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</span>
+            <div>
+              <div style="font-weight: 700; color: #0f172a; font-size: 0.92rem; margin-bottom: 3px;">Guarde seu protocolo</div>
+              <div style="font-size: 0.82rem; color: #64748b; line-height: 1.4;">Você recebe na hora um código único (PROT-...) para consultar o status sem precisar ir à secretaria.</div>
+            </div>
+          </div>
+
+          <div style="display: flex; align-items: flex-start; gap: 12px;">
+            <span style="width: 28px; height: 28px; border-radius: 50%; background: #dcfce7; color: #166534; font-weight: 800; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</span>
+            <div>
+              <div style="font-weight: 700; color: #0f172a; font-size: 0.92rem; margin-bottom: 3px;">Acompanhe e responda</div>
+              <div style="font-size: 0.82rem; color: #64748b; line-height: 1.4;">Receba atualizações de etapa e troque mensagens direto com a coordenação pelo chat do pedido.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+    <footer>Instituto Federal do Piauí — Central de Demandas da Coordenação</footer>
+  </div>
+
+  <div id="aluno-page" class="page">
+    <main class="main-content">
+      
+      <div class="sub-tabs-container">
+        <button id="tab-btn-nova" class="sub-tab-btn active" onclick="mudarSubAba('nova')">Nova Solicitação</button>
+        <button id="tab-btn-acompanhar" class="sub-tab-btn" onclick="mudarSubAba('acompanhar')">Acompanhar</button>
+      </div>
+
+      <div id="secao-nova" class="sub-secao active">
+        <div class="form-box-wrapper">
+          <div class="form-box-header">
+            <h3 id="titulo-form-solicitacao">Nova Solicitação</h3>
+            <p>Preencha o formulário para registrar sua demanda.</p>
+          </div>
+
+          <form id="form-nova-solicitacao" onsubmit="enviarSolicitacaoBonita(event)">
+            <!-- Campos ocultos sincronizados com os botões do formulário -->
+            <input type="hidden" name="id_categoria" id="input-id-categoria" value="1">
+            <input type="hidden" name="nome_categoria" id="input-nome-categoria" value="Matrícula">
+            <input type="hidden" name="prioridade" id="input-prioridade" value="Baixa">
+            <input type="hidden" name="coletiva" id="input-coletiva" value="0">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <input type="hidden" id="protocolo-edicao" name="protocolo_edicao" value="">
+
+
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Nome Completo</label>
+                <input type="text" name="nome" placeholder="Ex: João Pedro Carvalho" required>
+              </div>
+              <div class="form-group">
+                <label>Matrícula</label>
+                <input type="text" name="matricula" placeholder="Ex: 20231ADS0001" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Curso</label>
+                <input type="text" name="curso" placeholder="Ex: Análise e Desenvolvimento de Sistemas" required>
+              </div>
+              <div class="form-group">
+                <label>Turma</label>
+                <input type="text" name="turma" placeholder="Ex: 2023.1" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Título da Solicitação</label>
+              <input type="text" name="titulo" placeholder="Ex: Problema de acesso ao SIGAA" required>
+            </div>
+
+            <div class="form-group">
+              <label>Categoria do Problema</label>
+              <div class="chips-container">
+                <button type="button" class="chip active" onclick="ativarChip(this)">Matrícula</button>
+                <button type="button" class="chip" onclick="ativarChip(this)">Questões Acadêmicas</button>
+                <button type="button" class="chip" onclick="ativarChip(this)">Documentação</button>
+                <button type="button" class="chip" onclick="ativarChip(this)">Horários</button>
+                <button type="button" class="chip" onclick="ativarChip(this)">Professores</button>
+                <button type="button" class="chip" onclick="ativarChip(this)">Estrutura</button>
+                <button type="button" class="chip" onclick="ativarChip(this)">Outros</button>
+              </div>
+            </div>
+
+          <div class="form-group">
+            <label>Coordenador Destinatário</label>
+            <input type="hidden" id="input-id-coordenador" name="id_coordenador" value="">
+
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+              <button type="button" onclick="abrirModalCoordenadores()" style="display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; background: #ffffff; border: 1.5px solid #16a34a; border-radius: 999px; color: #166534; font-weight: 600; font-size: 0.88rem; cursor: pointer; box-shadow: 0 2px 5px rgba(22, 101, 52, 0.08);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                  <circle cx="9" cy="7" r="4"/>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+                Escolher Coordenador
+              </button>
+
+              <span id="label-coord-escolhido" style="display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 999px; font-size: 0.85rem; color: #166534; font-weight: 600;">
+                Qualquer Coordenador
+              </span>
+            </div>
+          </div>
+
+
+
+            <div id="card-coordenador" style="display: none; margin-top: 10px; padding: 12px 14px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; align-items: center; gap: 12px;">
+              <img id="coord-foto" src="" alt="Foto" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid #16a34a; display: none;">
+              <div id="coord-avatar-letra" style="width: 48px; height: 48px; border-radius: 50%; background: #166534; color: #fff; font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">C</div>
+              <div>
+                <div id="coord-nome" style="font-weight: 700; color: #0f172a; font-size: 0.95rem;"></div>
+                <div id="coord-cargo" style="font-size: 0.82rem; color: #166534; font-weight: 600;"></div>
+                <div id="coord-curso" style="font-size: 0.8rem; color: #475569;"></div>
+              </div>
+            </div>
+          
+
+
+            <div class="priority-box">
+              <span class="priority-box-title">DEFINIÇÃO DE PRIORIDADE</span>
+              
+              <div class="priority-row">
+                <span>Este problema impede atividade acadêmica?</span>
+                <div class="toggle-group" data-qid="q1">
+                  <button type="button" onclick="mudarToggle(this, 'Sim')">Sim</button>
+                  <button type="button" class="active" onclick="mudarToggle(this, 'Nao')">Não</button>
+                </div>
+              </div>
+
+              <div class="priority-row">
+                <span>Tem prazo próximo (menos de 72h)?</span>
+                <div class="toggle-group" data-qid="q2">
+                  <button type="button" onclick="mudarToggle(this, 'Sim')">Sim</button>
+                  <button type="button" class="active" onclick="mudarToggle(this, 'Nao')">Não</button>
+                </div>
+              </div>
+
+              <div class="priority-row">
+                <span><strong>Solicitação Coletiva da Turma?</strong> (Afeta outros alunos / turma inteira)</span>
+                  <div class="toggle-group" data-qid="q3">
+                  <button type="button" onclick="mudarToggle(this, 'Sim'); document.getElementById('input-coletiva').value = '1'">Sim</button>
+                  <button type="button" class="active" onclick="mudarToggle(this, 'Nao'); document.getElementById('input-coletiva').value = '0'">Não</button>
+                </div>
+              </div>
+
+              <div class="priority-result" style="display: none;">
+                <span>Prioridade calculada: </span>
+                <strong id="label-prioridade" style="color: #10b981;">Baixa</strong>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Descrição Detalhada</label>
+              <textarea name="descricao" rows="4" placeholder="Descreva seu problema com o máximo de detalhes possível..." required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label>Anexos (PDF ou Fotos)</label>
+               <div onclick="document.getElementById('input-anexo').click()" style="border: 2px dashed #cbd5e1; border-radius: 10px; padding: 1.5rem; text-align: center; cursor: pointer; background: #f8fafc;">
+                <p id="texto-anexo-selecionado" style="color: #475569; font-size: 0.9rem; margin-bottom: 4px;">
+                  Arraste arquivos ou <strong style="color: #15803d; text-decoration: underline;">clique para selecionar</strong>
+                </p>
+                <span style="color: #94a3b8; font-size: 0.78rem;">PDF, PNG, JPG (Até 10MB)</span>
+                <input type="file" id="input-anexo" name="anexo" accept=".pdf,.png,.jpg,.jpeg" class="hidden" onchange="mostrarNomeAnexo(this)">
+              </div>
+            </div>
+
+
+          <button type="submit" id="btn-submit-solicitacao" class="btn-submit">Enviar Solicitação</button>
+          </form>
+        </div>
+      </div>
+
+      <div id="secao-acompanhar" class="sub-secao">
+        <div class="form-box-wrapper" style="max-width: 650px; margin: 0 auto;">
+          <div class="form-box-header">
+            <h3>Acompanhar Solicitação</h3>
+            <p>Consulte o status da sua demanda usando o código de protocolo.</p>
+          </div>
+
+          <div class="form-row" style="align-items: flex-end;">
+            <div class="form-group" style="flex: 1; margin-bottom: 0;">
+              <label>Código de Protocolo</label>
+              <input type="text" id="input-protocolo" placeholder="Ex: PROT-20261119-1234">
+              <span style="font-size: 0.75rem; color: #6b7280; margin-top: 4px; display: block;">Digite o protocolo gerado ao enviar a solicitação</span>
+            </div>
+            <button type="button" onclick="buscarProtocolo()" style="align-self: flex-start; margin-top: 24px; height: 42px; padding: 0 1.6rem; background: #164e33; color: #ffffff; border: none; border-radius: 8px; font-weight: 600; font-size: 0.9rem; cursor: pointer;">Buscar</button>
+
+          </div>
+ 
+          <!-- Botão compacto para abrir o histórico do aluno -->
+          <div style="margin-top: 16px; display: flex; justify-content: flex-start;">
+            <button type="button" onclick="carregarEAbrirModalSolicitacoes()" style="background: #f0fdf4; color: #14532d; border: 1px solid #bbf7d0; border-radius: 10px; padding: 9px 16px; font-weight: 600; font-size: 0.86rem; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;">
+            📄 Minhas Solicitações Registradas
+            </butto>
+          </div>
+
+
+
+          <div id="resultado-protocolo" class="hidden" style="margin-top: 2rem;">
+            <input type="hidden" id="res-id-solicitacao">
+            <div class="protocol-card-top">
+              <div>
+                <strong id="res-protocolo">#PROT</strong> <span id="res-prioridade" class="badge-alta">Alta</span>
+                <p id="res-titulo" style="font-size: 0.95rem; font-weight: 600; color: #111827; margin-top: 4px;">Título</p>
+                <p id="res-descricao" style="font-size: 0.85rem; color: #4b5563; margin-top: 2px;">Descrição</p>
+                <p id="res-usuario" style="font-size: 0.78rem; color: #6b7280; margin-top: 4px;">Solicitante</p>
+              </div>
+              <span id="res-status" class="badge-andamento">Aberta</span>
+            </div>
+
+            <!-- Visível APENAS para o Aluno -->
+            <div id="acoes-aluno" style="display: flex; gap: 0.75rem; margin: 1rem 0;">
+              <button type="button" onclick="editarSolicitacao()" style="background: #15803d; color: #fff; border: none; padding: 0.55rem 1rem; border-radius: 6px; font-weight: 600; cursor: pointer;">✏️ Editar Solicitação</button>
+              <button type="button" onclick="excluirSolicitacao()" style="background: #dc2626; color: #fff; border: none; padding: 0.55rem 1rem; border-radius: 6px; font-weight: 600; cursor: pointer;">🗑️ Excluir Solicitação</button>
+            </div>
+
+            <!-- Visível APENAS para a Coordenação -->
+            <div id="acoes-coordenacao" style="display: none; align-items: center; justify-content: space-between; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #15803d; padding: 0.9rem 1.2rem; border-radius: 10px; margin: 1.25rem 0; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+              <div style="display: flex; align-items: center; gap: 0.75rem;">
+                <strong style="font-size: 0.88rem; color: #1e293b;">Status do Atendimento:</strong>
+                <select id="select-novo-status" style="padding: 0.5rem 0.9rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.85rem; color: #0f172a; background: #ffffff; font-weight: 500; cursor: pointer;">
+                  <option value="Recebido">Recebido</option>
+                  <option value="Em Análise">Em Análise</option>
+                  <option value="Resolvida">Resolvida</option>
+                </select>
+              </div>
+              <button type="button" onclick="salvarNovoStatus()" style="background: #15803d; color: #ffffff; border: none; padding: 0.55rem 1.2rem; border-radius: 8px; font-weight: 600; font-size: 0.85rem; cursor: pointer; box-shadow: 0 2px 4px rgba(21,128,61,0.2);">✓ Atualizar Status</button>
+            </div>
+
+
+
+            <div class="timeline-box" id="timeline-etapas">
+               <div class="timeline-item completed">
+                <div class="t-icon">✓</div>
+                <div><strong>Recebido</strong><br><span id="res-data" style="font-size: 0.75rem; color: #6b7280;">--/--/----</span></div>
+              </div>
+              <div class="timeline-item">
+                <div class="t-icon">2</div>
+                <div><strong>Em Análise</strong><br><span style="font-size: 0.75rem; color: #6b7280;">Aguardando</span></div>
+              </div>
+              <div class="timeline-item">
+                <div class="t-icon">3</div>
+                <div><strong>Resolvida</strong><br><span style="font-size: 0.75rem; color: #6b7280;">Aguardando</span></div>
+              </div>
+            </div>
+
+            <div class="chat-container">
+              <div class="chat-title">💬 Comunicação com a Coordenação</div>
+              
+              <div id="chat-messages" class="chat-messages">
+                <div class="chat-bubble coord">
+                  <strong>Coordenação</strong>
+                  <p>Olá! Recebemos sua solicitação e estamos verificando o problema no SIGAA. Aguarde.</p>
+                  <span class="time">09:15</span>
+                </div>
+
+                <div class="chat-bubble aluno">
+                  <strong>Você</strong>
+                  <p>Obrigado! O problema persiste. Preciso acessar até sexta para verificar minhas frequências.</p>
+                  <span class="time">09:32</span>
+                </div>
+              </div>
+
+              <div class="chat-input-row">
+                <input type="text" id="chat-txt" placeholder="Escreva uma mensagem...">
+                <button type="button" onclick="enviarMensagemChat()">➤</button>
+              </div>
+            </div>
+
+            <div class="anexos-box" style="margin-top: 1.5rem; border: 1px solid #e5e7eb; border-radius: 10px; padding: 1rem;">
+              <strong style="display: block; margin-bottom: 0.75rem; font-size: 0.9rem; color: #111827;">Anexos</strong>
+              <div id="lista-anexos-protocolo">
+                <span style="font-size: 0.85rem; color: #6b7280;">Nenhum anexo enviado nesta solicitação.</span>
+              </div>
+            </div>
+
+
+            <div class="resolucao-box" id="bloco-resolucao">
+              <p><strong>Seu problema foi resolvido?</strong><br>Confirme para encerrar esta solicitação.</p>
+              <div class="res-btns">
+                 <button type="button" class="btn-sim" onclick="confirmarResolucaoAluno(true)">Sim</button>
+                 <button type="button" class="btn-nao" onclick="confirmarResolucaoAluno(false)">Não</button>
+               </div>
+              <div id="feedback-resolucao" style="margin-top: 0.75rem; font-size: 0.85rem; font-weight: 500;"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </main>
+
+    <footer>Instituto Federal do Piauí — Central de Demandas da Coordenação</footer>
+  </div>
+
+  <div id="coordenacao-page" class="page">
+    <main class="main-content" style="max-width: 1200px;">
+      
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 18px; margin-bottom: 16px; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <img id="header-coord-foto" src="" alt="Foto" style="width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid #16a34a; display: none;">
+        <div id="header-coord-letra" style="width: 44px; height: 44px; border-radius: 50%; background: #dcfce7; color: #166534; font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; border: 1px solid #86efac;">
+          C
+        </div>
+        <div>
+          <div id="header-coord-nome" style="font-weight: 700; color: #0f172a; font-size: 0.98rem;">Coordenação de Curso</div>
+          <div id="header-coord-curso" style="font-size: 0.82rem; color: #166534; font-weight: 600;">IFPI • Campus Paulistana</div>
+        </div>
+      </div>
+
+      <button type="button" onclick="abrirModalPerfilCoord()" style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; background: #f8fafc; color: #166534; border: 1.5px solid #bbf7d0; border-radius: 8px; font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: all 0.2s;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+        Editar Perfil
+      </button>
+    </div>
+
+
+
+      <div class="alert-banner-red">
+        <div class="alert-content">
+          <span class="alert-icon">⚠️</span>
+          <div>
+            <strong>Alta demanda — 23 solicitações aguardando resposta</strong>
+            <p>7 com alta prioridade · 3 com prazo vencendo hoje</p>
+          </div>
+        </div>
+        <span id="data-hora-alerta" style="font-size: 0.84rem; opacity: 0.9;"></span>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-icon">📋</div><div class="kpi-val">24</div><div class="kpi-lbl">Solicitações Abertas</div></div>
+        <div class="kpi-card border-red"><div class="kpi-icon red">🔴</div><div class="kpi-val">7</div><div class="kpi-lbl red">Alta Prioridade</div></div>
+        <div class="kpi-card border-yellow"><div class="kpi-icon yellow">🟡</div><div class="kpi-val">10</div><div class="kpi-lbl yellow">Média Prioridade</div></div>
+        <div class="kpi-card border-green"><div class="kpi-icon green">🟢</div><div class="kpi-val">7</div><div class="kpi-lbl green">Baixa Prioridade</div></div>
+        <div class="kpi-card"><div class="kpi-icon blue">⚙️</div><div class="kpi-val">12</div><div class="kpi-lbl">Em Análise</div></div>
+        <div class="kpi-card"><div class="kpi-icon green-check">✅</div><div class="kpi-val">5</div><div class="kpi-lbl">Resolvidas Hoje</div></div>
+      </div>
+
+      <div class="coord-main-grid">
+        
+        <div class="coord-card">
+          <div class="coord-card-header">
+            <h3>Fila Inteligente</h3>
+            <div class="filter-pills">
+              <button class="pill-filter active" onclick="filtrarTabela('Todas', this)">Todas</button>
+              <button class="pill-filter" onclick="filtrarTabela('Alta', this)">Alta</button>
+              <button class="pill-filter" onclick="filtrarTabela('Média', this)">Média</button>
+              <button class="pill-filter" onclick="filtrarTabela('Baixa', this)">Baixa</button>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="coord-table">
+              <thead>
+                <tr>
+                  <th>CÓDIGO</th>
+                  <th>ALUNO</th>
+                  <th>CATEGORIA</th>
+                  <th>PRIORIDADE</th>
+                  <th>STATUS</th>
+                  <th>AÇÕES</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-fila">
+                <tr data-prioridade="Alta">
+                  <td><strong>#2026-015</strong> <span class="badge-prazo">⏳ Prazo</span></td>
+                  <td><strong>João Pedro Carvalho</strong><br><small>Informática</small></td>
+                  <td>Matrícula</td>
+                  <td><span class="badge-prio alta">• Alta</span></td>
+                  <td><span class="badge-st andamento">Em Andamento</span></td>
+                  <td>
+                    <button class="btn-tb-abrir" onclick="abrirAbaAluno('acompanhar')">Abrir</button>
+                    <button class="btn-tb-resp" onclick="alert('Responder solicitação #2026-015')">Responder</button>
+                  </td>
+                </tr>
+                <tr data-prioridade="Alta">
+                  <td><strong>#2026-016</strong> <span class="badge-prazo">⏳ Prazo</span></td>
+                  <td><strong>Maria Clara Santos</strong><br><small>Informática</small></td>
+                  <td>Documentação</td>
+                  <td><span class="badge-prio alta">• Alta</span></td>
+                  <td><span class="badge-st analise">Em Análise</span></td>
+                  <td>
+                    <button class="btn-tb-abrir" onclick="abrirAbaAluno('acompanhar')">Abrir</button>
+                    <button class="btn-tb-resp" onclick="alert('Responder solicitação #2026-016')">Responder</button>
+                  </td>
+                </tr>
+                <tr data-prioridade="Alta">
+                  <td><strong>#2026-017</strong></td>
+                  <td><strong>Turma de Informática 2023.2</strong><br><small>Informática</small><br><span class="badge-coletiva">👥 Coletiva</span></td>
+                  <td>Horários</td>
+                  <td><span class="badge-prio alta">• Alta</span></td>
+                  <td><span class="badge-st recebido">Recebido</span></td>
+                  <td>
+                    <button class="btn-tb-abrir" onclick="abrirAbaAluno('acompanhar')">Abrir</button>
+                    <button class="btn-tb-resp" onclick="alert('Responder solicitação #2026-017')">Responder</button>
+                  </td>
+                </tr>
+                <tr data-prioridade="Média">
+                  <td><strong>#2026-018</strong></td>
+                  <td><strong>Pedro Henrique Lima</strong><br><small>Informática</small></td>
+                  <td>Professores</td>
+                  <td><span class="badge-prio media">• Média</span></td>
+                  <td><span class="badge-st andamento">Em Andamento</span></td>
+                  <td>
+                    <button class="btn-tb-abrir" onclick="abrirAbaAluno('acompanhar')">Abrir</button>
+                    <button class="btn-tb-resp" onclick="alert('Responder solicitação #2026-018')">Responder</button>
+                  </td>
+                </tr>
+                <tr data-prioridade="Média">
+                  <td><strong>#2026-019</strong> <span class="badge-prazo">⏳ Prazo</span></td>
+                  <td><strong>Ana Beatriz Ferreira</strong><br><small>Informática</small></td>
+                  <td>Matrícula</td>
+                  <td><span class="badge-prio media">• Média</span></td>
+                  <td><span class="badge-st analise">Em Análise</span></td>
+                  <td>
+                    <button class="btn-tb-abrir" onclick="abrirAbaAluno('acompanhar')">Abrir</button>
+                    <button class="btn-tb-resp" onclick="alert('Responder solicitação #2026-019')">Responder</button>
+                  </td>
+                </tr>
+                <tr data-prioridade="Média">
+                  <td><strong>#2026-020</strong></td>
+                  <td><strong>Lucas Mendes Costa</strong><br><small>Informática</small></td>
+                  <td>Estrutura</td>
+                  <td><span class="badge-prio media">• Média</span></td>
+                  <td><span class="badge-st recebido">Recebido</span></td>
+                  <td>
+                    <button class="btn-tb-abrir" onclick="abrirAbaAluno('acompanhar')">Abrir</button>
+                    <button class="btn-tb-resp" onclick="alert('Responder solicitação #2026-020')">Responder</button>
+                  </td>
+                </tr>
+                <tr data-prioridade="Baixa">
+                  <td><strong>#2026-021</strong></td>
+                  <td><strong>Fernanda Oliveira</strong><br><small>Informática</small></td>
+                  <td>Documentação</td>
+                  <td><span class="badge-prio baixa">• Baixa</span></td>
+                  <td><span class="badge-st recebido">Recebido</span></td>
+                  <td>
+                    <button class="btn-tb-abrir" onclick="abrirAbaAluno('acompanhar')">Abrir</button>
+                    <button class="btn-tb-resp" onclick="alert('Responder solicitação #2026-021')">Responder</button>
+                  </td>
+                </tr>
+                <tr data-prioridade="Baixa">
+                  <td><strong>#2026-022</strong></td>
+                  <td><strong>Rafael Souza Nunes</strong><br><small>Informática</small></td>
+                  <td>Outros</td>
+                  <td><span class="badge-prio baixa">• Baixa</span></td>
+                  <td><span class="badge-st analise">Em Análise</span></td>
+                  <td>
+                    <button class="btn-tb-abrir" onclick="abrirAbaAluno('acompanhar')">Abrir</button>
+                    <button class="btn-tb-resp" onclick="alert('Responder solicitação #2026-022')">Responder</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04); display: flex; flex-direction: column; gap: 18px;">
+  
+<div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 22px; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04); display: flex; flex-direction: column; gap: 20px;">
+  
+  <!-- 1. Publicar Aviso aos Alunos -->
+  <div>
+    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+      <div style="width: 34px; height: 34px; border-radius: 10px; background: #dcfce7; color: #16a34a; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+      </div>
+      <div>
+        <h3 style="margin: 0; font-size: 1rem; font-weight: 700; color: #0f172a;">Publicar Comunicado</h3>
+        <span style="font-size: 0.76rem; color: #166534; font-weight: 600;">Visível apenas para alunos do seu curso</span>
+      </div>
+    </div>
+
+    <p style="margin: 0 0 12px 0; font-size: 0.81rem; color: #64748b; line-height: 1.4;">
+      Envie avisos sobre prazos, reuniões ou horários direto para a central de notificações dos estudantes.
+    </p>
+
+    <div style="display: flex; flex-direction: column; gap: 9px;">
+      <input type="text" id="aviso-titulo" placeholder="Título (ex: Ajuste de Matrícula)" style="width: 100%; padding: 10px 12px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.86rem; color: #0f172a; outline: none; box-sizing: border-box;">
+      
+      <textarea id="aviso-mensagem" rows="3" placeholder="Escreva os detalhes do comunicado para as turmas..." style="width: 100%; padding: 10px 12px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.86rem; color: #0f172a; outline: none; resize: vertical; font-family: inherit; box-sizing: border-box;"></textarea>
+      
+      <button type="button" onclick="publicarAvisoCoord()" style="width: 100%; padding: 10px 14px; background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); color: #ffffff; border: none; border-radius: 10px; font-weight: 600; font-size: 0.88rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 12px rgba(22, 163, 74, 0.22);">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"/>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+        </svg>
+        Enviar Comunicado
+      </button>
+    </div>
+  </div>
+
+  <!-- 2. Demandas Coletivas em Destaque -->
+  <div style="border-top: 1px solid #f1f5f9; padding-top: 16px;">
+    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+      <div style="width: 28px; height: 28px; border-radius: 8px; background: #fef2f2; color: #dc2626; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+      </div>
+      <h3 style="margin: 0; font-size: 0.94rem; font-weight: 700; color: #0f172a;">Demandas Coletivas</h3>
+    </div>
+
+    <div id="lista-coletivas-destaque" style="display: flex; flex-direction: column; gap: 8px; font-size: 0.83rem; color: #64748b; background: #f8fafc; padding: 12px; border-radius: 10px; border: 1px dashed #cbd5e1;">
+      <span>Nenhuma demanda coletiva pendente no momento.</span>
+    </div>
+  </div>
+
+</div>
+
+
+    
+    </div>
+  </main>
+  <footer>Instituto Federal do Piauí — Central de Demandas da Coordenação</footer>
+</div>
+<!-- Modal Personalizado de Sucesso -->
+<div id="modal-sucesso" class="hidden" style="position: fixed; inset: 0; background: rgba(17, 24, 39, 0.65); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 9999;">
+  <div style="background: #ffffff; border-radius: 16px; padding: 2rem; max-width: 420px; width: 90%; text-align: center; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2); animation: fadeIn 0.25s ease;">
+    <div style="width: 64px; height: 64px; background: #dcfce7; color: #16a34a; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; margin: 0 auto 1rem auto;">
+      ✓
+    </div>
+    <h3 style="color: #111827; font-size: 1.25rem; margin-bottom: 0.4rem;">Solicitação Registrada!</h3>
+    <p style="color: #6b7280; font-size: 0.9rem; margin-bottom: 1.25rem;">Sua demanda foi enviada para a coordenação do IFPI e já está salva no sistema.</p>
+    
+    <div style="background: #f3f4f6; border: 1px dashed #9ca3af; border-radius: 10px; padding: 0.85rem; margin-bottom: 1.5rem;">
+      <span style="display: block; font-size: 0.72rem; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em;">Protocolo Gerado</span>
+      <strong id="modal-protocolo-texto" style="font-size: 1.2rem; color: #065f46; letter-spacing: 0.03em;">PROT-00000000-0000</strong>
+    </div>
+
+    <div style="display: flex; gap: 0.75rem;">
+      <button type="button" onclick="fecharModalSucesso(false)" style="flex: 1; padding: 0.7rem; border: 1px solid #d1d5db; background: #ffffff; color: #374151; border-radius: 8px; font-weight: 600; cursor: pointer;">Fechar</button>
+      <button type="button" onclick="fecharModalSucesso(true)" style="flex: 1.4; padding: 0.7rem; border: none; background: #15803d; color: #ffffff; border-radius: 8px; font-weight: 600; cursor: pointer;">Acompanhar Agora &gt;</button>
+    </div>
+  </div>
+</div>
+<!-- Notificação Flutuante Moderna (Toast) -->
+  <div id="toast-notificacao" style="position: fixed; top: 24px; right: 24px; z-index: 10000; display: none; align-items: center; gap: 12px; background: #ffffff; border-left: 5px solid #16a34a; color: #1e293b; padding: 1rem 1.35rem; border-radius: 10px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15); font-size: 0.92rem; font-weight: 500; max-width: 380px;">
+  <span id="toast-texto">Mensagem aqui</span>
+  <span id="toast-icone" style="font-size: 1.25rem;">✅</span>
+</div>
+
+
+<!-- Modal Moderno para Edição e Confirmação -->
+<div id="modal-acao" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 10001; align-items: center; justify-content: center; padding: 1rem;">
+  <div style="background: #ffffff; border-radius: 14px; padding: 1.5rem; width: 100%; max-width: 440px; box-shadow: 0 20px 40px rgba(0,0,0,0.2);">
+    <h3 id="modal-acao-titulo" style="margin: 0 0 0.5rem 0; font-size: 1.1rem; color: #0f172a;">Editar Solicitação</h3>
+    <p id="modal-acao-subtitulo" style="margin: 0 0 1rem 0; font-size: 0.88rem; color: #475569;">Altere a descrição abaixo:</p>
+    <textarea id="modal-acao-input" rows="4" style="width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.9rem; margin-bottom: 1.2rem; resize: vertical;"></textarea>
+    <div style="display: flex; justify-content: flex-end; gap: 0.6rem;">
+      <button type="button" onclick="fecharModalAcao()" style="background: #f1f5f9; color: #475569; border: none; padding: 0.55rem 1.1rem; border-radius: 8px; font-weight: 600; cursor: pointer;">Cancelar</button>
+      <button type="button" id="modal-acao-confirmar" style="background: #15803d; color: #ffffff; border: none; padding: 0.55rem 1.2rem; border-radius: 8px; font-weight: 600; cursor: pointer;">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de Seleção de Coordenadores -->
+<div id="modal-coordenadores" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 10002; align-items: center; justify-content: center; padding: 1rem;">
+  <div style="background: #ffffff; border-radius: 14px; padding: 1.5rem; width: 100%; max-width: 500px; max-height: 85vh; overflow-y: auto; box-shadow: 0 20px 40px rgba(0,0,0,0.2);">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+      <h3 style="margin: 0; font-size: 1.1rem; color: #0f172a;">👥 Escolha o Coordenador</h3>
+      <button type="button" onclick="fecharModalCoordenadores()" style="background: none; border: none; font-size: 1.2rem; cursor: pointer; color: #64748b;">✖</button>
+    </div>
+
+    <div id="lista-cards-coordenadores" style="display: flex; flex-direction: column; gap: 10px;"></div>
+  </div>
+</div>
+
+<!-- Modal de Perfil do Coordenador -->
+<div id="modal-perfil-coord" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 10003; align-items: center; justify-content: center; padding: 1rem;">
+  <div style="background: #ffffff; border-radius: 14px; padding: 1.5rem; width: 100%; max-width: 440px; box-shadow: 0 20px 40px rgba(0,0,0,0.2);">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+      <h3 style="margin: 0; font-size: 1.1rem; color: #0f172a;">👤 Perfil da Coordenação</h3>
+      <button type="button" onclick="fecharModalPerfilCoord()" style="background: none; border: none; font-size: 1.2rem; cursor: pointer; color: #64748b;">✖</button>
+    </div>
+
+    <form id="form-perfil-coord" onsubmit="salvarPerfilCoordenador(event)" style="display: flex; flex-direction: column; gap: 12px;">
+      <!-- Pré-visualização da Foto Redonda -->
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 4px;">
+        <img id="preview-foto-coord" src="" alt="Foto" style="width: 76px; height: 76px; border-radius: 50%; object-fit: cover; border: 3px solid #16a34a; display: none;">
+        <div id="preview-letra-coord" style="width: 76px; height: 76px; border-radius: 50%; background: #166534; color: #fff; font-weight: 700; font-size: 1.8rem; display: flex; align-items: center; justify-content: center;">C</div>
+        <label style="font-size: 0.82rem; color: #15803d; font-weight: 600; cursor: pointer; text-decoration: underline;">
+          📷 Escolher Foto de Perfil
+          <input type="file" id="input-foto-coord" name="foto_perfil" accept="image/*" style="display: none;" onchange="previewImagemCoord(event)">
+        </label>
+      </div>
+
+      <div>
+        <label style="display: block; font-size: 0.85rem; font-weight: 600; color: #334155; margin-bottom: 4px;">Nome Completo</label>
+        <input type="text" id="perfil-coord-nome" name="nome" required style="width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px;">
+      </div>
+
+      <div>
+        <label style="display: block; font-size: 0.85rem; font-weight: 600; color: #334155; margin-bottom: 4px;">Coordenação / Cargo</label>
+        <input type="text" id="perfil-coord-cargo" name="coordenacao" placeholder="Ex: Coordenação de Informática" style="width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px;">
+      </div>
+
+      <div>
+        <label style="display: block; font-size: 0.85rem; font-weight: 600; color: #334155; margin-bottom: 4px;">Curso que Coordena</label>
+        <input type="text" id="perfil-coord-curso" name="nome_curso" placeholder="Ex: Técnico em Informática" required style="width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px;">
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px;">
+        <button type="button" onclick="fecharModalPerfilCoord()" style="background: #f1f5f9; color: #475569; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 600; cursor: pointer;">Cancelar</button>
+        <button type="submit" style="background: #15803d; color: #ffffff; border: none; padding: 8px 18px; border-radius: 8px; font-weight: 600; cursor: pointer;">Salvar Perfil</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal de Comunicados da Coordenação (Visual Aprimorado) -->
+<div id="modal-avisos-topo" onclick="if(event.target === this) fecharModalAvisosTopo()" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(4px); z-index: 10004; align-items: center; justify-content: center; padding: 1rem;">
+  <div style="background: #ffffff; border-radius: 20px; width: 100%; max-width: 540px; max-height: 84vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25); border: 1px solid #e2e8f0;">
+    
+    <!-- Cabeçalho do Modal -->
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 18px 22px; background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%); border-bottom: 1px solid #e2e8f0;">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div style="width: 40px; height: 40px; border-radius: 12px; background: #dcfce7; color: #15803d; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+        </div>
+        <div>
+          <h3 id="titulo-modal-avisos" style="margin: 0; font-size: 1.08rem; font-weight: 700; color: #0f172a;">Comunicados da Coordenação</h3>
+          <span style="font-size: 0.78rem; color: #64748b;">Atualizações e avisos oficiais do seu curso</span>
+        </div>
+      </div>
+
+      <button type="button" onclick="fecharModalAvisosTopo()" title="Fechar" style="width: 32px; height: 32px; border-radius: 50%; background: #f1f5f9; border: none; font-size: 0.95rem; cursor: pointer; color: #475569; display: flex; align-items: center; justify-content: center;">✕</button>
+    </div>
+
+    <!-- Lista de Cartões -->
+    <div id="lista-avisos-aluno" style="padding: 18px 22px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; background: #f8fafc;">
+      <span style="color: #94a3b8; font-size: 0.9rem; text-align: center; padding: 20px 0;">Nenhum comunicado publicado no momento.</span>
+    </div>
+
+  </div>
+</div>
+
+  
+  <script>
+
+    let perfilUsuarioLogado = 'aluno'; // coloque logo no início do <script>
+    let idUsuarioLogado = null;
+
+    function mostrarToast(mensagem, tipo = 'sucesso') {
+      const toast = document.getElementById('toast-notificacao');
+      const icone = document.getElementById('toast-icone');
+      const texto = document.getElementById('toast-texto');
+
+      // Remove emojis duplicados do começo se já vierem no texto
+      const textoLimpo = mensagem.replace(/^[✅⚠️❌]\s*/, '');
+      texto.innerText = textoLimpo;
+
+      if (tipo === 'erro' || mensagem.includes('Erro') || mensagem.includes('⚠️')) {
+        toast.style.borderLeftColor = '#dc2626';
+        icone.innerText = '⚠️';
+      } else {
+        toast.style.borderLeftColor = '#16a34a';
+        icone.innerText = '✅';
+      }
+
+      toast.style.display = 'flex';
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        toast.style.display = 'none';
+      }, 3800);
+    }
+
+    // Faz qualquer alert() do sistema usar o Toast moderno automaticamente!
+    window.alert = function(msg) {
+      mostrarToast(msg);
+    };
+
+
+    const respostasPrioridade = { q1: 'Nao', q2: 'Nao', q3: 'Nao' };
+
+     async function fazerLogin(event) {
+      event.preventDefault();
+      const mat = document.getElementById('matricula').value.trim();
+      const sen = document.getElementById('senha').value.trim();
+      const errBox = document.getElementById('login-erro');
+
+      if (!mat || !sen) {
+        errBox.innerText = 'Preencha a matrícula e a senha para entrar!';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      try {
+        const resp = await fetch('/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ matricula: mat, senha: sen })
+        });
+        const dados = await resp.json();
+
+        if (!resp.ok) {
+          errBox.innerText = dados.erro || 'Matrícula ou senha incorretas!';
+          errBox.classList.remove('hidden');
+          return;
+        }
+        perfilUsuarioLogado = dados.tipo_usuario;
+        errBox.classList.add('hidden');
+        const header = document.getElementById('global-header');
+        if (header) header.classList.remove('hidden');
+        idUsuarioLogado = dados.id_usuario;
+        carregarMinhasSolicitacoes();
+
+
+        const btnAluno = document.getElementById('nav-aluno');
+        const btnCoord = document.getElementById('nav-coord');
+        const cardsInicio = document.querySelectorAll('#dashboard-page .action-card');
+        const tabNova = document.getElementById('tab-btn-nova');
+
+        ajustarHomePorPerfil(dados.tipo_usuario);
+      
+        if (typeof carregarAvisosAlunos === 'function') {
+          carregarAvisosAlunos();
+        }
+
+
+
+        if (dados.tipo_usuario === 'coordenador') {
+          if (btnCoord) btnCoord.style.display = 'inline-block';
+          if (btnAluno) btnAluno.style.display = 'none';
+          if (tabNova) tabNova.style.display = 'none';
+          if (cardsInicio.length >= 3) {
+            cardsInicio[0].style.display = 'none';
+            cardsInicio[1].style.display = 'block';
+            cardsInicio[2].style.display = 'block';
+          }
+          navegarPara('dashboard-page');
+        } else {
+          if (btnCoord) btnCoord.style.display = 'none';
+          if (btnAluno) btnAluno.style.display = 'inline-block';
+          if (tabNova) tabNova.style.display = 'inline-block';
+          if (cardsInicio.length >= 3) {
+            cardsInicio[0].style.display = 'block';
+            cardsInicio[1].style.display = 'block';
+            cardsInicio[2].style.display = 'none';
+          }
+          navegarPara('dashboard-page');
+        }
+      } catch (erro) {
+        console.error('Erro no login:', erro);
+        errBox.innerText = 'Falha: ' + erro.message;
+        errBox.classList.remove('hidden');
+      }
+    }
+
+    function fazerLogout() {
+      document.getElementById('global-header').classList.add('hidden');
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('login-page').classList.add('active');
+      document.getElementById('matricula').value = '';
+      document.getElementById('senha').value = '';
+
+      // Limpa os dados e telas abertas da conta anterior
+      idUsuarioLogado = null;
+      nomeUsuarioLogado = '';
+      const campoBusca = document.getElementById('input-protocolo-busca');
+      if (campoBusca) campoBusca.value = '';
+      const resProt = document.getElementById('resultado-protocolo');
+      if (resProt) {
+        resProt.classList.add('hidden');
+      
+      }
+      const chatDiv = document.getElementById('chat-messages');
+      if (chatDiv) chatDiv.innerHTML = '';
+      const listaMinhas = document.getElementById('lista-minhas-solicitacoes');
+      if (listaMinhas) listaMinhas.innerHTML = '';
+      if (typeof ajustarHomePorPerfil === 'function') ajustarHomePorPerfil('aluno');
+    }
+
+      const badgeAvisos = document.getElementById('badge-qtd-avisos');
+      if (badgeAvisos) badgeAvisos.style.display = 'none';
+
+    
+      function navegarPara(pageId, subAba) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+
+      document.getElementById('nav-home').classList.remove('active');
+      document.getElementById('nav-aluno').classList.remove('active');
+      document.getElementById('nav-coord').classList.remove('active');
+
+      if (pageId === 'dashboard-page') {
+        document.getElementById('nav-home').classList.add('active');
+      } else if (pageId === 'aluno-page') {
+        document.getElementById('nav-aluno').classList.add('active');
+        if (subAba && typeof mudarSubAba === 'function') {
+          mudarSubAba(subAba);
+        }
+      } else if (pageId === 'coordenacao-page') {
+        document.getElementById('nav-coord').classList.add('active');
+        carregarFilaCoordenacao();
+      }
+    }
+
+    
+
+      async function carregarFilaCoordenacao() {
+      try {
+      atualizarHeaderCoordenador();
+      const agora = new Date();
+      const dataFmt = agora.toLocaleDateString('pt-BR');
+      const horaFmt = agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+      const elDataAlerta = document.getElementById('data-hora-alerta');
+      if (elDataAlerta) elDataAlerta.innerText = `${dataFmt} - ${horaFmt}`;
+
+  
+      const urlLista = (typeof idUsuarioLogado !== 'undefined' && idUsuarioLogado)
+        ? `/listar-solicitacoes?id_coordenador=${idUsuarioLogado}`
+        : '/listar-solicitacoes';
+      const resp = await fetch(urlLista);
+      const lista = await resp.json();
+      if (!Array.isArray(lista)) {
+        console.error('Erro retornado pelo servidor:', lista);
+        return;
+      }
+
+        const tbody = document.getElementById('tbody-fila');
+        tbody.innerHTML = '';
+
+        // Contadores reais calculados direto do banco
+        let totalAbertas = 0;
+        let totalAlta = 0;
+        let totalMedia = 0;
+        let totalBaixa = 0;
+        let totalAndamento = 0;
+        let totalResolvidas = 0;
+
+        lista.forEach(item => {
+          // Soma nas estatísticas reais
+          if (item.nome_status === 'Resolvida' || item.nome_status === 'Encerrada') {
+            totalResolvidas++;
+          } else {
+            totalAbertas++;
+            if (item.nome_status === 'Em Análise') totalAndamento++;
+          }
+
+          if (item.prioridade === 'Alta') totalAlta++;
+          else if (item.prioridade === 'Média') totalMedia++;
+          else totalBaixa++;
+
+          // Monta a linha na tabela Fila Inteligente
+          const classePrio = item.prioridade === 'Alta' ? 'alta' : (item.prioridade === 'Média' ? 'media' : 'baixa');
+          const seloColetiva = item.coletiva ? `<br><span class="badge-coletiva">👥 Coletiva (${item.turma || 'Turma'})</span>` : '';
+          tbody.innerHTML += `
+            <tr data-prioridade="${item.prioridade}">
+              <td><strong>${item.protocolo}</strong></td>
+              <td><strong>${item.nome_usuario}</strong><br><small>${item.titulo}</small>${seloColetiva}</td>
+              <td>${item.nome_categoria}</td>
+              <td><span class="badge-prio ${classePrio}">• ${item.prioridade}</span></td>
+              <td><span class="badge-st recebido">${item.nome_status}</span></td>
+              <td>
+                <button class="btn-tb-abrir" onclick="abrirSolicitacaoPainel('${item.protocolo}')">Abrir</button>
+              </td>
+            </tr>`;
+        });
+
+
+
+        atualizarDemandasColetivas(lista);
+
+
+        // Atualiza os 6 quadrados de cima (KPIs) no Painel da Coordenação
+        const kpis = document.querySelectorAll('#coordenacao-page .kpi-val');
+        if (kpis.length >= 6) {
+          kpis[0].innerText = totalAbertas;
+          kpis[1].innerText = totalAlta;
+          kpis[2].innerText = totalMedia;
+          kpis[3].innerText = totalBaixa;
+          kpis[4].innerText = totalAndamento;
+          kpis[5].innerText = totalResolvidas;
+        }
+
+        // Atualiza também os 4 quadrados da Página Inicial (Dashboard)
+        const statsInicio = document.querySelectorAll('#dashboard-page .stat-item .number');
+        if (statsInicio.length >= 4) {
+          statsInicio[0].innerText = totalAbertas;
+          statsInicio[1].innerText = totalAlta;
+          statsInicio[2].innerText = totalAndamento;
+          statsInicio[3].innerText = totalResolvidas;
+        }
+
+        // Atualiza o texto do banner vermelho de alerta
+        const bannerTitulo = document.querySelector('#coordenacao-page .alert-content strong');
+        const bannerSub = document.querySelector('#coordenacao-page .alert-content p');
+        if (bannerTitulo) bannerTitulo.innerText = `Demandas registradas — ${totalAbertas} solicitações aguardando resposta`;
+        if (bannerSub) bannerSub.innerText = `${totalAlta} com alta prioridade · ${totalMedia} com média prioridade · ${totalBaixa} com baixa prioridade`;
+
+      } catch (erro) {
+        console.error('Erro ao carregar fila:', erro);
+      }
+    }
+
+
+    function abrirSolicitacaoPainel(protocolo) {
+      abrirAbaAluno('acompanhar');
+      document.getElementById('input-protocolo').value = protocolo;
+      buscarProtocolo();
+    }
+ 
+    
+
+    function abrirAbaAluno(tipo) {
+      navegarPara('aluno-page');
+      mudarSubAba(tipo);
+    }
+
+    function mudarSubAba(tipo) {
+      document.getElementById('tab-btn-nova').classList.remove('active');
+      document.getElementById('tab-btn-acompanhar').classList.remove('active');
+      document.getElementById('secao-nova').classList.remove('active');
+      document.getElementById('secao-acompanhar').classList.remove('active');
+
+      if (tipo === 'nova') {
+        document.getElementById('tab-btn-nova').classList.add('active');
+        document.getElementById('secao-nova').classList.add('active');
+      } else {
+        document.getElementById('tab-btn-acompanhar').classList.add('active');
+        document.getElementById('secao-acompanhar').classList.add('active');
+      }
+    }
+
+    function ativarChip(btn) {
+      btn.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('input-nome-categoria').value = btn.innerText.trim();
+    }
+
+
+    function mudarToggle(btn, valor) {
+      const group = btn.parentElement;
+      const qid = group.getAttribute('data-qid');
+      group.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      respostasPrioridade[qid] = valor;
+      calcularPrioridade();
+    }
+
+    function calcularPrioridade() {
+      const valores = Object.values(respostasPrioridade);
+      const totalSims = valores.filter(v => v === 'Sim').length;
+      const totalNao = valores.filter(v => v === 'Nao').length;
+      const labelEl = document.getElementById('label-prioridade');
+
+      if (totalSims >= 2) {
+        labelEl.innerText = 'Alta';
+        labelEl.style.color = '#ef4444';
+      } else if (totalSims === 1 && totalNao === 2) {
+        labelEl.innerText = 'Média';
+        labelEl.style.color = '#f59e0b';
+      } else {
+        labelEl.innerText = 'Baixa';
+        labelEl.style.color = '#10b981';
+      }
+    }
+
+        async function buscarProtocolo() {
+      const protocolo = document.getElementById('input-protocolo').value.trim();
+      const boxResultado = document.getElementById('resultado-protocolo');
+
+      if (!protocolo) {
+        alert('Por favor, digite o código do protocolo.');
+        return;
+      }
+
+      try {
+        const resposta = await fetch(`/buscar-protocolo?protocolo=${encodeURIComponent(protocolo)}`);
+        const dados = await resposta.json();
+
+        if (!resposta.ok) {
+          alert(dados.erro || 'Protocolo não encontrado.');
+          boxResultado.classList.add('hidden');
+          return;
+        }
+
+        document.getElementById('res-id-solicitacao').value = dados.id_solicitacao;
+        document.getElementById('res-protocolo').innerText = dados.protocolo;
+        document.getElementById('res-prioridade').innerText = dados.prioridade;
+        if (dados.coletiva) {
+          document.getElementById('res-prioridade').innerText += ' · 👥 Solicitação Coletiva da Turma';
+        }
+        document.getElementById('res-titulo').innerText = dados.titulo;
+        document.getElementById('res-descricao').innerText = dados.descricao;
+        const infoCurso = dados.turma ? `${dados.nome_curso} (${dados.turma})` : dados.nome_curso;
+        document.getElementById('res-usuario').innerText = `Solicitante: ${dados.nome_usuario} · Curso: ${infoCurso}`;
+
+        // Mostra Editar/Excluir só para Aluno; Alterar Status só para Coordenação
+        const boxAluno = document.getElementById('acoes-aluno');
+        const boxCoord = document.getElementById('acoes-coordenacao');
+        if (perfilUsuarioLogado === 'coordenador') {
+          if (boxAluno) boxAluno.style.display = 'none';
+          if (boxCoord) boxCoord.style.display = 'flex';
+        } else {
+          if (boxAluno) boxAluno.style.display = 'flex';
+          if (boxCoord) boxCoord.style.display = 'none';
+        }
+
+        // Atualiza a Linha do Tempo com status e data/hora reais
+        const containerTimeline = document.getElementById('timeline-etapas');
+        const datasMap = {};
+        (dados.historico || []).forEach(h => { datasMap[h.status_nome] = h.data_fmt; });
+
+        if (containerTimeline && containerTimeline.children.length >= 3) {
+          const etapa1 = containerTimeline.children.item(0);
+          const etapa2 = containerTimeline.children.item(1);
+          const etapa3 = containerTimeline.children.item(2);
+
+          // Etapa 1: Recebido (sempre marcada)
+          etapa1.classList.add('active', 'completed');
+          const textos1 = etapa1.querySelectorAll('span, small, p');
+          if (textos1.length > 0) textos1.item(textos1.length - 1).innerText = datasMap['Recebido'] || dados.data_criacao;
+
+          // Etapa 2: Em Análise (só marca se o status atual for "Em Análise" ou "Resolvida")
+          const textos2 = etapa2.querySelectorAll('span, small, p');
+          if (dados.nome_status === 'Em Análise' || dados.nome_status === 'Resolvida') {
+            etapa2.classList.add('active', 'completed');
+            if (textos2.length > 0) textos2.item(textos2.length - 1).innerText = datasMap['Em Análise'] || datasMap['Resolvida'] || 'Concluída';
+          } else {
+            etapa2.classList.remove('active', 'completed');
+            if (textos2.length > 0) textos2.item(textos2.length - 1).innerText = 'Aguardando';
+          }
+
+          // Etapa 3: Resolvida (só marca quando o status atual for "Resolvida")
+          const textos3 = etapa3.querySelectorAll('strong, span, small, p');
+          if (textos3.length >= 2) textos3.item(0).innerText = 'Resolvida';
+
+          if (dados.nome_status === 'Resolvida') {
+            etapa3.classList.add('active', 'completed');
+            if (textos3.length > 0) textos3.item(textos3.length - 1).innerText = datasMap['Resolvida'] || 'Concluída';
+          } else {
+            etapa3.classList.remove('active', 'completed');
+            if (textos3.length > 0) textos3.item(textos3.length - 1).innerText = 'Aguardando';
+          }
+        }
+
+        document.getElementById('res-status').innerText = dados.nome_status;
+        document.getElementById('res-data').innerText = dados.data_criacao;
+
+        // Carrega as mensagens do banco com Editar e Excluir apenas para o autor
+        const chatDiv = document.getElementById('chat-messages');
+        chatDiv.innerHTML = '';
+        (dados.mensagens || []).forEach(msg => {
+          const ehMinha = (typeof idUsuarioLogado !== 'undefined' && msg.id_usuario && String(msg.id_usuario) === String(idUsuarioLogado));
+          const classeBalao = ehMinha ? 'chat-bubble aluno' : 'chat-bubble coord';
+          const acoesHtml = ehMinha ? `
+            <div style="display: flex; gap: 8px;">
+              <a href="#" style="color: #fde047; text-decoration: none; font-weight: 600; font-size: 0.78rem;" onclick="event.preventDefault(); editarMensagem(${msg.id_mensagem}, '${(msg.conteudo || '').replace(/'/g, "\\'")}')">Editar</a>
+              <a href="#" style="color: #fca5a5; text-decoration: none; font-weight: 600; font-size: 0.78rem;" onclick="event.preventDefault(); excluirMensagem(${msg.id_mensagem})">Excluir</a>
+            </div>` : '';
+
+          chatDiv.innerHTML += `
+            <div class="${classeBalao}" style="border-radius: ${ehMinha ? '14px 14px 2px 14px' : '14px 14px 14px 2px'}; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);">
+              <strong style="display: block; margin-bottom: 3px; font-size: 0.8rem;">${msg.nome}</strong>
+              <p style="margin: 0; line-height: 1.4;">${msg.conteudo}</p>
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 6px; padding-top: 4px; font-size: 0.75rem;">
+                <span style="opacity: 0.85;">${msg.hora}</span>
+                ${acoesHtml}
+              </div>
+            </div>`;
+        });
+
+        const anexosDiv = document.getElementById('lista-anexos-protocolo');
+        if (anexosDiv) {
+          if (dados.anexos && dados.anexos.length > 0) {
+            anexosDiv.innerHTML = '';
+            dados.anexos.forEach(anx => {
+              anexosDiv.innerHTML += `
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.6rem; border: 1px solid #f3f4f6; border-radius: 8px; margin-bottom: 0.5rem; background: #f9fafb;">
+                  <span style="font-size: 0.85rem; color: #374151;">📎 ${anx.nome_arquivo}</span>
+                  <a href="/${anx.caminho_arquivo}" target="_blank" style="color: #2563eb; font-size: 0.82rem; font-weight: 600; text-decoration: none;">Abrir / Baixar</a>
+                </div>`;
+            });
+          } else {
+            anexosDiv.innerHTML = '<span style="font-size: 0.85rem; color: #6b7280;">Nenhum anexo enviado nesta solicitação.</span>';
+          }
+        }
+
+        boxResultado.classList.remove('hidden');
+      } catch (erro) {
+        console.error(erro);
+        alert('Erro ao conectar com o servidor.');
+      }
+    }
+
+        function fecharModalAcao() {
+      document.getElementById('modal-acao').style.display = 'none';
+    }
+
+      async function editarSolicitacao() {
+      const prot = (document.getElementById('res-protocolo')?.innerText || '').trim();
+      if (!prot) {
+        mostrarToast('Protocolo não encontrado na tela.', 'erro');
+        return;
+      }
+
+      try {
+        const resp = await fetch(`/buscar-protocolo?protocolo=${encodeURIComponent(prot)}`);
+        const dados = await resp.json();
+        if (!resp.ok) {
+          mostrarToast(dados.erro || 'Erro ao carregar dados para edição.', 'erro');
+          return;
+        }
+
+        // Muda para a aba do formulário completo
+        if (typeof mudarSubAba === 'function') {
+          mudarSubAba('nova');
+        }
+
+        // Ativa o modo de edição
+        const campoEdicao = document.getElementById('protocolo-edicao');
+        if (campoEdicao) campoEdicao.value = prot;
+
+        const tituloForm = document.getElementById('titulo-form-solicitacao');
+        if (tituloForm) tituloForm.innerText = `Editar Solicitação (${prot})`;
+
+        const btnSubmit = document.getElementById('btn-submit-solicitacao');
+        if (btnSubmit) btnSubmit.innerText = 'Salvar Alterações';
+
+        // Preenche todos os campos do formulário
+        const form = document.getElementById('form-nova-solicitacao');
+        if (form) {
+          if (form.nome) form.nome.value = dados.nome_usuario || '';
+          if (form.matricula) form.matricula.value = dados.matricula || '';
+          if (form.curso) form.curso.value = dados.nome_curso || '';
+          if (form.turma) form.turma.value = dados.turma || '';
+          if (form.titulo) form.titulo.value = dados.titulo || '';
+          if (form.descricao) form.descricao.value = dados.descricao || '';
+        }
+
+        // Seleciona a categoria visualmente
+        if (dados.nome_categoria && typeof selecionarCategoria === 'function') {
+          const btnCat = Array.from(document.querySelectorAll('.cat-btn')).find(b => b.innerText.trim() === dados.nome_categoria);
+          if (btnCat) selecionarCategoria(btnCat, dados.nome_categoria);
+        }
+
+        // Seleciona o coordenador destinatário
+        if (typeof selecionarCoordenador === 'function') {
+          if (dados.id_coordenador) {
+            selecionarCoordenador(dados.id_coordenador, dados.nome_coordenador || 'Coordenador Selecionado');
+          } else {
+            selecionarCoordenador('', 'Qualquer Coordenador (Geral)');
+          }
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (e) {
+        console.error('Erro ao abrir edição:', e);
+        mostrarToast('Erro ao carregar solicitação para edição.', 'erro');
+      }
+    }
+
+
+    async function salvarEdicaoCompleta(event) {
+      event.preventDefault();
+      const prot = (document.getElementById('res-protocolo')?.innerText || document.getElementById('input-protocolo-busca')?.value || '').trim();
+
+      const resp = await fetch('/editar-solicitacao', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          protocolo: prot,
+          titulo: document.getElementById('edit-sol-titulo').value.trim(),
+          categoria: document.getElementById('edit-sol-categoria').value,
+          prioridade: document.getElementById('edit-sol-prioridade').value,
+          coletiva: document.getElementById('edit-sol-coletiva').checked,
+          descricao: document.getElementById('edit-sol-descricao').value.trim()
+        })
+      });
+
+      const dados = await resp.json();
+      if (resp.ok) {
+        mostrarToast(dados.mensagem || 'Solicitação atualizada!');
+        fecharModalEditarSolicitacao();
+        buscarProtocolo();
+      } else {
+        mostrarToast(dados.erro || 'Erro ao salvar alterações.', 'erro');
+      }
+    }
+
+
+    function excluirSolicitacao() {
+      const protocolo = document.getElementById('res-protocolo').innerText.trim();
+      if (!protocolo) return;
+
+      const modal = document.getElementById('modal-acao');
+      const titulo = document.getElementById('modal-acao-titulo');
+      const subtitulo = document.getElementById('modal-acao-subtitulo');
+      const input = document.getElementById('modal-acao-input');
+      const btnConfirmar = document.getElementById('modal-acao-confirmar');
+
+      titulo.innerText = '🗑️ Excluir Solicitação';
+      subtitulo.innerText = `Tem certeza que deseja excluir permanentemente o protocolo ${protocolo}? Esta ação não pode ser desfeita.`;
+      input.style.display = 'none';
+      btnConfirmar.innerText = 'Sim, Excluir';
+      btnConfirmar.style.background = '#dc2626';
+
+      modal.style.display = 'flex';
+
+      btnConfirmar.onclick = async () => {
+        fecharModalAcao();
+        const resp = await fetch('/excluir-solicitacao', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ protocolo })
+        });
+        const dados = await resp.json();
+        if (resp.ok) {
+          mostrarToast(dados.mensagem || 'Solicitação excluída com sucesso!');
+          document.getElementById('resultado-protocolo').classList.add('hidden');
+          document.getElementById('input-protocolo').value = '';
+          carregarMinhasSolicitacoes();
+        } else {
+          mostrarToast(dados.erro || 'Erro ao excluir.', 'erro');
+        }
+      };
+    }
+
+    async function enviarMensagemChat() {
+      const id_solicitacao = document.getElementById('res-id-solicitacao').value;
+      const txtInput = document.getElementById('chat-txt');
+      const conteudo = txtInput.value.trim();
+      if (!conteudo) return;
+
+      const resp = await fetch('/mensagens', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id_solicitacao, conteudo, id_usuario: idUsuarioLogado })
+
+      });
+      if (resp.ok) {
+        txtInput.value = '';
+        buscarProtocolo();
+      }
+    }
+
+    function editarMensagem(id_mensagem, textoAtual) {
+      const modal = document.getElementById('modal-acao');
+      const titulo = document.getElementById('modal-acao-titulo');
+      const subtitulo = document.getElementById('modal-acao-subtitulo');
+      const input = document.getElementById('modal-acao-input');
+      const btnConfirmar = document.getElementById('modal-acao-confirmar');
+
+      titulo.innerText = '✏️ Editar Mensagem';
+      subtitulo.innerText = 'Altere o texto da sua mensagem abaixo:';
+      input.style.display = 'block';
+      input.value = textoAtual;
+      btnConfirmar.innerText = 'Salvar Mensagem';
+      btnConfirmar.style.background = '#15803d';
+
+      modal.style.display = 'flex';
+
+      btnConfirmar.onclick = async () => {
+        const novoTexto = input.value.trim();
+        if (!novoTexto) return;
+        fecharModalAcao();
+
+        const resp = await fetch('/mensagens/editar', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id_mensagem, conteudo: novoTexto })
+        });
+        if (resp.ok) {
+          mostrarToast('Mensagem atualizada!');
+          buscarProtocolo();
+        }
+      };
+    }
+
+    function excluirMensagem(id_mensagem) {
+      const modal = document.getElementById('modal-acao');
+      const titulo = document.getElementById('modal-acao-titulo');
+      const subtitulo = document.getElementById('modal-acao-subtitulo');
+      const input = document.getElementById('modal-acao-input');
+      const btnConfirmar = document.getElementById('modal-acao-confirmar');
+
+      titulo.innerText = '🗑️ Excluir Mensagem';
+      subtitulo.innerText = 'Tem certeza que deseja excluir esta mensagem?';
+      input.style.display = 'none';
+      btnConfirmar.innerText = 'Sim, Excluir';
+      btnConfirmar.style.background = '#dc2626';
+
+      modal.style.display = 'flex';
+
+      btnConfirmar.onclick = async () => {
+        fecharModalAcao();
+        const resp = await fetch('/mensagens/excluir', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id_mensagem })
+        });
+        if (resp.ok) {
+          mostrarToast('Mensagem excluída!');
+          buscarProtocolo();
+        }
+      };
+    }
+
+    
+
+    function responderResolucao(resp) {
+      const fb = document.getElementById('feedback-resolucao');
+      if (resp === 'sim') {
+        fb.innerHTML = '<span style="color: #10b981;">Ótimo! Obrigado pelo retorno.<br>Solicitação encerrada com sucesso.</span>';
+      } else {
+        fb.innerHTML = '<span style="color: #ef4444;">Entendemos. Vamos continuar trabalhando.<br>A coordenação foi notificada para reanálise.</span>';
+      }
+    }
+
+    function filtrarTabela(prio, btn) {
+      document.querySelectorAll('.pill-filter').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const trs = document.querySelectorAll('#tbody-fila tr');
+      trs.forEach(tr => {
+        if (prio === 'Todas' || tr.getAttribute('data-prioridade') === prio) {
+              tr.style.display = '';
+        } else {
+          tr.style.display = 'none';
+        }
+      });
+    }
+
+    function mudarGrafico(tipo) {
+      document.querySelectorAll('.chart-btn').forEach(b => b.classList.remove('active'));
+      if (tipo === 'barras') {
+        document.querySelectorAll('.chart-btn')[1].classList.add('active');
+        document.getElementById('chart-barras').classList.remove('hidden');
+        document.getElementById('chart-pizza').classList.add('hidden');
+      } else {
+        document.querySelectorAll('.chart-btn')[0].classList.add('active');
+        document.getElementById('chart-barras').classList.add('hidden');
+        document.getElementById('chart-pizza').classList.remove('hidden');
+      }
+    }
+
+    function toggleNotificacoes() {
+      document.getElementById('popover-notificacoes').classList.toggle('hidden');
+    }
+        // Carrega automaticamente as solicitações reais do MySQL assim que a página abre
+    window.addEventListener('DOMContentLoaded', () => {
+      carregarFilaCoordenacao();
+    });
+   
+          let ultimoProtocoloGerado = '';
+
+    async function enviarSolicitacaoBonita(event) {
+      event.preventDefault();
+      document.getElementById('input-prioridade').value = document.getElementById('label-prioridade').innerText;
+
+      const form = document.getElementById('form-nova-solicitacao');
+      const formData = new FormData(form);
+
+      try {
+        const protEdicao = document.getElementById('protocolo-edicao')?.value.trim();
+        const endpoint = protEdicao ? '/editar-solicitacao' : '/salvar-solicitacao';
+        const resp = await fetch(endpoint, { method: 'POST', body: formData });
+
+        
+        const texto = await resp.text();
+
+        if (!resp.ok) {
+          alert(texto);
+          return;
+        }
+        
+        const match = texto.match(/PROT-\d+-\d+/);
+        ultimoProtocoloGerado = protEdicao || (match ? match[0] : 'Atualizado');
+
+        if (protEdicao) {
+        let msgLimpa = `Solicitação ${protEdicao} atualizada com sucesso!`;
+        try {
+          const obj = JSON.parse(texto);
+          if (obj.mensagem) msgLimpa = obj.mensagem;
+        } catch (e) {}
+
+        mostrarToast(msgLimpa);
+        document.getElementById('protocolo-edicao').value = '';
+        const tituloForm = document.getElementById('titulo-form-solicitacao');
+        if (tituloForm) tituloForm.innerText = 'Nova Solicitação';
+        const btnSubmit = document.getElementById('btn-submit-solicitacao');
+        if (btnSubmit) btnSubmit.innerText = 'Enviar Solicitação';
+
+        // Volta para a aba Acompanhar e recarrega o protocolo atualizado
+        if (typeof mudarSubAba === 'function') {
+          mudarSubAba('acompanhar');
+          const campoBusca = document.getElementById('input-protocolo-busca');
+          if (campoBusca) campoBusca.value = protEdicao;
+          if (typeof buscarProtocolo === 'function') buscarProtocolo();
+        }
+            } else {
+        document.getElementById('modal-protocolo-texto').innerText = ultimoProtocoloGerado;
+        const modal = document.getElementById('modal-sucesso');
+        modal.classList.remove('hidden');
+        modal.style.display = 'flex';
+      }
+
+      form.reset();
+
+      } catch (erro) {
+        alert('Erro ao enviar solicitação.');
+      }
+    }
+
+    function fecharModalSucesso(irParaAcompanhar) {
+      const modal = document.getElementById('modal-sucesso');
+      modal.classList.add('hidden');
+      modal.style.display = 'none';
+
+      if (irParaAcompanhar && ultimoProtocoloGerado) {
+        abrirAbaAluno('acompanhar');
+        document.getElementById('input-protocolo').value = ultimoProtocoloGerado;
+        buscarProtocolo();
+      }
+    }
+    function alternarTelaAuth(modo) {
+      const formLogin = document.getElementById('form-login');
+      const formCad = document.getElementById('form-cadastro');
+      const titulo = document.getElementById('titulo-auth');
+      const sub = document.getElementById('subtitulo-auth');
+
+      if (modo === 'cadastro') {
+        formLogin.classList.add('hidden');
+        formCad.classList.remove('hidden');
+        titulo.innerText = 'Criar Conta';
+        sub.innerText = 'Cadastre sua matrícula e senha pessoal';
+      } else {
+        formCad.classList.add('hidden');
+        formLogin.classList.remove('hidden');
+        titulo.innerText = 'Central de Demandas';
+        sub.innerText = 'Entre com seus dados para continuar';
+      }
+    }
+  
+    async function fazerCadastroUsuario(event) {
+      event.preventDefault();
+      const nome = document.getElementById('cad-nome').value.trim();
+      const matricula = document.getElementById('cad-matricula').value.trim();
+      const senha = document.getElementById('cad-senha').value.trim();
+      const msgBox = document.getElementById('cadastro-msg');
+      const email = document.getElementById('cad-email').value.trim();
+
+
+      const resp = await fetch('/cadastrar-usuario', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nome, matricula, email, senha })
+      });
+      const dados = await resp.json();
+
+      msgBox.classList.remove('hidden');
+      if (!resp.ok) {
+        msgBox.style.background = '#fee2e2';
+        msgBox.style.color = '#b91c1c';
+        msgBox.innerText = dados.erro;
+        return;
+      }
+
+      msgBox.style.background = '#dcfce7';
+      msgBox.style.color = '#166534';
+      msgBox.innerText = dados.mensagem;
+      document.getElementById('form-cadastro').reset();
+
+      setTimeout(() => {
+        alternarTelaAuth('login');
+        document.getElementById('matricula').value = matricula;
+        msgBox.classList.add('hidden');
+      }, 1500);
+    }
+    function mostrarNomeAnexo(input) {
+      const texto = document.getElementById('texto-anexo-selecionado');
+      if (input.files && input.files.length > 0) {
+        texto.innerHTML = `📎 Arquivo selecionado: <strong style="color: #15803d;">${input.files[0].name}</strong>`;
+      } else {
+        texto.innerHTML = `Arraste arquivos ou <strong style="color: #15803d; text-decoration: underline;">clique para selecionar</strong>`;
+      }
+    }
+
+    async function salvarNovoStatus() {
+      const protocolo = document.getElementById('res-protocolo').innerText.trim();
+      const status = document.getElementById('select-novo-status').value;
+
+      try {
+        const resp = await fetch('/atualizar-status', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ protocolo, status })
+        });
+        const dados = await resp.json();
+
+        if (resp.ok) {
+          alert('✅ ' + dados.mensagem);
+          buscarProtocolo();
+        } else {
+          alert(dados.erro || 'Erro ao atualizar status.');
+        }
+      } catch (erro) {
+        alert('Erro de conexão ao atualizar status.');
+      }
+    }
+
+
+        async function carregarMinhasSolicitacoes() {
+      const listaDiv = document.getElementById('lista-meus-protocolos');
+      if (!listaDiv) return;
+
+      if (!idUsuarioLogado) {
+        listaDiv.innerHTML = '<span style="color: #dc2626; font-size: 0.9rem;">Sessão expirada. Faça login novamente.</span>';
+        return;
+      }
+
+      listaDiv.innerHTML = '<span style="color: #64748b; font-size: 0.9rem;">Buscando suas solicitações...</span>';
+
+      try {
+        const resp = await fetch(`/minhas-solicitacoes?id_usuario=${idUsuarioLogado}`);
+        const lista = await resp.json();
+
+        if (!resp.ok) {
+          listaDiv.innerHTML = `<span style="color: #dc2626; font-size: 0.9rem;">Erro: ${lista.erro || 'Falha ao buscar'}</span>`;
+          return;
+        }
+
+        if (!Array.isArray(lista) || lista.length === 0) {
+          listaDiv.innerHTML = '<span style="color: #64748b; font-size: 0.9rem;">Você ainda não possui solicitações registradas.</span>';
+          return;
+        }
+
+        listaDiv.innerHTML = lista.map(item => `
+          <div onclick="document.getElementById('input-protocolo').value='${item.protocolo}'; buscarProtocolo();"
+               style="background: #ffffff; border: 1px solid #e2e8f0; border-left: 4px solid #14532d; border-radius: 12px; padding: 12px 15px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);">
+            <div>
+              <div style="font-size: 0.78rem; font-weight: 700; color: #14532d;">${item.protocolo}</div>
+              <div style="font-size: 0.92rem; font-weight: 600; color: #0f172a; margin: 2px 0;">${item.titulo}</div>
+              <div style="font-size: 0.76rem; color: #64748b;">${item.data_criacao || ''}</div>
+            </div>
+            <span style="font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #f0fdf4; color: #14532d; border: 1px solid #bbf7d0; white-space: nowrap;">
+              ${item.nome_status || 'Aberta'}
+            </span>
+          </div>
+        `).join('');
+      } catch (erro) {
+        listaDiv.innerHTML = `<span style="color: #dc2626; font-size: 0.9rem;">Erro ao carregar: ${erro.message}</span>`;
+      }
+    }
+
+    function selecionarMeuProtocolo(protocolo) {
+      document.getElementById('input-protocolo').value = protocolo;
+      buscarProtocolo();
+    }
+
+ 
+        let listaCoordenadoresCache = [];
+
+    async function carregarCoordenadores() {
+      try {
+        const resp = await fetch('/listar-coordenadores');
+        listaCoordenadoresCache = await resp.json();
+      } catch (e) {
+        console.error('Erro ao carregar coordenadores:', e);
+      }
+    }
+
+    function abrirModalCoordenadores() {
+      const container = document.getElementById('lista-cards-coordenadores');
+      container.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; border: 1px solid #e2e8f0; border-radius: 10px; background: #f8fafc;">
+          <div>
+            <div style="font-weight: 700; color: #0f172a; font-size: 0.92rem;">Qualquer Coordenador </div>
+            <div style="font-size: 0.8rem; color: #64748b;">Encaminhamento padrão da coordenação</div>
+          </div>
+          <button type="button" onclick="selecionarCoordenador('', 'Qualquer Coordenador ')" style="background: #15803d; color: #fff; border: none; padding: 7px 14px; border-radius: 7px; font-weight: 600; font-size: 0.82rem; cursor: pointer;">Selecionar</button>
+        </div>
+      `;
+
+      listaCoordenadoresCache.forEach(c => {
+        const avatarHtml = c.foto_perfil
+          ? `<img src="${c.foto_perfil}" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid #16a34a; flex-shrink: 0;">`
+          : `<div style="width: 48px; height: 48px; border-radius: 50%; background: #166534; color: #fff; font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">${c.nome.charAt(0).toUpperCase()}</div>`;
+
+        container.innerHTML += `
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px; border: 1px solid #cbd5e1; border-radius: 10px; background: #ffffff;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              ${avatarHtml}
+              <div>
+                <div style="font-weight: 700; color: #0f172a; font-size: 0.95rem;">${c.nome}</div>
+                <div style="font-size: 0.82rem; color: #166534; font-weight: 600;">${c.coordenacao}</div>
+                <div style="font-size: 0.8rem; color: #475569;">Curso: ${c.nome_curso}</div>
+              </div>
+            </div>
+            <button type="button" onclick="selecionarCoordenador('${c.id_usuario}', '${c.nome} (${c.nome_curso})')" style="background: #15803d; color: #fff; border: none; padding: 7px 14px; border-radius: 7px; font-weight: 600; font-size: 0.82rem; cursor: pointer; flex-shrink: 0;">Selecionar</button>
+          </div>
+        `;
+      });
+
+      document.getElementById('modal-coordenadores').style.display = 'flex';
+    }
+
+    function fecharModalCoordenadores() {
+      document.getElementById('modal-coordenadores').style.display = 'none';
+    }
+
+    function selecionarCoordenador(id, textoExibicao) {
+      document.getElementById('input-id-coordenador').value = id;
+      document.getElementById('label-coord-escolhido').innerText = `✓ ${textoExibicao}`;
+      fecharModalCoordenadores();
+    }
+
+    carregarCoordenadores();
+
+    async function abrirModalPerfilCoord() {
+      await carregarCoordenadores();
+      const meuPerfil = listaCoordenadoresCache.find(c => String(c.id_usuario) === String(idUsuarioLogado));
+
+      document.getElementById('perfil-coord-nome').value = meuPerfil ? meuPerfil.nome : '';
+      document.getElementById('perfil-coord-cargo').value = meuPerfil ? meuPerfil.coordenacao : 'Coordenação de Curso';
+      document.getElementById('perfil-coord-curso').value = (meuPerfil && meuPerfil.nome_curso !== 'Geral / Campus') ? meuPerfil.nome_curso : '';
+
+      const img = document.getElementById('preview-foto-coord');
+      const letra = document.getElementById('preview-letra-coord');
+
+      if (meuPerfil && meuPerfil.foto_perfil) {
+        img.src = meuPerfil.foto_perfil;
+        img.style.display = 'block';
+        letra.style.display = 'none';
+      } else {
+        img.style.display = 'none';
+        letra.innerText = (meuPerfil ? meuPerfil.nome : 'C').charAt(0).toUpperCase();
+        letra.style.display = 'flex';
+      }
+
+      document.getElementById('modal-perfil-coord').style.display = 'flex';
+    }
+
+    function fecharModalPerfilCoord() {
+      document.getElementById('modal-perfil-coord').style.display = 'none';
+    }
+
+    function previewImagemCoord(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = document.getElementById('preview-foto-coord');
+        img.src = e.target.result;
+        img.style.display = 'block';
+        document.getElementById('preview-letra-coord').style.display = 'none';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function salvarPerfilCoordenador(event) {
+      event.preventDefault();
+      const form = document.getElementById('form-perfil-coord');
+      const formData = new FormData(form);
+      formData.append('id_usuario', idUsuarioLogado);
+
+      const resp = await fetch('/salvar-perfil-coordenador', {
+        method: 'POST',
+        body: formData
+      });
+      const dados = await resp.json();
+
+      if (resp.ok) {
+        mostrarToast(dados.mensagem || 'Perfil salvo com sucesso!');
+        fecharModalPerfilCoord();
+        carregarCoordenadores();
+        carregarFilaCoordenacao();
+        atualizarHeaderCoordenador();
+
+      } else {
+      }
+
+    }
+
+      carregarFilaCoordenacao();
+
+    async function atualizarHeaderCoordenador() {
+      if (typeof idUsuarioLogado === 'undefined' || !idUsuarioLogado) return;
+      await carregarCoordenadores();
+      const meuPerfil = listaCoordenadoresCache.find(c => String(c.id_usuario) === String(idUsuarioLogado));
+      if (!meuPerfil) return;
+
+      document.getElementById('header-coord-nome').innerText = meuPerfil.nome;
+      document.getElementById('header-coord-curso').innerText = `${meuPerfil.coordenacao} • ${meuPerfil.nome_curso}`;
+
+      const img = document.getElementById('header-coord-foto');
+      const letra = document.getElementById('header-coord-letra');
+      if (meuPerfil.foto_perfil) {
+        img.src = meuPerfil.foto_perfil;
+        img.style.display = 'block';
+        letra.style.display = 'none';
+      } else {
+        img.style.display = 'none';
+        letra.innerText = meuPerfil.nome.charAt(0).toUpperCase();
+        letra.style.display = 'flex';
+      }
+    }
+
+    async function publicarAvisoCoord() {
+      const titulo = document.getElementById('aviso-titulo').value.trim();
+      const mensagem = document.getElementById('aviso-mensagem').value.trim();
+
+      if (!titulo || !mensagem) {
+        mostrarToast('Preencha o título e a mensagem do aviso.', 'erro');
+        return;
+      }
+
+      const resp = await fetch('/publicar-aviso', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          titulo,
+          mensagem,
+          id_coordenador: typeof idUsuarioLogado !== 'undefined' ? idUsuarioLogado : null
+        })
+      });
+
+      const dados = await resp.json();
+      if (resp.ok) {
+        mostrarToast(dados.mensagem || 'Aviso publicado com sucesso!');
+        document.getElementById('aviso-titulo').value = '';
+        document.getElementById('aviso-mensagem').value = '';
+        carregarAvisosAlunos();
+      } else {
+        mostrarToast(dados.erro || 'Erro ao publicar aviso.', 'erro');
+      }
+    }
+
+       async function carregarAvisosAlunos() {
+      const listaEl = document.getElementById('lista-avisos-aluno');
+      const badge = document.getElementById('badge-qtd-avisos');
+      if (!listaEl) return;
+
+      try {
+        const urlAvisos = (typeof idUsuarioLogado !== 'undefined' && idUsuarioLogado)
+          ? `/listar-avisos?id_usuario=${idUsuarioLogado}`
+          : '/listar-avisos';
+
+        const resp = await fetch(urlAvisos);
+        const avisos = await resp.json();
+
+        if (!Array.isArray(avisos) || avisos.length === 0) {
+          listaEl.innerHTML = '<span style="color: #94a3b8; font-size: 0.9rem;">Nenhum comunicado publicado no momento.</span>';
+          if (badge) badge.style.display = 'none';
+          return;
+        }
+
+        if (badge) {
+          badge.innerText = avisos.length;
+          badge.style.display = 'flex';
+        }
+
+               const tituloModal = document.getElementById('titulo-modal-avisos');
+        if (tituloModal) {
+          tituloModal.innerText = (typeof perfilUsuarioLogado !== 'undefined' && perfilUsuarioLogado === 'coordenador')
+            ? 'Notificações e Retornos dos Alunos'
+            : 'Comunicados da Coordenação';
+        }
+
+        listaEl.innerHTML = avisos.map(a => {
+          const ehAlertaNegativo = (a.titulo || '').includes('NÃO resolvida');
+          const corDestaque = ehAlertaNegativo ? '#dc2626' : '#16a34a';
+          const bgBadge = ehAlertaNegativo ? '#fef2f2' : '#dcfce7';
+          const corBadge = ehAlertaNegativo ? '#991b1b' : '#166534';
+
+          return `
+            <div style="background: #ffffff; border: 1px solid #e2e8f0; border-left: 4px solid ${corDestaque}; border-radius: 12px; padding: 14px 16px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px;">
+                <span style="font-size: 0.72rem; color: ${corBadge}; background: ${bgBadge}; padding: 3px 10px; border-radius: 999px; font-weight: 700; letter-spacing: 0.02em;">
+                  ${a.curso}
+                </span>
+                <span style="font-size: 0.75rem; color: #94a3b8; font-weight: 500;">
+                  🕒 ${a.data_pub}
+                </span>
+              </div>
+
+              <h4 style="margin: 0 0 5px 0; color: #0f172a; font-size: 0.96rem; font-weight: 700;">
+                ${a.titulo}
+              </h4>
+
+              <p style="margin: 0 0 10px 0; font-size: 0.87rem; color: #475569; line-height: 1.5;">
+                ${a.mensagem}
+              </p>
+
+              <div style="border-top: 1px solid #f1f5f9; padding-top: 8px; display: flex; align-items: center; gap: 6px; font-size: 0.76rem; color: #64748b;">
+                <span style="width: 6px; height: 6px; border-radius: 50%; background: ${corDestaque}; display: inline-block;"></span>
+                <span>Enviado por <strong style="color: #334155;">${a.autor}</strong></span>
+              </div>
+            </div>
+          `;
+        }).join('');
+            } catch (e) {
+        console.error('Erro ao carregar avisos:', e);
+      }
+    }
+
+      
+
+    function abrirModalAvisosTopo() {
+      carregarAvisosAlunos();
+    
+      document.getElementById('modal-avisos-topo').style.display = 'flex';
+    }
+
+    function fecharModalAvisosTopo() {
+      document.getElementById('modal-avisos-topo').style.display = 'none';
+    }
+
+
+    function atualizarDemandasColetivas(lista) {
+      const box = document.getElementById('lista-coletivas-destaque');
+      if (!box) return;
+
+      const coletivas = (lista || []).filter(item => Number(item.coletiva) === 1 && item.nome_status !== 'Resolvida');
+      if (coletivas.length === 0) {
+        box.innerHTML = '<span>Nenhuma demanda coletiva pendente.</span>';
+        return;
+      }
+
+      box.innerHTML = coletivas.map(c => `
+        <div style="padding: 8px 10px; background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+          <div>
+            <div style="font-weight: 700; color: #991b1b; font-size: 0.82rem;">${c.titulo}</div>
+            <div style="font-size: 0.76rem; color: #7f1d1d;">${c.nome_usuario} ${c.turma ? '• ' + c.turma : ''}</div>
+          </div>
+          <button type="button" onclick="abrirSolicitacaoPainel('${c.protocolo}')" style="background: #dc2626; color: #fff; border: none; padding: 4px 10px; border-radius: 6px; font-size: 0.76rem; font-weight: 600; cursor: pointer;">Ver</button>
+        </div>
+      `).join('');
+    }
+
+    carregarAvisosAlunos();
+
+        function ajustarHomePorPerfil(tipo) {
+      const isCoord = (tipo === 'coordenador');
+      const cardsAluno = document.getElementById('cards-aluno-home');
+      const guiaAluno = document.getElementById('guia-aluno-home');
+      const atalhosCoord = document.getElementById('atalhos-coord-home');
+
+      if (cardsAluno) cardsAluno.style.display = isCoord ? 'none' : 'grid';
+      if (guiaAluno) guiaAluno.style.display = isCoord ? 'none' : 'block';
+      if (atalhosCoord) atalhosCoord.style.display = isCoord ? 'block' : 'none';
+    }
+
+    async function confirmarResolucaoAluno(resolvido) {
+      const prot = (document.getElementById('res-protocolo')?.innerText || '').trim();
+      if (!prot) return;
+
+      const resp = await fetch('/confirmar-resolucao', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ protocolo: prot, resolvido })
+      });
+
+      const dados = await resp.json();
+      if (resp.ok) {
+        mostrarToast(dados.mensagem);
+        const fb = document.getElementById('feedback-resolucao');
+        if (fb) {
+          fb.style.color = resolvido ? '#166534' : '#b45309';
+          fb.innerText = dados.mensagem;
+        }
+        if (typeof buscarProtocolo === 'function') buscarProtocolo();
+      } else {
+        mostrarToast(dados.erro || 'Erro ao registrar confirmação.', 'erro');
+      }
+    }
+
+      async function abrirModalMinhasSolicitacoes() {
+      document.getElementById('modal-minhas-solicitacoes').style.display = 'flex';
+      if (typeof carregarMinhasSolicitacoes === 'function') {
+        await carregarMinhasSolicitacoes();
+      }
+    }
+
+       async function carregarEAbrirModalSolicitacoes() {
+      let modal = document.getElementById('modal-minhas-solicitacoes');
+
+      // Se o modal ainda não existir no HTML, cria ele automaticamente agora
+      if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'modal-minhas-solicitacoes';
+        modal.onclick = function(e) { if (e.target === modal) modal.style.display = 'none'; };
+        modal.style.cssText = 'display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(4px); z-index: 10006; align-items: center; justify-content: center; padding: 1rem;';
+        modal.innerHTML = `
+          <div style="background: #ffffff; border-radius: 20px; width: 100%; max-width: 560px; max-height: 82vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25); border: 1px solid #e2e8f0;">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 18px 22px; background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%); border-bottom: 1px solid #e2e8f0;">
+              <div>
+                <h3 style="margin: 0; font-size: 1.06rem; font-weight: 700; color: #0f172a;">Minhas Solicitações Registradas</h3>
+                <span style="font-size: 0.78rem; color: #64748b;">Clique em uma solicitação para abrir os detalhes</span>
+              </div>
+              <button type="button" onclick="document.getElementById('modal-minhas-solicitacoes').style.display='none'" style="width: 32px; height: 32px; border-radius: 50%; background: #f1f5f9; border: none; font-size: 0.95rem; cursor: pointer; color: #475569; display: flex; align-items: center; justify-content: center;">✕</button>
+            </div>
+            <div id="lista-meus-protocolos" style="padding: 18px 22px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; background: #f8fafc;"></div>
+          </div>
+        `;
+        document.body.appendChild(modal);
+      }
+
+      modal.style.display = 'flex';
+      const listaDiv = document.getElementById('lista-meus-protocolos');
+
+      if (typeof idUsuarioLogado === 'undefined' || !idUsuarioLogado) {
+        listaDiv.innerHTML = '<span style="color: #dc2626; font-size: 0.9rem;">Sessão não identificada. Saia e entre novamente na conta.</span>';
+        return;
+      }
+
+      listaDiv.innerHTML = '<span style="color: #64748b; font-size: 0.9rem;">Carregando suas solicitações...</span>';
+
+      try {
+        const resp = await fetch(`/minhas-solicitacoes?id_usuario=${encodeURIComponent(idUsuarioLogado)}`);
+        const lista = await resp.json();
+
+        if (!resp.ok) {
+          listaDiv.innerHTML = `<span style="color: #dc2626; font-size: 0.9rem;">Erro: ${lista.erro || 'Falha ao buscar solicitações.'}</span>`;
+          return;
+        }
+
+        if (!Array.isArray(lista) || lista.length === 0) {
+          listaDiv.innerHTML = '<span style="color: #64748b; font-size: 0.9rem;">Nenhuma solicitação encontrada para sua matrícula.</span>';
+          return;
+        }
+
+        listaDiv.innerHTML = lista.map(item => `
+          <div onclick="document.getElementById('input-protocolo').value='${item.protocolo}'; buscarProtocolo(); document.getElementById('modal-minhas-solicitacoes').style.display='none';"
+               style="background: #ffffff; border: 1px solid #e2e8f0; border-left: 4px solid #14532d; border-radius: 12px; padding: 12px 15px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);">
+            <div>
+              <div style="font-size: 0.78rem; font-weight: 700; color: #14532d;">${item.protocolo}</div>
+              <div style="font-size: 0.92rem; font-weight: 600; color: #0f172a; margin: 2px 0;">${item.titulo}</div>
+              <div style="font-size: 0.76rem; color: #64748b;">${item.data_criacao || ''}</div>
+            </div>
+            <span style="font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #f0fdf4; color: #14532d; border: 1px solid #bbf7d0; white-space: nowrap;">
+              ${item.nome_status || 'Aberta'}
+            </span>
+          </div>
+        `).join('');
+      } catch (erro) {
+        listaDiv.innerHTML = `<span style="color: #dc2626; font-size: 0.9rem;">Erro de conexão: ${erro.message}</span>`;
+      }
+    }
+
+         function abrirModalRedefinirSenha() {
+      let modal = document.getElementById('modal-redefinir-senha');
+      if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'modal-redefinir-senha';
+        modal.onclick = function(e) { if (e.target === modal) modal.style.display = 'none'; };
+        modal.style.cssText = 'display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(4px); z-index: 10008; align-items: center; justify-content: center; padding: 1rem;';
+        modal.innerHTML = `
+          <div style="background: #ffffff; border-radius: 20px; width: 100%; max-width: 420px; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25); border: 1px solid #e2e8f0;">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 18px 22px; background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%); border-bottom: 1px solid #e2e8f0;">
+              <div>
+                <h3 style="margin: 0; font-size: 1.05rem; font-weight: 700; color: #0f172a;">Recuperar Senha por E-mail</h3>
+                <span style="font-size: 0.78rem; color: #64748b;">Enviaremos um link seguro para você criar uma nova senha</span>
+              </div>
+              <button type="button" onclick="document.getElementById('modal-redefinir-senha').style.display='none'" style="width: 32px; height: 32px; border-radius: 50%; background: #f1f5f9; border: none; font-size: 0.95rem; cursor: pointer; color: #475569; display: flex; align-items: center; justify-content: center;">✕</button>
+            </div>
+
+            <form onsubmit="enviarRedefinicaoSenha(event)" style="padding: 20px 22px; display: flex; flex-direction: column; gap: 12px;">
+              <div>
+                <label style="display: block; font-size: 0.82rem; font-weight: 600; color: #334155; margin-bottom: 4px;">Matrícula ou SIAPE</label>
+                <input type="text" id="reset-matricula" required placeholder="Digite sua matrícula" style="width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.88rem; box-sizing: border-box;">
+              </div>
+
+              <div>
+                <label style="display: block; font-size: 0.82rem; font-weight: 600; color: #334155; margin-bottom: 4px;">E-mail Cadastrado</label>
+                <input type="email" id="reset-email" required placeholder="seu.email@aluno.ifpi.edu.br" style="width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.88rem; box-sizing: border-box;">
+              </div>
+
+              <button type="submit" id="btn-enviar-link-reset" style="margin-top: 6px; width: 100%; padding: 11px; background: #14532d; color: #ffffff; border: none; border-radius: 10px; font-weight: 600; font-size: 0.9rem; cursor: pointer;">
+                Enviar Link de Redefinição
+              </button>
+            </form>
+          </div>
+        `;
+        document.body.appendChild(modal);
+      }
+
+      const matLogin = document.getElementById('matricula')?.value.trim();
+      if (matLogin) document.getElementById('reset-matricula').value = matLogin;
+      modal.style.display = 'flex';
+    }
+
+          async function enviarRedefinicaoSenha(event) {
+      event.preventDefault();
+      const matricula = document.getElementById('reset-matricula').value.trim();
+      const email = document.getElementById('reset-email').value.trim();
+      const btn = document.getElementById('btn-enviar-link-reset');
+
+      if (btn) { btn.disabled = true; btn.innerText = 'Enviando e-mail...'; }
+
+      try {
+        const resp = await fetch('/solicitar-reset-senha', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ matricula, email })
+        });
+        const dados = await resp.json();
+
+        if (!resp.ok) {
+          mostrarToast(dados.erro || 'Matrícula ou e-mail não encontrados.', 'erro');
+          return;
+        }
+
+        const urlEmailJS = 'https://' + 'api.' + 'emailjs' + '.com/api/v1.0/email/send';
+        const respEmail = await fetch(urlEmailJS, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            service_id: 'service_u5souuo',
+            template_id: 'template_a5hvuzw',
+            user_id: 'AWDhqa12hUO1WVYq-',
+            template_params: {
+              to_email: dados.email,
+              link: dados.link_reset
+            }
+          })
+        });
+
+        if (!respEmail.ok) {
+          const erroTexto = await respEmail.text();
+          mostrarToast('Erro EmailJS: ' + erroTexto, 'erro');
+          return;
+        }
+
+        mostrarToast('Link enviado! Verifique a caixa de entrada do seu e-mail.');
+        document.getElementById('modal-redefinir-senha').style.display = 'none';
+      } catch (e) {
+        console.error('Erro EmailJS:', e);
+        mostrarToast('Erro ao enviar o e-mail.', 'erro');
+      } finally {
+        if (btn) { btn.disabled = false; btn.innerText = 'Enviar Link de Redefinição'; }
+      }
+    }
+  </script>
+</body>
+</html>
