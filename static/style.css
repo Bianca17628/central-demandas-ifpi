@@ -1084,21 +1084,23 @@ footer,
     justify-content: center !important;
   }
 
-  /* Barra vermelha de alerta organizada em coluna */
-  div[style*="c62828"],
-  div[style*="d32f2f"],
-  div[style*="b71c1c"],
-  div[style*="dc2626"],
-  div[style*="b91c1c"],
-  div[style*="991b1b"],
-  div[style*="ef4444"] {
+    /* Mantém caixas de erro ocultas quando estiverem com display: none ou .hidden */
+  div[style*="display: none"],
+  div[style*="display:none"],
+  .hidden {
+    display: none !important;
+  }
+
+  /* Mantém o formulário de login em coluna única ocupando a largura toda */
+  .login-form-wrapper,
+  .login-form-wrapper > div,
+  .login-form-wrapper form {
     display: flex !important;
     flex-direction: column !important;
-    align-items: flex-start !important;
-    gap: 6px !important;
-    padding: 14px 16px !important;
-    text-align: left !important;
+    width: 100% !important;
+    max-width: 100% !important;
   }
+
 
   /* Cartões da Fila Inteligente mais compactos e organizados em grade */
   table tbody tr {
