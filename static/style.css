@@ -1542,4 +1542,34 @@ header.topbar button:not(:has(#badge-qtd-avisos)):last-of-type svg {
   border-radius: 999px !important;
   line-height: 1.25 !important;
 }
+/* Container dos 4 botões de filtro da Fila Inteligente */
+div:has(> button[onclick*="filtrarFilaPorPrioridade"]) {
+  display: inline-flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+/* Estilo limpo em pílula para Todas, Alta, Média e Baixa */
+button[onclick*="filtrarFilaPorPrioridade"] {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  background: #f1f5f9 !important;
+  color: #334155 !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 999px !important;
+  padding: 6px 12px !important;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  cursor: pointer !important;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease !important;
+}
+
+/* Destaque verde institucional no filtro selecionado */
+button[onclick*="filtrarFilaPorPrioridade"].active {
+  background: #14532d !important;
+  color: #ffffff !important;
+  border-color: #14532d !important;
+}
   
