@@ -107,7 +107,7 @@
           </form>
 
           <!-- Formulário de Cadastro de Novo Usuário -->
-          <form id="form-cadastro" class="hidden" onsubmit="fazerCadastroUsuario(event)">
+          <form id="form-cadastro" autocomplete="off" class="hidden" onsubmit="fazerCadastroUsuario(event)">
             <div id="cadastro-msg" class="hidden" style="padding: 0.6rem; border-radius: 6px; font-size: 0.8rem; margin-bottom: 1rem; text-align: center; font-weight: 500;"></div>
 
             <div class="form-group">
@@ -130,7 +130,7 @@
             <label for="cad-email">E-mail Institucional</label>
             <div class="input-icon-wrapper">
               <span class="icon">✉️</span>
-              <input type="email" id="cad-email" placeholder="seu.email@aluno.ifpi.edu.br" required>
+              <input type="email" id="cad-email" name="cad_email_novo" autocomplete="off" placeholder="seu.email@aluno.ifpi.edu.br" required>
             </div>
           </div>
 
@@ -139,7 +139,7 @@
               <label for="cad-senha">Crie sua Senha</label>
               <div class="input-icon-wrapper">
                 <span class="icon">🔒</span>
-                <input type="password" id="cad-senha" placeholder="Escolha uma senha pessoal">
+                <input type="password" id="cad-senha" name="cad_senha_nova" autocomplete="new-password" placeholder="Escolha uma senha pessoal">
               </div>
             </div>
             <p style="color: #6b7280; font-size: 0.78rem; margin-bottom: 1rem;">ℹ️ O perfil (Estudante ou Coordenação) é identificado automaticamente pelo padrão da sua matrícula SUAP.</p>
@@ -1734,6 +1734,15 @@
       }
     }
     function alternarTelaAuth(modo) {
+        const idsCad = ['cad-nome', 'cad-matricula', 'cad-email', 'cad-senha'];
+        const zerarCad = () => idsCad.forEach((id) => {
+          const el = document.getElementById(id);
+            if (el) el.value = '';
+        });
+        zerarCad();
+        setTimeout(zerarCad, 80);
+        setTimeout(zerarCad, 250);
+
       const formLogin = document.getElementById('form-login');
       const formCad = document.getElementById('form-cadastro');
       const titulo = document.getElementById('titulo-auth');
