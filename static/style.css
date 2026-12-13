@@ -1091,15 +1091,23 @@ footer,
     display: none !important;
   }
 
-  /* Mantém o formulário de login em coluna única ocupando a largura toda */
+    /* Mantém o formulário ativo em coluna única sem exibir o formulário escondido */
   .login-form-wrapper,
   .login-form-wrapper > div,
-  .login-form-wrapper form {
+  .login-form-wrapper form:not(.hidden) {
     display: flex !important;
     flex-direction: column !important;
     width: 100% !important;
     max-width: 100% !important;
   }
+
+  .login-form-wrapper form.hidden,
+  #form-login.hidden,
+  #form-cadastro.hidden,
+  .hidden {
+    display: none !important;
+  }
+
 
 
   /* Cartões da Fila Inteligente mais compactos e organizados em grade */
