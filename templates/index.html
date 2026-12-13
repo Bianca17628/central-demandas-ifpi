@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Central de Demandas — IFPI Campus Paulistana</title>
-  <link rel="stylesheet" href="/static/style.css?v=17">
+  <link rel="stylesheet" href="/static/style.css?v=18">
 
   
 
@@ -1305,20 +1305,40 @@
         const infoCurso = dados.turma ? `${dados.nome_curso} (${dados.turma})` : dados.nome_curso;
         document.getElementById('res-usuario').innerText = `Solicitante: ${dados.nome_usuario} · Curso: ${infoCurso}`;
 
+        
         const acoesAluno = document.getElementById('acoes-aluno');
-        if (acoesAluno) {
-               const usuarioAtual = JSON.parse(localStorage.getItem('usuario') || sessionStorage.getItem('usuario') || '{}');
-               const ehCoordenacao = String(usuarioAtual.tipo || usuarioAtual.perfil || usuarioAtual.role || '')
-                 .toLowerCase()
-                 .includes('coord');
-               const idAutor = dados.id_usuario ?? dados.usuario_id ?? dados.id_solicitante;
-               const idLogado = usuarioAtual.id_usuario ?? usuarioAtual.id;
-               const ehAutor = idAutor != null && idLogado != null ? String(idAutor) === String(idLogado) : !ehCoordenacao;
+       const acoesCoord = document.getElementById('acoes-coordenacao');
 
-               const podeEditar = !ehCoordenacao && ehAutor;
-               acoesAluno.classList.toggle('hidden', !podeEditar);
-               acoesAluno.style.display = podeEditar ? 'flex' : 'none';
-              }
+       let usuarioAtual = {};
+     for (const store of [localStorage, sessionStorage]) {
+      for (let i = 0; i < store.length; i++) {
+        try {
+          const val = JSON.parse(store.getItem(store.key(i)) || '');
+            if (val && typeof val === 'object' && (val.matricula || val.perfil || val.tipo || val.id_usuario || val.role)) {
+             usuarioAtual = val;
+             break;
+            }
+          } catch (_) {}
+        }
+    if (Object.keys(usuarioAtual).length) break;
+   }
+
+      const ehCoordenacao = JSON.stringify(usuarioAtual).toLowerCase().includes('coord');
+      const idAutor = dados.id_usuario ?? dados.usuario_id ?? dados.id_solicitante;
+      const idLogado = usuarioAtual.id_usuario ?? usuarioAtual.id;
+      const ehAutor = idAutor != null && idLogado != null ? String(idAutor) === String(idLogado) : !ehCoordenacao;
+
+    if (acoesAluno) {
+       const mostrarAluno = !ehCoordenacao && ehAutor;
+       acoesAluno.classList.toggle('hidden', !mostrarAluno);
+       acoesAluno.style.setProperty('display', mostrarAluno ? 'flex' : 'none', 'important');
+     }
+
+   if (acoesCoord) {
+     acoesCoord.classList.toggle('hidden', !ehCoordenacao);
+     acoesCoord.style.setProperty('display', ehCoordenacao ? 'flex' : 'none', 'important');
+    }
+
 
 
         // Atualiza a Linha do Tempo com status e data/hora reais

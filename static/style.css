@@ -1055,7 +1055,7 @@ footer,
     box-sizing: border-box !important;
   }
   /* Empilha "Status do Atendimento:", select e botão "Atualizar Status" */
-  #acoes-coordenacao,
+  #acoes-coordenacao:not(.hidden):not([style*="display: none"]):not([style*="display:none"]),
   #acoes-coordenacao > div,
   div:has(> select):has(> button) {
     display: flex !important;
