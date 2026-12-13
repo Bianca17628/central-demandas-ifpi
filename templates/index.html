@@ -2458,13 +2458,28 @@ window.addEventListener('DOMContentLoaded', sincronizarCardComunicadoMobile);
 window.addEventListener('resize', sincronizarCardComunicadoMobile);
 
 document.addEventListener('click', (event) => {
-  const botao = event.target.closest('button, a');
-  if (!botao) return;
-  if (!/criar aviso/i.test(botao.textContent || '')) return;
+  const alvo = event.target.closest('button, a, [onclick]');
+  if (!alvo) return;
+  const texto = (alvo.innerText || alvo.textContent || '').replace(/\s+/g, ' ').trim();
+  if (!/criar aviso/i.test(texto)) return;
+
   if (window.innerWidth <= 768) {
-    setTimeout(abrirModalComunicadoMobile, 150);
+    let tentativas = 0;
+    const tentarAbrir = () => {
+      tentativas += 1;
+      cardComunicadoOriginal = null;
+      sincronizarCardComunicadoMobile();
+      const corpo = document.getElementById('modal-comunicado-corpo');
+      if ((corpo && corpo.children.length > 0) || tentativas >= 12) {
+        abrirModalComunicadoMobile();
+      } else {
+        setTimeout(tentarAbrir, 100);
+      }
+    };
+    setTimeout(tentarAbrir, 120);
   }
-});
+}, true);
+
 
   </script>
     <div id="modal-comunicado-mobile" class="modal-comunicado-mobile" onclick="if (event.target === this) fecharModalComunicadoMobile()">
