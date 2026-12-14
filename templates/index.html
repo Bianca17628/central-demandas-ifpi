@@ -814,7 +814,9 @@
 
     <div style="display: flex; flex-direction: column; gap: 9px;">
       <input type="text" id="aviso-titulo" placeholder="Título (ex: Ajuste de Matrícula)" style="width: 100%; padding: 10px 12px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.86rem; color: #0f172a; outline: none; box-sizing: border-box;">
-      
+   
+      <input type="text"id="aviso-turma"placeholder="Turma específica (ex: 2025.1) — opcional"style="width: 100%; margin-bottom: 10px;">
+
       <textarea id="aviso-mensagem" rows="3" placeholder="Escreva os detalhes do comunicado para as turmas..." style="width: 100%; padding: 10px 12px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.86rem; color: #0f172a; outline: none; resize: vertical; font-family: inherit; box-sizing: border-box;"></textarea>
       
       <button type="button" onclick="publicarAvisoCoord()" style="width: 100%; padding: 10px 14px; background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); color: #ffffff; border: none; border-radius: 10px; font-weight: 600; font-size: 0.88rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 12px rgba(22, 163, 74, 0.22);">
@@ -2075,7 +2077,9 @@
         body: JSON.stringify({
           titulo,
           mensagem,
-          id_coordenador: typeof idUsuarioLogado !== 'undefined' ? idUsuarioLogado : null
+          id_coordenador: typeof idUsuarioLogado !== 'undefined' ? idUsuarioLogado : null,
+          turma_destino: document.getElementById('aviso-turma')?.value || '',
+
         })
       });
 
@@ -2084,6 +2088,8 @@
         mostrarToast(dados.mensagem || 'Aviso publicado com sucesso!');
         document.getElementById('aviso-titulo').value = '';
         document.getElementById('aviso-mensagem').value = '';
+        if (document.getElementById('aviso-turma')) document.getElementById('aviso-turma').value = '';
+
         carregarAvisosAlunos();
       } else {
         mostrarToast(dados.erro || 'Erro ao publicar aviso.', 'erro');
@@ -2126,6 +2132,11 @@
           const corDestaque = ehAlertaNegativo ? '#dc2626' : '#16a34a';
           const bgBadge = ehAlertaNegativo ? '#fef2f2' : '#dcfce7';
           const corBadge = ehAlertaNegativo ? '#991b1b' : '#166534';
+
+         const turmaFormatada = a.turma_destino && a.turma_destino.length === 5
+          ? ` · Turma ${a.turma_destino.slice(0, 4)}.${a.turma_destino.slice(4)}`
+          : (a.turma_destino ? ` · Turma ${a.turma_destino}` : '');
+
 
           return `
             <div style="background: #ffffff; border: 1px solid #e2e8f0; border-left: 4px solid ${corDestaque}; border-radius: 12px; padding: 14px 16px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);">

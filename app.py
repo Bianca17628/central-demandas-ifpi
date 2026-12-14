@@ -810,6 +810,8 @@ def publicar_aviso():
     titulo = (dados.get('titulo') or '').strip()
     mensagem = (dados.get('mensagem') or '').strip()
     id_coord = dados.get('id_coordenador') or None
+    turma_raw = (dados.get('turma_destino') or '').strip()
+    turma_destino = re.sub(r'[^0-9]', '', turma_raw) or None
 
     if not titulo or not mensagem:
         return jsonify({"erro": "Preencha título e mensagem do aviso."}), 400
@@ -818,15 +820,16 @@ def publicar_aviso():
         conexao = conectar_banco()
         cursor = conexao.cursor()
         cursor.execute("""
-            INSERT INTO avisos_coordenacao (titulo, mensagem, id_coordenador)
-            VALUES (%s, %s, %s)
-        """, (titulo, mensagem, id_coord))
+            INSERT INTO avisos_coordenacao (titulo, mensagem, id_coordenador, turma_destino)
+            VALUES (%s, %s, %s, %s)
+        """, (titulo, mensagem, id_coord, turma_destino))
         conexao.commit()
         cursor.close()
         conexao.close()
         return jsonify({"mensagem": "Aviso publicado para os alunos!"})
     except mysql.connector.Error as erro:
         return jsonify({"erro": f"Erro ao publicar aviso: {erro}"}), 500
+
 
 @app.route("/excluir-aviso/<int:id_aviso>", methods=["DELETE"])
 def excluir_aviso(id_aviso):
@@ -846,8 +849,6 @@ def excluir_aviso(id_aviso):
         cursor.close()
         conexao.close()
 
-
-
 @app.route('/listar-avisos', methods=['GET'])
 def listar_avisos():
     id_usuario = request.args.get('id_usuario', '').strip()
@@ -857,15 +858,20 @@ def listar_avisos():
 
         tipo_user = None
         id_curso_user = None
+        matricula_user = ""
 
         if id_usuario:
-            cursor.execute("SELECT tipo_usuario, id_curso FROM usuarios WHERE id_usuario = %s", (id_usuario,))
+            cursor.execute(
+                "SELECT tipo_usuario, id_curso, matricula FROM usuarios WHERE id_usuario = %s",
+                (id_usuario,)
+            )
             user_info = cursor.fetchone()
             if user_info:
                 tipo_user = user_info['tipo_usuario']
                 id_curso_user = user_info['id_curso']
+                matricula_user = (user_info.get('matricula') or '').strip()
 
-        # Se for COORDENADOR: mostra no sininho as confirmações de resolução enviadas pelos alunos do curso dele
+        # Se for COORDENADOR: mostra os retornos de resolução enviados pelos alunos do curso dele
         if tipo_user == 'coordenador' and id_usuario:
             cursor.execute("""
                 SELECT n.id_notificacao AS id_aviso,
@@ -874,36 +880,42 @@ def listar_avisos():
                             ELSE CONCAT('⚠️ Aluno informou NÃO resolvida: ', n.protocolo)
                        END AS titulo,
                        CONCAT(n.nome_aluno, ' avaliou "', n.titulo_solicitacao, '" como ',
-                              IF(n.resolvido = 1, 'Resolvida.', 'Ainda não resolvida.')) AS mensagem,
+                              IF(n.resolvido = 1, '"Resolvida".', '"Ainda não resolvida".')) AS mensagem,
                        DATE_FORMAT(n.data_notificacao, '%d/%m %H:%i') AS data_pub,
                        n.nome_aluno AS autor,
-                       'Retorno do Aluno' AS curso
+                       'Retorno do Aluno' AS curso,
+                       NULL AS turma_destino
                 FROM notificacoes_coord n
-                WHERE (n.id_coordenador = %s OR (%s IS NOT NULL AND n.id_curso = %s))
+                WHERE n.id_coordenador = %s OR (%s IS NOT NULL AND n.id_curso = %s)
                 ORDER BY n.id_notificacao DESC
-                LIMIT 10
+                LIMIT 15
             """, (id_usuario, id_curso_user, id_curso_user))
             lista = cursor.fetchall()
             cursor.close()
             conexao.close()
             return jsonify(lista)
 
-        # Se for ALUNO: mostra os comunicados publicados pelo coordenador do curso dele
+        # Se for ALUNO: mostra os comunicados do curso e da turma (início da matrícula) dele
         sql = """
-            SELECT a.id_aviso, a.titulo, a.mensagem,
+            SELECT a.id_aviso, a.titulo, a.mensagem, a.turma_destino,
                    DATE_FORMAT(a.data_publicacao, '%d/%m %H:%i') AS data_pub,
                    COALESCE(u.nome, 'Coordenação') AS autor,
                    COALESCE(c.nome_curso, 'Geral') AS curso
             FROM avisos_coordenacao a
             LEFT JOIN usuarios u ON a.id_coordenador = u.id_usuario
             LEFT JOIN cursos c ON u.id_curso = c.id_curso
+            WHERE 1=1
         """
         params = []
         if tipo_user == 'aluno' and id_curso_user:
-            sql += " WHERE (u.id_curso = %s OR u.id_curso IS NULL)"
+            sql += " AND (u.id_curso = %s OR u.id_curso IS NULL)"
             params.append(id_curso_user)
 
-        sql += " ORDER BY a.id_aviso DESC LIMIT 5"
+        if tipo_user == 'aluno':
+            sql += " AND (a.turma_destino IS NULL OR a.turma_destino = '' OR %s LIKE CONCAT(a.turma_destino, '%'))"
+            params.append(matricula_user)
+
+        sql += " ORDER BY a.id_aviso DESC LIMIT 15"
         cursor.execute(sql, tuple(params))
         lista = cursor.fetchall()
         cursor.close()
@@ -911,6 +923,8 @@ def listar_avisos():
         return jsonify(lista)
     except mysql.connector.Error as erro:
         return jsonify({"erro": f"Erro ao buscar avisos: {erro}"}), 500
+
+
 
 @app.route('/solicitar-reset-senha', methods=['POST'])
 def solicitar_reset_senha():
