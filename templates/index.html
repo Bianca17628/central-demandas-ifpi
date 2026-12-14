@@ -162,6 +162,27 @@
         </div>
       </div>
     </div>
+  <div id="modal-confirmar-exclusao-aviso" style="display: none; position: fixed; inset: 0; z-index: 99999; background: rgba(15, 23, 42, 0.55); align-items: center; justify-content: center; padding: 16px;">
+    <div style="background: #ffffff; width: 100%; max-width: 340px; border-radius: 16px; padding: 20px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.15); box-sizing: border-box;">
+      <div style="width: 44px; height: 44px; border-radius: 50%; background: #fef2f2; color: #dc2626; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; font-size: 1.3rem;">
+        🗑️
+      </div>
+      <h3 style="margin: 0 0 6px; color: #0f172a; font-size: 1.05rem;">Excluir Comunicado?</h3>
+      <p style="margin: 0 0 18px; color: #64748b; font-size: 0.88rem; line-height: 1.4;">
+        Esta ação não poderá ser desfeita. Deseja realmente remover este aviso?
+      </p>
+      <div style="display: flex; gap: 10px;">
+        <button type="button" onclick="fecharConfirmacaoAviso()" style="flex: 1; padding: 10px; border-radius: 10px; border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; font-weight: 600; font-size: 0.9rem; cursor: pointer;">
+          Cancelar
+        </button>
+        <button type="button" id="btn-confirmar-excluir-aviso" style="flex: 1; padding: 10px; border-radius: 10px; border: none; background: #dc2626; color: #ffffff; font-weight: 600; font-size: 0.9rem; cursor: pointer;">
+          Excluir
+        </button>
+      </div>
+    </div>
+  </div>
+
+
   </body>
 
   <div id="dashboard-page" class="page">
@@ -2489,19 +2510,44 @@ document.addEventListener('click', (event) => {
     setTimeout(tentarAbrir, 120);
   }
 }, true);
-async function excluirAviso(idAviso, botao) {
+let avisoParaExcluir = { id: null, botao: null };
+
+function excluirAviso(idAviso, botao) {
   if (!idAviso) return;
-  if (!confirm('Deseja excluir este comunicado?')) return;
+  avisoParaExcluir = { id: idAviso, botao: botao };
+  const modal = document.getElementById('modal-confirmar-exclusao-aviso');
+  if (modal) {
+    modal.style.display = 'flex';
+  }
+}
+
+function fecharConfirmacaoAviso() {
+  const modal = document.getElementById('modal-confirmar-exclusao-aviso');
+  if (modal) {
+    modal.style.display = 'none';
+  }
+  avisoParaExcluir = { id: null, botao: null };
+}
+
+document.getElementById('btn-confirmar-excluir-aviso')?.addEventListener('click', async () => {
+  const { id, botao } = avisoParaExcluir;
+  if (!id) return;
+
+  const btnConfirmar = document.getElementById('btn-confirmar-excluir-aviso');
+  const textoOriginal = btnConfirmar.textContent;
+  btnConfirmar.textContent = 'Excluindo...';
+  btnConfirmar.disabled = true;
 
   try {
-    const resp = await fetch(`/excluir-aviso/${idAviso}`, { method: 'DELETE' });
+    const resp = await fetch(`/excluir-aviso/${id}`, { method: 'DELETE' });
     const dados = await resp.json();
+    
     if (!resp.ok || !dados.sucesso) {
       alert(dados.erro || 'Não foi possível excluir o comunicado.');
       return;
     }
 
-    const card = botao.closest('div[style*="border-left"], div[style*="border-radius"]');
+    const card = botao?.closest('div[style*="border-left"], div[style*="border-radius"]');
     if (card) card.remove();
 
     const badge = document.getElementById('badge-qtd-avisos');
@@ -2515,8 +2561,13 @@ async function excluirAviso(idAviso, botao) {
     }
   } catch (_) {
     alert('Erro de conexão ao excluir o comunicado.');
+  } finally {
+    btnConfirmar.textContent = textoOriginal;
+    btnConfirmar.disabled = false;
+    fecharConfirmacaoAviso();
   }
-}
+});
+
 
 
   </script>
