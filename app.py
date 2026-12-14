@@ -833,13 +833,20 @@ def publicar_aviso():
 
 @app.route("/excluir-aviso/<int:id_aviso>", methods=["DELETE"])
 def excluir_aviso(id_aviso):
+    tipo = request.args.get("tipo", "aluno").strip().lower()
     conexao = conectar_banco()
     cursor = conexao.cursor()
     try:
-        cursor.execute(
-            "DELETE FROM avisos_coordenacao WHERE id_aviso = %s",
-            (id_aviso,),
-        )
+        if tipo == "coordenador":
+            cursor.execute(
+                "DELETE FROM notificacoes_coord WHERE id_notificacao = %s",
+                (id_aviso,),
+            )
+        else:
+            cursor.execute(
+                "DELETE FROM avisos_coordenacao WHERE id_aviso = %s",
+                (id_aviso,),
+            )
         conexao.commit()
         return jsonify({"sucesso": True})
     except Exception as erro:
@@ -848,6 +855,7 @@ def excluir_aviso(id_aviso):
     finally:
         cursor.close()
         conexao.close()
+
 
 @app.route('/listar-avisos', methods=['GET'])
 def listar_avisos():

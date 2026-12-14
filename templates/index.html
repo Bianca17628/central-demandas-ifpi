@@ -2556,7 +2556,9 @@ document.getElementById('btn-confirmar-excluir-aviso')?.addEventListener('click'
   btnConfirmar.disabled = true;
 
   try {
-    const resp = await fetch(`/excluir-aviso/${id}`, { method: 'DELETE' });
+    const tipo = document.querySelector('header.topbar')?.textContent.includes('Coordenação') ? 'coordenador' : 'aluno';
+    const resp = await fetch(`/excluir-aviso/${id}?tipo=${tipo}`, { method: 'DELETE' });
+
     const dados = await resp.json();
     
     if (!resp.ok || !dados.sucesso) {
