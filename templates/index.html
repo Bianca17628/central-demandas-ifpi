@@ -2112,10 +2112,20 @@
                 <span style="font-size: 0.72rem; color: ${corBadge}; background: ${bgBadge}; padding: 3px 10px; border-radius: 999px; font-weight: 700; letter-spacing: 0.02em;">
                   ${a.curso}
                 </span>
-                <span style="font-size: 0.75rem; color: #94a3b8; font-weight: 500;">
-                  🕒 ${a.data_pub}
-                </span>
-              </div>
+          <div style="display: flex; align-items: center; gap: 6px;">
+            <span style="font-size: 0.75rem; color: #94a3b8; font-weight: 500;">
+              • ${a.data_pub}
+            </span>
+            <button
+              type="button"
+              onclick="excluirAviso(${a.id_aviso ?? a.id}, this)"
+              title="Excluir aviso"
+              aria-label="Excluir aviso"
+              style="background: transparent; border: none; color: #94a3b8; font-size: 1rem; font-weight: 700; line-height: 1; padding: 2px 6px; cursor: pointer;"
+            >×</button>
+          </div>
+        </div>
+
 
               <h4 style="margin: 0 0 5px 0; color: #0f172a; font-size: 0.96rem; font-weight: 700;">
                 ${a.titulo}
@@ -2479,6 +2489,34 @@ document.addEventListener('click', (event) => {
     setTimeout(tentarAbrir, 120);
   }
 }, true);
+async function excluirAviso(idAviso, botao) {
+  if (!idAviso) return;
+  if (!confirm('Deseja excluir este comunicado?')) return;
+
+  try {
+    const resp = await fetch(`/excluir-aviso/${idAviso}`, { method: 'DELETE' });
+    const dados = await resp.json();
+    if (!resp.ok || !dados.sucesso) {
+      alert(dados.erro || 'Não foi possível excluir o comunicado.');
+      return;
+    }
+
+    const card = botao.closest('div[style*="border-left"], div[style*="border-radius"]');
+    if (card) card.remove();
+
+    const badge = document.getElementById('badge-qtd-avisos');
+    if (badge) {
+      const atual = parseInt(badge.textContent || '0', 10);
+      if (!Number.isNaN(atual) && atual > 0) {
+        const novo = atual - 1;
+        badge.textContent = String(novo);
+        if (novo === 0) badge.style.display = 'none';
+      }
+    }
+  } catch (_) {
+    alert('Erro de conexão ao excluir o comunicado.');
+  }
+}
 
 
   </script>

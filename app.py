@@ -828,6 +828,25 @@ def publicar_aviso():
     except mysql.connector.Error as erro:
         return jsonify({"erro": f"Erro ao publicar aviso: {erro}"}), 500
 
+@app.route("/excluir-aviso/<int:id_aviso>", methods=["DELETE"])
+def excluir_aviso(id_aviso):
+    conexao = conectar_banco()
+    cursor = conexao.cursor()
+    try:
+        cursor.execute(
+            "DELETE FROM avisos_coordenacao WHERE id_aviso = %s",
+            (id_aviso,),
+        )
+        conexao.commit()
+        return jsonify({"sucesso": True})
+    except Exception as erro:
+        conexao.rollback()
+        return jsonify({"sucesso": False, "erro": str(erro)}), 500
+    finally:
+        cursor.close()
+        conexao.close()
+
+
 
 @app.route('/listar-avisos', methods=['GET'])
 def listar_avisos():
