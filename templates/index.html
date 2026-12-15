@@ -2598,20 +2598,29 @@ document.getElementById('form-cadastro')?.addEventListener('submit', (e) => {
     e.preventDefault();
     e.stopImmediatePropagation();
     const msg = 'Matrícula inválida! A matrícula do aluno deve conter IADM, IMIN, IAGP ou IIPI.';
-    
-    // Tenta exibir na caixa de erro nativa do formulário de cadastro
-    const boxErro = document.getElementById('erro-cadastro') || document.querySelector('#form-cadastro .alert-error, #form-cadastro [id*="erro"]');
-    if (boxErro) {
-      boxErro.textContent = msg;
-      boxErro.style.display = 'block';
-      boxErro.style.background = '#fef2f2';
-      boxErro.style.color = '#b91c1c';
-      boxErro.style.border = '1px solid #fecaca';
-    } else {
-      alert(msg);
-    }
+    alert(msg);
+
+    // Pinta a notificação flutuante recém-criada de vermelho com ícone de erro
+    setTimeout(() => {
+      const toast = Array.from(document.querySelectorAll('div')).reverse().find(
+        (el) => el.textContent && el.textContent.includes('Matrícula inválida! A matrícula do aluno') && el.offsetWidth > 150 && el.offsetWidth < 500
+      );
+      if (toast) {
+        toast.style.setProperty('background', '#fef2f2', 'important');
+        toast.style.setProperty('border', '1px solid #fecaca', 'important');
+        toast.style.setProperty('border-left', '4px solid #dc2626', 'important');
+        toast.style.setProperty('color', '#991b1b', 'important');
+        const icone = toast.querySelector('span, div, svg');
+        if (icone && icone !== toast && !icone.textContent.includes('Matrícula')) {
+          icone.style.setProperty('background', '#dc2626', 'important');
+          icone.style.setProperty('color', '#ffffff', 'important');
+          if (!icone.querySelector('svg')) icone.textContent = '✕';
+        }
+      }
+    }, 10);
   }
 }, true);
+
 
 
 
