@@ -2592,13 +2592,34 @@ function validarSiglaMatriculaAluno(matricula) {
   return ['IADM', 'IMIN', 'IAGP', 'IIPI'].some((sigla) => mat.includes(sigla));
 }
 
+function obterErroMatriculaCadastro(matricula) {
+  const mat = String(matricula || '').trim().toUpperCase();
+  if (!mat) return 'Informe sua matrícula.';
+
+  // Somente números = tentativa de SIAPE (Coordenação/Servidor)
+  if (/^\d+$/.test(mat)) {
+    if (mat.length !== 7) {
+      return 'Matrícula SIAPE inválida! A matrícula da coordenação deve ter exatamente 7 números.';
+    }
+    return null;
+  }
+
+  // Contém letras = matrícula de Aluno (exige uma das 4 siglas)
+  const siglasValidas = ['IADM', 'IMIN', 'IAGP', 'IIPI'];
+  if (!siglasValidas.some((sigla) => mat.includes(sigla))) {
+    return 'Matrícula inválida! A matrícula do aluno deve conter IADM, IMIN, IAGP ou IIPI.';
+  }
+
+  return null;
+}
+
 document.getElementById('form-cadastro')?.addEventListener('submit', (e) => {
   const mat = document.getElementById('cad-matricula')?.value || '';
-  if (!validarSiglaMatriculaAluno(mat)) {
+  const msgErro = obterErroMatriculaCadastro(mat);
+  if (msgErro) {
     e.preventDefault();
     e.stopImmediatePropagation();
-    const msg = 'Matrícula inválida! A matrícula do aluno deve conter IADM, IMIN, IAGP ou IIPI.';
-    alert(msg);
+    alert(msgErro);
 
     setTimeout(() => {
       const toast = document.getElementById('toast-notificacao');
@@ -2616,11 +2637,6 @@ document.getElementById('form-cadastro')?.addEventListener('submit', (e) => {
     }, 10);
   }
 }, true);
-
-
-
-
-
 
 
   </script>
