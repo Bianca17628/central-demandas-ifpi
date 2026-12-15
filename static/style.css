@@ -1697,6 +1697,39 @@ button[onclick*="filtrarFilaPorPrioridade"].active {
     margin-right: 0 !important;
     box-sizing: border-box !important;
   }
+  /* Notificação flutuante (toast) limpa e alinhada no topo do celular */
+  #toast-notificacao {
+    position: fixed !important;
+    top: 12px !important;
+    left: 12px !important;
+    right: 12px !important;
+    width: auto !important;
+    max-width: calc(100vw - 24px) !important;
+    margin: 0 auto !important;
+    padding: 12px 14px !important;
+    border-radius: 12px !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 10px !important;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.22) !important;
+    z-index: 99999 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Coloca o ícone à esquerda e o texto à direita */
+  #toast-icone {
+    order: -1 !important;
+    flex-shrink: 0 !important;
+  }
+
+  #toast-texto {
+    flex: 1 1 auto !important;
+    font-size: 0.86rem !important;
+    line-height: 1.35 !important;
+    text-align: left !important;
+    margin: 0 !important;
+  }
 
 
 }
