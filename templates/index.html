@@ -2597,9 +2597,22 @@ document.getElementById('form-cadastro')?.addEventListener('submit', (e) => {
   if (!validarSiglaMatriculaAluno(mat)) {
     e.preventDefault();
     e.stopImmediatePropagation();
-    alert('Matrícula inválida! A matrícula do aluno deve conter IADM, IMIN, IAGP ou IIPI.');
+    const msg = 'Matrícula inválida! A matrícula do aluno deve conter IADM, IMIN, IAGP ou IIPI.';
+    
+    // Tenta exibir na caixa de erro nativa do formulário de cadastro
+    const boxErro = document.getElementById('erro-cadastro') || document.querySelector('#form-cadastro .alert-error, #form-cadastro [id*="erro"]');
+    if (boxErro) {
+      boxErro.textContent = msg;
+      boxErro.style.display = 'block';
+      boxErro.style.background = '#fef2f2';
+      boxErro.style.color = '#b91c1c';
+      boxErro.style.border = '1px solid #fecaca';
+    } else {
+      alert(msg);
+    }
   }
 }, true);
+
 
 
   </script>
