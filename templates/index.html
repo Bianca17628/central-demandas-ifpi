@@ -863,7 +863,7 @@
   <footer>Instituto Federal do Piauí — Central de Demandas da Coordenação</footer>
 </div>
 <!-- Modal Personalizado de Sucesso -->
-<div id="modal-sucesso" class="hidden" style="position: fixed; inset: 0; background: rgba(17, 24, 39, 0.65); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 9999;">
+<div id="modal-sucesso" class="hidden" style= "display: none;"position: fixed; inset: 0; background: rgba(17, 24, 39, 0.65); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 9999;">
   <div style="background: #ffffff; border-radius: 16px; padding: 2rem; max-width: 420px; width: 90%; text-align: center; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2); animation: fadeIn 0.25s ease;">
     <div style="width: 64px; height: 64px; background: #dcfce7; color: #16a34a; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; margin: 0 auto 1rem auto;">
       ✓
@@ -2600,8 +2600,7 @@ document.getElementById('form-cadastro')?.addEventListener('submit', (e) => {
     const msg = 'Matrícula inválida! A matrícula do aluno deve conter IADM, IMIN, IAGP ou IIPI.';
     alert(msg);
 
-    // Pinta a notificação flutuante recém-criada de vermelho com ícone de erro
-    setTimeout(() => {
+     setTimeout(() => {
       const toast = Array.from(document.querySelectorAll('div')).reverse().find(
         (el) => el.textContent && el.textContent.includes('Matrícula inválida! A matrícula do aluno') && el.offsetWidth > 150 && el.offsetWidth < 500
       );
@@ -2610,16 +2609,24 @@ document.getElementById('form-cadastro')?.addEventListener('submit', (e) => {
         toast.style.setProperty('border', '1px solid #fecaca', 'important');
         toast.style.setProperty('border-left', '4px solid #dc2626', 'important');
         toast.style.setProperty('color', '#991b1b', 'important');
-        const icone = toast.querySelector('span, div, svg');
-        if (icone && icone !== toast && !icone.textContent.includes('Matrícula')) {
-          icone.style.setProperty('background', '#dc2626', 'important');
-          icone.style.setProperty('color', '#ffffff', 'important');
-          if (!icone.querySelector('svg')) icone.textContent = '✕';
-        }
+
+        // Procura qualquer quadradinho verde ou ícone dentro da notificação e troca por vermelho com X
+        toast.querySelectorAll('span, div').forEach((el) => {
+          if (!el.textContent.includes('Matrícula')) {
+            el.style.setProperty('background', '#dc2626', 'important');
+            el.style.setProperty('background-color', '#dc2626', 'important');
+            el.style.setProperty('color', '#ffffff', 'important');
+            el.style.setProperty('border-color', '#dc2626', 'important');
+            el.innerHTML = '<span style="color:#ffffff;font-weight:700;font-size:14px;line-height:1;">✕</span>';
+          }
+        });
       }
     }, 10);
   }
 }, true);
+
+
+
 
 
 
@@ -2634,7 +2641,5 @@ document.getElementById('form-cadastro')?.addEventListener('submit', (e) => {
       <div id="modal-comunicado-corpo"></div>
     </div>
   </div>
-</body>
-
 </body>
 </html>
