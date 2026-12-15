@@ -2600,26 +2600,18 @@ document.getElementById('form-cadastro')?.addEventListener('submit', (e) => {
     const msg = 'Matrícula inválida! A matrícula do aluno deve conter IADM, IMIN, IAGP ou IIPI.';
     alert(msg);
 
-     setTimeout(() => {
-      const toast = Array.from(document.querySelectorAll('div')).reverse().find(
-        (el) => el.textContent && el.textContent.includes('Matrícula inválida! A matrícula do aluno') && el.offsetWidth > 150 && el.offsetWidth < 500
-      );
+    setTimeout(() => {
+      const toast = document.getElementById('toast-notificacao');
+      const icone = document.getElementById('toast-icone');
       if (toast) {
         toast.style.setProperty('background', '#fef2f2', 'important');
         toast.style.setProperty('border', '1px solid #fecaca', 'important');
         toast.style.setProperty('border-left', '4px solid #dc2626', 'important');
         toast.style.setProperty('color', '#991b1b', 'important');
-
-        // Procura qualquer quadradinho verde ou ícone dentro da notificação e troca por vermelho com X
-        toast.querySelectorAll('span, div').forEach((el) => {
-          if (!el.textContent.includes('Matrícula')) {
-            el.style.setProperty('background', '#dc2626', 'important');
-            el.style.setProperty('background-color', '#dc2626', 'important');
-            el.style.setProperty('color', '#ffffff', 'important');
-            el.style.setProperty('border-color', '#dc2626', 'important');
-            el.innerHTML = '<span style="color:#ffffff;font-weight:700;font-size:14px;line-height:1;">✕</span>';
-          }
-        });
+      }
+      if (icone) {
+        icone.style.cssText = 'display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; min-width: 28px; border-radius: 8px; background: #dc2626; color: #ffffff; flex-shrink: 0;';
+        icone.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
       }
     }, 10);
   }
