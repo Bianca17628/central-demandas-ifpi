@@ -2587,6 +2587,19 @@ document.getElementById('btn-confirmar-excluir-aviso')?.addEventListener('click'
   }
 });
 
+function validarSiglaMatriculaAluno(matricula) {
+  const mat = String(matricula || '').trim().toUpperCase();
+  return ['IADM', 'IMIN', 'IAGP', 'IIPI'].some((sigla) => mat.includes(sigla));
+}
+
+document.getElementById('form-cadastro')?.addEventListener('submit', (e) => {
+  const mat = document.getElementById('cad-matricula')?.value || '';
+  if (!validarSiglaMatriculaAluno(mat)) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    alert('Matrícula inválida! A matrícula do aluno deve conter IADM, IMIN, IAGP ou IIPI.');
+  }
+}, true);
 
 
   </script>

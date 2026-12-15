@@ -48,6 +48,20 @@ def conectar_banco():
     return conexao
 
 
+def identificar_curso_por_matricula(matricula):
+    mat = (matricula or "").strip().upper()
+    mapa_siglas = {
+        "IADM": "Administração",
+        "IMIN": "Mineração",
+        "IAGP": "Agropecuária",
+        "IIPI": "Informática",
+    }
+    for sigla, nome_curso in mapa_siglas.items():
+        if sigla in mat:
+            return nome_curso
+    return None
+
+
 
 # Garante que existe um usuário com senha criptografada (Hash) para login
 def inicializar_usuario_padrao():
@@ -247,17 +261,45 @@ def login():
         cursor = conexao.cursor(dictionary=True)
         cursor.execute("SELECT * FROM usuarios WHERE matricula = %s", (matricula,))
         usuario = cursor.fetchone()
-        cursor.close()
-        conexao.close()
 
         # Verifica senha com hash (ou texto simples caso seja usuário antigo de teste)
         if usuario and (check_password_hash(usuario['senha_hash'], senha) or usuario['senha_hash'] == senha):
+            if usuario['tipo_usuario'] == 'aluno':
+                nome_curso_detectado = identificar_curso_por_matricula(usuario['matricula'])
+                if not nome_curso_detectado:
+                    cursor.close()
+                    conexao.close()
+                    return jsonify({
+                        "erro": "Matrícula de aluno inválida. Sigla de curso não reconhecida (IADM, IMIN, IAGP ou IIPI)."
+                    }), 403
+
+                cursor.execute(
+                    "SELECT id_curso FROM cursos WHERE nome_curso LIKE %s LIMIT 1",
+                    (f"%{nome_curso_detectado}%",)
+                )
+                curso_row = cursor.fetchone()
+                if curso_row and usuario.get('id_curso') != curso_row['id_curso']:
+                    cursor.execute(
+                        "UPDATE usuarios SET id_curso = %s WHERE id_usuario = %s",
+                        (curso_row['id_curso'], usuario['id_usuario'])
+                    )
+                    conexao.commit()
+                    usuario['id_curso'] = curso_row['id_curso']
+
+            cursor.close()
+            conexao.close()
             return jsonify({
                 "mensagem": "Login realizado com sucesso!",
                 "id_usuario": usuario['id_usuario'],
                 "nome": usuario['nome'],
-                "tipo_usuario": usuario['tipo_usuario']
+                "tipo_usuario": usuario['tipo_usuario'],
+                "id_curso": usuario.get('id_curso')
             })
+
+        cursor.close()
+        conexao.close()
+        return jsonify({"erro": "Matrícula ou senha incorretas!"}), 401
+
         return jsonify({"erro": "Matrícula ou senha incorretas!"}), 401
     except mysql.connector.Error as erro:
         return jsonify({"erro": f"Erro no banco: {erro}"}), 500
@@ -285,7 +327,13 @@ def cadastrar_usuario():
     # Matrícula Aluno: contém letras do curso/campus ou 11+ caracteres (ex: 2025120IIPI0047)
     if re.fullmatch(r'\d{7}', matricula):
         tipo_usuario = 'coordenador'
+
     elif re.fullmatch(r'[A-Z0-9]{11,16}', matricula) and any(c.isalpha() for c in matricula):
+        nome_curso_detectado = identificar_curso_por_matricula(matricula)
+        if not nome_curso_detectado:
+            return jsonify({
+                "erro": "Matrícula de aluno inválida! Use uma sigla de curso válida (IADM, IMIN, IAGP ou IIPI)."
+            }), 400
         tipo_usuario = 'aluno'
     else:
         return jsonify({
@@ -302,12 +350,20 @@ def cadastrar_usuario():
             conexao.close()
             return jsonify({"erro": "Esta matrícula já está cadastrada!"}), 409
 
+        id_curso = None
+        if tipo_usuario == 'aluno':
+            nome_curso_detectado = identificar_curso_por_matricula(matricula)
+            cursor.execute("SELECT id_curso FROM cursos WHERE nome_curso LIKE %s LIMIT 1", (f"%{nome_curso_detectado}%",))
+            curso_row = cursor.fetchone()
+            if curso_row:
+                id_curso = curso_row['id_curso']
+
         senha_criptografada = generate_password_hash(senha)
 
         cursor.execute("""
-          INSERT INTO usuarios (nome, matricula, email, senha_hash, tipo_usuario)
-          VALUES (%s, %s, %s, %s, %s)
-       """, (nome, matricula, email, senha_criptografada, tipo_usuario))
+            INSERT INTO usuarios (nome, matricula, email, senha_hash, tipo_usuario, id_curso)
+            VALUES (%s, %s, %s, %s, %s, %s)
+        """, (nome, matricula, email, senha_criptografada, tipo_usuario, id_curso))
 
 
         conexao.commit()
