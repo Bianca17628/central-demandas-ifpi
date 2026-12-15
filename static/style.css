@@ -1698,7 +1698,7 @@ button[onclick*="filtrarFilaPorPrioridade"].active {
     box-sizing: border-box !important;
   }
   /* Notificação flutuante (toast) limpa e alinhada no topo do celular */
-  #toast-notificacao {
+    #toast-notificacao:not(.hidden):not([style*="display: none"]):not([style*="display:none"]) {
     position: fixed !important;
     top: 12px !important;
     left: 12px !important;
