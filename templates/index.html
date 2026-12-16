@@ -863,7 +863,7 @@
   <footer>Instituto Federal do Piauí — Central de Demandas da Coordenação</footer>
 </div>
 <!-- Modal Personalizado de Sucesso -->
-<div id="modal-sucesso" class="hidden" style= "display: none;"position: fixed; inset: 0; background: rgba(17, 24, 39, 0.65); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 9999;">
+<div id="modal-sucesso" class="hidden" style="display: none; position: fixed; inset: 0; z-index: 99999; background: rgba(15, 23, 42, 0.55); align-items: center; justify-content: center; padding: 16px;">
   <div style="background: #ffffff; border-radius: 16px; padding: 2rem; max-width: 420px; width: 90%; text-align: center; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2); animation: fadeIn 0.25s ease;">
     <div style="width: 64px; height: 64px; background: #dcfce7; color: #16a34a; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; margin: 0 auto 1rem auto;">
       ✓
@@ -1343,7 +1343,9 @@
         
         const acoesAluno = document.getElementById('acoes-aluno');
         const acoesCoord = document.getElementById('acoes-coordenacao');
-        const veioDaFila = window.origemProtocolo === 'coord';
+        const naAreaAluno = document.querySelector('header.topbar')?.textContent.includes('Área do Aluno');
+        const veioDaFila = window.origemProtocolo === 'coord' && !naAreaAluno;
+
         
 
         if (acoesAluno) {
@@ -1755,7 +1757,8 @@
         document.getElementById('modal-protocolo-texto').innerText = ultimoProtocoloGerado;
         const modal = document.getElementById('modal-sucesso');
         modal.classList.remove('hidden');
-        modal.style.display = 'flex';
+        modal.style.cssText = 'position: fixed !important; inset: 0 !important; z-index: 99999 !important; background: rgba(15, 23, 42, 0.55) !important; display: flex !important; align-items: center !important; justify-content: center !important; padding: 16px !important;';
+
       }
 
       form.reset();
@@ -1768,12 +1771,14 @@
     function fecharModalSucesso(irParaAcompanhar) {
       const modal = document.getElementById('modal-sucesso');
       modal.classList.add('hidden');
-      modal.style.display = 'none';
+      modal.style.setProperty('display', 'none', 'important');
+
 
       if (irParaAcompanhar && ultimoProtocoloGerado) {
         abrirAbaAluno('acompanhar');
         document.getElementById('input-protocolo').value = ultimoProtocoloGerado;
-        buscarProtocolo();
+        window.origemProtocolo = 'aluno'; buscarProtocolo();
+
       }
     }
     function alternarTelaAuth(modo) {
@@ -2635,6 +2640,12 @@ document.getElementById('form-cadastro')?.addEventListener('submit', (e) => {
         icone.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
       }
     }, 10);
+  }
+}, true);
+
+document.addEventListener('click', (e) => {
+  if (e.target.closest('#secao-acompanhar, #lista-minhas-solicitacoes')) {
+    window.origemProtocolo = 'aluno';
   }
 }, true);
 
