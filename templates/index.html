@@ -1343,8 +1343,8 @@
         
         const acoesAluno = document.getElementById('acoes-aluno');
         const acoesCoord = document.getElementById('acoes-coordenacao');
-        const naAreaAluno = document.querySelector('header.topbar')?.textContent.includes('Área do Aluno');
-        const veioDaFila = window.origemProtocolo === 'coord' && !naAreaAluno;
+        const naCoord = document.querySelector('header.topbar')?.textContent.includes('Painel da Coordenação');
+        const veioDaFila = window.origemProtocolo === 'coord' || Boolean(naCoord);
 
         
 
@@ -2644,10 +2644,16 @@ document.getElementById('form-cadastro')?.addEventListener('submit', (e) => {
 }, true);
 
 document.addEventListener('click', (e) => {
-  if (e.target.closest('#secao-acompanhar, #lista-minhas-solicitacoes')) {
+  const btn = e.target.closest('button, a');
+  if (btn && btn.textContent.trim() === 'Abrir') {
+    window.origemProtocolo = 'coord';
+    return;
+  }
+  if (e.target.closest('#lista-minhas-solicitacoes') || (btn && btn.textContent.trim() === 'Buscar')) {
     window.origemProtocolo = 'aluno';
   }
 }, true);
+
 
 
   </script>
