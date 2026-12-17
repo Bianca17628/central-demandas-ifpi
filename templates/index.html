@@ -1343,8 +1343,10 @@
         
         const acoesAluno = document.getElementById('acoes-aluno');
         const acoesCoord = document.getElementById('acoes-coordenacao');
-        const naCoord = document.querySelector('header.topbar')?.textContent.includes('Painel da Coordenação');
-        const veioDaFila = window.origemProtocolo === 'coord' || Boolean(naCoord);
+        const linkCoordVisivel = Array.from(document.querySelectorAll('header.topbar a, header.topbar button'))
+          .some((el) => /painel da coordena/i.test(el.textContent) && el.offsetParent !== null);
+        const veioDaFila = window.origemProtocolo === 'coord' || linkCoordVisivel;
+
 
         
 
@@ -2645,14 +2647,22 @@ document.getElementById('form-cadastro')?.addEventListener('submit', (e) => {
 
 document.addEventListener('click', (e) => {
   const btn = e.target.closest('button, a');
-  if (btn && btn.textContent.trim() === 'Abrir') {
+  if (!btn) return;
+  const texto = (btn.textContent || '').trim();
+
+  if (texto === 'Abrir') {
     window.origemProtocolo = 'coord';
     return;
   }
-  if (e.target.closest('#lista-minhas-solicitacoes') || (btn && btn.textContent.trim() === 'Buscar')) {
+
+  if (
+    e.target.closest('#lista-minhas-solicitacoes') ||
+    /buscar|minhas solicita|acompanhar|área do aluno/i.test(texto)
+  ) {
     window.origemProtocolo = 'aluno';
   }
 }, true);
+
 
 
 
