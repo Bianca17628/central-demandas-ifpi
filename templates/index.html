@@ -1764,13 +1764,12 @@
             limparCampoAnexoSolicitacao();
           }
 
-          // Sobe na árvore a partir do título até achar a caixa inteira do formulário
-          let containerSol = Array.from(document.querySelectorAll('h1, h2, h3')).find(
-            (el) => el.textContent.trim() === 'Nova Solicitação'
-          );
+          const tituloEl = document.getElementById('titulo-form-solicitacao');
+          let containerSol = tituloEl;
           while (containerSol && !containerSol.textContent.includes('Título da Solicitação')) {
             containerSol = containerSol.parentElement;
           }
+
 
           if (containerSol) {
             containerSol.querySelectorAll('input, textarea').forEach((campo) => {
