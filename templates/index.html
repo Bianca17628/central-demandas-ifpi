@@ -2669,64 +2669,42 @@ function limparCampoAnexoSolicitacao() {
     }
   });
 }
-
 function resetarFormularioNovaSolicitacao() {
   const form = document.getElementById('form-solicitacao');
   if (!form) return;
 
-  // 1. Limpa título, descrição e demais inputs editáveis
-  form.querySelectorAll('input:not([readonly]):not([disabled]), textarea:not([readonly]):not([disabled])').forEach((campo) => {
-    if (campo.type === 'radio' || campo.type === 'checkbox') {
-      campo.checked = false;
-    } else if (campo.id !== 'input-coletiva') {
-      campo.value = '';
-    }
+  // Salva temporariamente os dados fixos do aluno (readonly)
+  const dadosFixos = {};
+  form.querySelectorAll('input[readonly], input[disabled]').forEach((campo) => {
+    if (campo.id) dadosFixos[campo.id] = campo.value;
   });
 
-  // 2. Desmarca categorias
-  form.querySelectorAll('.cat-pill, .categoria-pill, [data-categoria]').forEach((el) => {
-    el.classList.remove('active', 'selected');
+  // Limpa nativamente todos os campos de texto, radios, checkboxes e arquivos
+  form.reset();
+
+  // Restaura os dados fixos do aluno
+  Object.keys(dadosFixos).forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.value = dadosFixos[id];
   });
 
-  // 3. Limpa o Coordenador Destinatário escolhido
+  // Limpa visualmente categorias, coordenador e anexo
+  form.querySelectorAll('.active, .selected').forEach((el) => el.classList.remove('active', 'selected'));
+  
   const labelCoord = document.getElementById('label-coord-escolhido');
-  if (labelCoord) {
-    labelCoord.textContent = '✓ Coordenador';
-    labelCoord.style.display = 'none';
-  }
+  if (labelCoord) labelCoord.style.display = 'none';
+  
   const cardCoord = document.getElementById('card-coordenador');
   if (cardCoord) cardCoord.style.display = 'none';
 
-  // 4. Volta os botões Sim/Não da Prioridade para "Não"
-  const inputColetiva = document.getElementById('input-coletiva');
-  if (inputColetiva) inputColetiva.value = '0';
-  form.querySelectorAll('.toggle-group').forEach((grupo) => {
-    grupo.querySelectorAll('button').forEach((b) => {
-      if (b.textContent.trim() === 'Não') {
-        b.classList.add('active');
-      } else {
-        b.classList.remove('active');
-      }
-    });
+  // Reseta botões Sim/Não da prioridade para "Não"
+  form.querySelectorAll('.toggle-group button').forEach((b) => {
+    if (b.textContent.trim() === 'Não') b.classList.add('active');
   });
 
-  // 5. Limpa anexo e variáveis globais
   limparCampoAnexoSolicitacao();
-  if (typeof categoriaSelecionada !== 'undefined') categoriaSelecionada = '';
-  if (typeof coordenadorSelecionado !== 'undefined') coordenadorSelecionado = null;
-  if (typeof idCoordenadorSelecionado !== 'undefined') idCoordenadorSelecionado = null;
-  if (typeof coordenadorEscolhido !== 'undefined') coordenadorEscolhido = null;
 }
 
-// Limpa também sempre que sair ou trocar de conta
-document.addEventListener('click', (e) => {
-  const alvo = e.target.closest('button, a');
-  if (!alvo) return;
-  const txt = (alvo.textContent || '').trim();
-  if (/^sair$|trocar de conta|fazer login/i.test(txt)) {
-    resetarFormularioNovaSolicitacao();
-  }
-}, true);
 
 
   </script>
