@@ -1762,6 +1762,23 @@
         try {
           if (typeof limparCampoAnexoSolicitacao === 'function') {
             limparCampoAnexoSolicitacao();
+          // Limpa título, descrição, categoria e coordenador selecionado após enviar
+          const formSol = document.querySelector('#secao-nova-solicitacao form') || document.querySelector('form');
+          if (formSol) {
+            formSol.querySelectorAll('input:not([readonly]):not([disabled]):not([type="file"]):not([type="hidden"]), textarea').forEach((campo) => {
+              campo.value = '';
+            });
+          }
+
+          // Desmarca pílulas de categoria e coordenador escolhido
+          document.querySelectorAll('.categoria-pill.active, .cat-btn.active, [data-categoria].active').forEach((el) => {
+            el.classList.remove('active');
+          });
+          const badgeCoord = Array.from(document.querySelectorAll('span, div, button')).find(
+            (el) => el.children.length === 0 && (el.textContent || '').trim().startsWith('✓ ')
+          );
+          if (badgeCoord) badgeCoord.remove();
+
           }
         } catch (_) {}
 
