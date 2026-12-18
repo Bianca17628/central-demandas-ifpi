@@ -1758,37 +1758,50 @@
             } else {
               const textoProt = document.getElementById('modal-protocolo-texto');
         if (textoProt) textoProt.innerText = ultimoProtocoloGerado;
-
-                try {
+        
+        try {
           if (typeof limparCampoAnexoSolicitacao === 'function') {
             limparCampoAnexoSolicitacao();
           }
 
-          // Localiza a caixa exata de "Nova Solicitação" e limpa todos os campos editáveis dela
-          const tituloSecao = Array.from(document.querySelectorAll('h1, h2, h3')).find(
+          // Sobe na árvore a partir do título até achar a caixa inteira do formulário
+          let containerSol = Array.from(document.querySelectorAll('h1, h2, h3')).find(
             (el) => el.textContent.trim() === 'Nova Solicitação'
           );
-          const containerSol = tituloSecao ? tituloSecao.closest('div, section, form') : document.body;
+          while (containerSol && !containerSol.textContent.includes('Título da Solicitação')) {
+            containerSol = containerSol.parentElement;
+          }
 
-          containerSol.querySelectorAll('input, textarea').forEach((campo) => {
-            if (campo.readOnly || campo.disabled) return;
-            if (campo.type === 'radio' || campo.type === 'checkbox') {
-              campo.checked = false;
-            } else {
-              campo.value = '';
-            }
-          });
+          if (containerSol) {
+            containerSol.querySelectorAll('input, textarea').forEach((campo) => {
+              if (campo.readOnly || campo.disabled) return;
+              if (campo.type === 'radio' || campo.type === 'checkbox') {
+                campo.checked = false;
+              } else {
+                campo.value = '';
+              }
+            });
 
-          // Limpa categoria, coordenador e prioridade selecionados
-          containerSol.querySelectorAll('.active, .selected').forEach((el) => {
-            el.classList.remove('active', 'selected');
-          });
-          containerSol.querySelectorAll('span, div, p').forEach((el) => {
-            const t = (el.textContent || '').trim();
-            if (t.startsWith('✓ ')) el.textContent = '';
-            if (t.startsWith('Arquivo selecionado:')) el.textContent = 'PDF, PNG, JPG (Até 10MB)';
-          });
+            containerSol.querySelectorAll('button, span, div, p').forEach((el) => {
+              el.classList.remove('active', 'selected', 'selecionado');
+              el.style.removeProperty('background');
+              el.style.removeProperty('background-color');
+              el.style.removeProperty('border-color');
+              el.style.removeProperty('color');
+
+              const t = (el.textContent || '').trim();
+              if (t.startsWith('✓ ')) el.textContent = '';
+              if (t.startsWith('Arquivo selecionado:')) {
+                el.innerHTML = '📎 Clique para anexar arquivo';
+              }
+            });
+          }
+
+          if (typeof categoriaSelecionada !== 'undefined') categoriaSelecionada = '';
+          if (typeof coordenadorSelecionado !== 'undefined') coordenadorSelecionado = null;
+          if (typeof idCoordenadorSelecionado !== 'undefined') idCoordenadorSelecionado = null;
         } catch (_) {}
+
 
 
         const modal = document.getElementById('modal-sucesso');
