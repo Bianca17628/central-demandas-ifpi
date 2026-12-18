@@ -894,15 +894,15 @@ def excluir_aviso(id_aviso):
     cursor = conexao.cursor()
     try:
         if tipo == "coordenador":
-            cursor.execute(
-                "DELETE FROM notificacoes_coord WHERE id_notificacao = %s",
-                (id_aviso,),
-            )
+            cursor.execute("DELETE FROM notificacoes_coord WHERE id_notificacao = %s", (id_aviso,))
         else:
-            cursor.execute(
-                "DELETE FROM avisos_coordenacao WHERE id_aviso = %s",
-                (id_aviso,),
-            )
+            cursor.execute("DELETE FROM avisos_coordenacao WHERE id_aviso = %s", (id_aviso,))
+            
+        # Garante que se o celular enviou o tipo errado, ele apague mesmo assim
+        if cursor.rowcount == 0:
+            cursor.execute("DELETE FROM notificacoes_coord WHERE id_notificacao = %s", (id_aviso,))
+            cursor.execute("DELETE FROM avisos_coordenacao WHERE id_aviso = %s", (id_aviso,))
+            
         conexao.commit()
         return jsonify({"sucesso": True})
     except Exception as erro:
@@ -911,6 +911,7 @@ def excluir_aviso(id_aviso):
     finally:
         cursor.close()
         conexao.close()
+
 
 
 @app.route('/listar-avisos', methods=['GET'])
