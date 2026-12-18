@@ -2141,12 +2141,15 @@
           badge.style.display = 'flex';
         }
 
-               const tituloModal = document.getElementById('titulo-modal-avisos');
+        const tituloModal = document.getElementById('titulo-modal-avisos');
         if (tituloModal) {
           tituloModal.innerText = (typeof perfilUsuarioLogado !== 'undefined' && perfilUsuarioLogado === 'coordenador')
             ? 'Notificações e Retornos dos Alunos'
             : 'Comunicados da Coordenação';
         }
+        const ocultos = JSON.parse(localStorage.getItem('avisos_ocultos') || '[]');
+        avisos = avisos.filter((a) => !ocultos.includes(String(a.id_aviso ?? a.id)));
+
 
         listaEl.innerHTML = avisos.map(a => {
           const ehAlertaNegativo = (a.titulo || '').includes('NÃO resolvida');
@@ -2564,6 +2567,12 @@ function fecharConfirmacaoAviso() {
 document.getElementById('btn-confirmar-excluir-aviso')?.addEventListener('click', async () => {
   const { id, botao } = avisoParaExcluir;
   if (!id) return;
+    const ocultos = JSON.parse(localStorage.getItem('avisos_ocultos') || '[]');
+  if (!ocultos.includes(String(id))) {
+    ocultos.push(String(id));
+    localStorage.setItem('avisos_ocultos', JSON.stringify(ocultos));
+  }
+
 
   const btnConfirmar = document.getElementById('btn-confirmar-excluir-aviso');
   const textoOriginal = btnConfirmar.textContent;
