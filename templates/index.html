@@ -1756,21 +1756,26 @@
           if (typeof buscarProtocolo === 'function') buscarProtocolo();
         }
             } else {
-      document.getElementById('modal-protocolo-texto').innerText = ultimoProtocoloGerado;
-        limparCampoAnexoSolicitacao();
+              const textoProt = document.getElementById('modal-protocolo-texto');
+        if (textoProt) textoProt.innerText = ultimoProtocoloGerado;
+
+        try {
+          if (typeof limparCampoAnexoSolicitacao === 'function') {
+            limparCampoAnexoSolicitacao();
+          }
+        } catch (_) {}
 
         const modal = document.getElementById('modal-sucesso');
-        modal.classList.remove('hidden');
-        modal.style.cssText = 'position: fixed !important; inset: 0 !important; z-index: 99999 !important; background: rgba(15, 23, 42, 0.55) !important; display: flex !important; align-items: center !important; justify-content: center !important; padding: 16px !important;';
-
+        if (modal) {
+          modal.classList.remove('hidden');
+          modal.style.cssText = 'position: fixed !important; inset: 0 !important; z-index: 99999 !important; background: rgba(15, 23, 42, 0.55) !important; display: flex !important; align-items: center !important; justify-content: center !important; padding: 16px !important;';
+                }
       }
-
-      form.reset();
-
-      } catch (erro) {
-        alert('Erro ao enviar solicitação.');
-      }
+    } catch (erro) {
+      alert('Erro ao enviar solicitação.');
     }
+  }
+
 
     function fecharModalSucesso(irParaAcompanhar) {
       const modal = document.getElementById('modal-sucesso');
