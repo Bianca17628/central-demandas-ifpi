@@ -2147,8 +2147,7 @@
             ? 'Notificações e Retornos dos Alunos'
             : 'Comunicados da Coordenação';
         }
-        const ocultos = JSON.parse(localStorage.getItem('avisos_ocultos') || '[]');
-        avisos = avisos.filter((a) => !ocultos.includes(String(a.id_aviso ?? a.id)));
+       
 
 
         listaEl.innerHTML = avisos.map(a => {
