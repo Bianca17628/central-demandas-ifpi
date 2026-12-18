@@ -2705,6 +2705,20 @@ function resetarFormularioNovaSolicitacao() {
   limparCampoAnexoSolicitacao();
 }
 
+document.getElementById('modal-sucesso')?.addEventListener('click', (e) => {
+  if (e.target.closest('button')) {
+    if (typeof resetarFormularioNovaSolicitacao === 'function') {
+      resetarFormularioNovaSolicitacao();
+    }
+    const form = document.getElementById('form-solicitacao');
+    if (form) {
+      form.querySelectorAll('input:not([readonly]):not([disabled]), textarea').forEach((el) => {
+        if (el.id !== 'input-coletiva') el.value = '';
+      });
+    }
+  }
+});
+
 
 
   </script>
