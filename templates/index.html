@@ -1756,27 +1756,10 @@
           if (typeof buscarProtocolo === 'function') buscarProtocolo();
         }
             } else {
-        document.getElementById('modal-protocolo-texto').innerText = ultimoProtocoloGerado;
-        function limparCampoAnexoSolicitacao() {
-          document.querySelectorAll('input[type="file"]').forEach((inp) => {
-            inp.value = '';
-          });
-
-          if (typeof arquivoAnexo !== 'undefined') arquivoAnexo = null;
-          if (typeof arquivoSelecionado !== 'undefined') arquivoSelecionado = null;
-
-          document.querySelectorAll('span, p, div, label').forEach((el) => {
-            const txt = (el.textContent || '').trim();
-            if (txt.startsWith('Arquivo selecionado:')) {
-              el.innerHTML = '📎 Clique para anexar arquivo';
-              el.style.color = '';
-              el.style.fontWeight = '';
-            }
-          });
-        }
-
+      document.getElementById('modal-protocolo-texto').innerText = ultimoProtocoloGerado;
         limparCampoAnexoSolicitacao();
 
+        const modal = document.getElementById('modal-sucesso');
         modal.classList.remove('hidden');
         modal.style.cssText = 'position: fixed !important; inset: 0 !important; z-index: 99999 !important; background: rgba(15, 23, 42, 0.55) !important; display: flex !important; align-items: center !important; justify-content: center !important; padding: 16px !important;';
 
@@ -2664,34 +2647,32 @@ document.getElementById('form-cadastro')?.addEventListener('submit', (e) => {
   }
 }, true);
 
-document.addEventListener('click', (e) => {
-  const btn = e.target.closest('button, a');
-  if (!btn) return;
-  const texto = (btn.textContent || '').trim();
+function limparCampoAnexoSolicitacao() {
+  document.querySelectorAll('input[type="file"]').forEach((inp) => {
+    inp.value = '';
+  });
 
-  if (texto === 'Abrir') {
-    window.origemProtocolo = 'coord';
-    return;
-  }
+  if (typeof arquivoAnexo !== 'undefined') arquivoAnexo = null;
+  if (typeof arquivoSelecionado !== 'undefined') arquivoSelecionado = null;
 
-  if (
-    e.target.closest('#lista-minhas-solicitacoes') ||
-    /buscar|minhas solicita|acompanhar|área do aluno/i.test(texto)
-  ) {
-    window.origemProtocolo = 'aluno';
-  }
-}, true);
+  document.querySelectorAll('span, p, div, label').forEach((el) => {
+    const txt = (el.textContent || '').trim();
+    if (txt.startsWith('Arquivo selecionado:')) {
+      el.innerHTML = '📎 Clique para anexar arquivo';
+      el.style.color = '';
+      el.style.fontWeight = '';
+    }
+  });
+}
 
 document.addEventListener('click', (e) => {
   const alvo = e.target.closest('button, a');
-  if (alvo && /nova solicita/i.test(alvo.textContent || '')) {
-    if (typeof limparCampoAnexoSolicitacao === 'function') {
-      limparCampoAnexoSolicitacao();
-    }
+  if (!alvo) return;
+  if (alvo.closest('form')) return;
+  if (/nova solicita/i.test(alvo.textContent || '')) {
+    limparCampoAnexoSolicitacao();
   }
-}, true);
-
-
+});
 
   </script>
     <div id="modal-comunicado-mobile" class="modal-comunicado-mobile" onclick="if (event.target === this) fecharModalComunicadoMobile()">
