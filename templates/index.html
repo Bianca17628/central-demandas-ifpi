@@ -1757,6 +1757,19 @@
         }
             } else {
         document.getElementById('modal-protocolo-texto').innerText = ultimoProtocoloGerado;
+          // Zera qualquer input de arquivo e restaura o texto padrão da área de anexos
+        document.querySelectorAll('input[type="file"]').forEach((inp) => {
+          inp.value = '';
+        });
+
+        document.querySelectorAll('span, p, div').forEach((el) => {
+          if (el.children.length === 0 && (el.textContent || '').includes('Arquivo selecionado:')) {
+            el.textContent = 'PDF, PNG, JPG (Até 10MB)';
+            el.style.color = '#94a3b8';
+            el.style.fontWeight = '400';
+          }
+        });
+
         const modal = document.getElementById('modal-sucesso');
         modal.classList.remove('hidden');
         modal.style.cssText = 'position: fixed !important; inset: 0 !important; z-index: 99999 !important; background: rgba(15, 23, 42, 0.55) !important; display: flex !important; align-items: center !important; justify-content: center !important; padding: 16px !important;';
