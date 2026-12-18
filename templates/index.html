@@ -1757,20 +1757,26 @@
         }
             } else {
         document.getElementById('modal-protocolo-texto').innerText = ultimoProtocoloGerado;
-          // Zera qualquer input de arquivo e restaura o texto padrão da área de anexos
-        document.querySelectorAll('input[type="file"]').forEach((inp) => {
-          inp.value = '';
-        });
+        function limparCampoAnexoSolicitacao() {
+          document.querySelectorAll('input[type="file"]').forEach((inp) => {
+            inp.value = '';
+          });
 
-        document.querySelectorAll('span, p, div').forEach((el) => {
-          if (el.children.length === 0 && (el.textContent || '').includes('Arquivo selecionado:')) {
-            el.textContent = 'PDF, PNG, JPG (Até 10MB)';
-            el.style.color = '#94a3b8';
-            el.style.fontWeight = '400';
-          }
-        });
+          if (typeof arquivoAnexo !== 'undefined') arquivoAnexo = null;
+          if (typeof arquivoSelecionado !== 'undefined') arquivoSelecionado = null;
 
-        const modal = document.getElementById('modal-sucesso');
+          document.querySelectorAll('span, p, div, label').forEach((el) => {
+            const txt = (el.textContent || '').trim();
+            if (txt.startsWith('Arquivo selecionado:')) {
+              el.innerHTML = '📎 Clique para anexar arquivo';
+              el.style.color = '';
+              el.style.fontWeight = '';
+            }
+          });
+        }
+
+        limparCampoAnexoSolicitacao();
+
         modal.classList.remove('hidden');
         modal.style.cssText = 'position: fixed !important; inset: 0 !important; z-index: 99999 !important; background: rgba(15, 23, 42, 0.55) !important; display: flex !important; align-items: center !important; justify-content: center !important; padding: 16px !important;';
 
@@ -2676,6 +2682,14 @@ document.addEventListener('click', (e) => {
   }
 }, true);
 
+document.addEventListener('click', (e) => {
+  const alvo = e.target.closest('button, a');
+  if (alvo && /nova solicita/i.test(alvo.textContent || '')) {
+    if (typeof limparCampoAnexoSolicitacao === 'function') {
+      limparCampoAnexoSolicitacao();
+    }
+  }
+}, true);
 
 
 
