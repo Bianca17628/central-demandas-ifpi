@@ -1759,47 +1759,10 @@
               const textoProt = document.getElementById('modal-protocolo-texto');
         if (textoProt) textoProt.innerText = ultimoProtocoloGerado;
         
-        try {
-          if (typeof limparCampoAnexoSolicitacao === 'function') {
-            limparCampoAnexoSolicitacao();
-          }
-
-          const tituloEl = document.getElementById('titulo-form-solicitacao');
-          let containerSol = tituloEl;
-          while (containerSol && !containerSol.textContent.includes('Título da Solicitação')) {
-            containerSol = containerSol.parentElement;
-          }
-
-
-          if (containerSol) {
-            containerSol.querySelectorAll('input, textarea').forEach((campo) => {
-              if (campo.readOnly || campo.disabled) return;
-              if (campo.type === 'radio' || campo.type === 'checkbox') {
-                campo.checked = false;
-              } else {
-                campo.value = '';
-              }
-            });
-
-            containerSol.querySelectorAll('button, span, div, p').forEach((el) => {
-              el.classList.remove('active', 'selected', 'selecionado');
-              el.style.removeProperty('background');
-              el.style.removeProperty('background-color');
-              el.style.removeProperty('border-color');
-              el.style.removeProperty('color');
-
-              const t = (el.textContent || '').trim();
-              if (t.startsWith('✓ ')) el.textContent = '';
-              if (t.startsWith('Arquivo selecionado:')) {
-                el.innerHTML = '📎 Clique para anexar arquivo';
-              }
-            });
-          }
-
-          if (typeof categoriaSelecionada !== 'undefined') categoriaSelecionada = '';
-          if (typeof coordenadorSelecionado !== 'undefined') coordenadorSelecionado = null;
-          if (typeof idCoordenadorSelecionado !== 'undefined') idCoordenadorSelecionado = null;
+       try {
+          resetarFormularioNovaSolicitacao();
         } catch (_) {}
+
 
 
 
@@ -2689,7 +2652,6 @@ document.getElementById('form-cadastro')?.addEventListener('submit', (e) => {
     }, 10);
   }
 }, true);
-
 function limparCampoAnexoSolicitacao() {
   document.querySelectorAll('input[type="file"]').forEach((inp) => {
     inp.value = '';
@@ -2708,14 +2670,64 @@ function limparCampoAnexoSolicitacao() {
   });
 }
 
+function resetarFormularioNovaSolicitacao() {
+  const form = document.getElementById('form-solicitacao');
+  if (!form) return;
+
+  // 1. Limpa título, descrição e demais inputs editáveis
+  form.querySelectorAll('input:not([readonly]):not([disabled]), textarea:not([readonly]):not([disabled])').forEach((campo) => {
+    if (campo.type === 'radio' || campo.type === 'checkbox') {
+      campo.checked = false;
+    } else if (campo.id !== 'input-coletiva') {
+      campo.value = '';
+    }
+  });
+
+  // 2. Desmarca categorias
+  form.querySelectorAll('.cat-pill, .categoria-pill, [data-categoria]').forEach((el) => {
+    el.classList.remove('active', 'selected');
+  });
+
+  // 3. Limpa o Coordenador Destinatário escolhido
+  const labelCoord = document.getElementById('label-coord-escolhido');
+  if (labelCoord) {
+    labelCoord.textContent = '✓ Coordenador';
+    labelCoord.style.display = 'none';
+  }
+  const cardCoord = document.getElementById('card-coordenador');
+  if (cardCoord) cardCoord.style.display = 'none';
+
+  // 4. Volta os botões Sim/Não da Prioridade para "Não"
+  const inputColetiva = document.getElementById('input-coletiva');
+  if (inputColetiva) inputColetiva.value = '0';
+  form.querySelectorAll('.toggle-group').forEach((grupo) => {
+    grupo.querySelectorAll('button').forEach((b) => {
+      if (b.textContent.trim() === 'Não') {
+        b.classList.add('active');
+      } else {
+        b.classList.remove('active');
+      }
+    });
+  });
+
+  // 5. Limpa anexo e variáveis globais
+  limparCampoAnexoSolicitacao();
+  if (typeof categoriaSelecionada !== 'undefined') categoriaSelecionada = '';
+  if (typeof coordenadorSelecionado !== 'undefined') coordenadorSelecionado = null;
+  if (typeof idCoordenadorSelecionado !== 'undefined') idCoordenadorSelecionado = null;
+  if (typeof coordenadorEscolhido !== 'undefined') coordenadorEscolhido = null;
+}
+
+// Limpa também sempre que sair ou trocar de conta
 document.addEventListener('click', (e) => {
   const alvo = e.target.closest('button, a');
   if (!alvo) return;
-  if (alvo.closest('form')) return;
-  if (/nova solicita/i.test(alvo.textContent || '')) {
-    limparCampoAnexoSolicitacao();
+  const txt = (alvo.textContent || '').trim();
+  if (/^sair$|trocar de conta|fazer login/i.test(txt)) {
+    resetarFormularioNovaSolicitacao();
   }
-});
+}, true);
+
 
   </script>
     <div id="modal-comunicado-mobile" class="modal-comunicado-mobile" onclick="if (event.target === this) fecharModalComunicadoMobile()">
