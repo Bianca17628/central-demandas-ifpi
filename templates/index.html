@@ -421,7 +421,7 @@
                 Escolher Coordenador
               </button>
 
-              <span id="label-coord-escolhido" style="display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 999px; font-size: 0.85rem; color: #166534; font-weight: 600;">
+              <span id="label-coord-escolhido" style= "display: none;"display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 999px; font-size: 0.85rem; color: #166534; font-weight: 600;">
                 Qualquer Coordenador
               </span>
             </div>
@@ -1950,14 +1950,8 @@
     function abrirModalCoordenadores() {
       const container = document.getElementById('lista-cards-coordenadores');
       container.innerHTML = `
-        <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; border: 1px solid #e2e8f0; border-radius: 10px; background: #f8fafc;">
-          <div>
-            <div style="font-weight: 700; color: #0f172a; font-size: 0.92rem;">Qualquer Coordenador </div>
-            <div style="font-size: 0.8rem; color: #64748b;">Encaminhamento padrão da coordenação</div>
-          </div>
-          <button type="button" onclick="selecionarCoordenador('', 'Qualquer Coordenador ')" style="background: #15803d; color: #fff; border: none; padding: 7px 14px; border-radius: 7px; font-weight: 600; font-size: 0.82rem; cursor: pointer;">Selecionar</button>
-        </div>
       `;
+      
 
       listaCoordenadoresCache.forEach(c => {
         const avatarHtml = c.foto_perfil
